@@ -1,0 +1,29 @@
+{%- liquid
+  assign product = closest.product
+  assign categories = block.settings.category_tags | split: ','
+  assign badge_text = product.metafields.custom.badge.value | default: block.settings.badge
+-%}
+
+<div class="rw-badges" {{ block.shopify_attributes }}>
+  {%- for category in categories -%}
+    {%- assign category = category | strip -%}
+    {%- if product.tags contains category -%}
+      <span class="rw-pill rw-pill--{{ category | handleize }}">{{ category }}</span>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if badge_text != blank -%}
+    <span class="rw-pill rw-pill--dark">{{ badge_text }}</span>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "RW Badges",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "category_tags", "label": "Category tags", "info": "Comma-separated product tags shown as coloured pills.", "default": "Build, Fuel, Balance, Burn" },
+    { "type": "text", "id": "badge", "label": "Dark badge", "info": "Overridden by the custom.badge product metafield.", "default": "JJ's favorite" }
+  ],
+  "presets": [{ "name": "RW Badges" }]
+}
+{% endschema %}

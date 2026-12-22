@@ -1,0 +1,38 @@
+{%- liquid
+  assign product = closest.product
+  assign kit_products = product.metafields.custom.kit_products.value | default: block.settings.products
+-%}
+
+{%- if kit_products != blank and kit_products.size > 0 -%}
+  <div class="rw-kit-list" {{ block.shopify_attributes }}>
+    <p class="rw-kit-list__label">{{ block.settings.label }}</p>
+    <ul role="list">
+      {%- for item in kit_products -%}
+        <li>
+          <a href="{{ item.url }}">
+            {{ item.title }}
+            {%- assign tagline = item.metafields.custom.tagline.value -%}
+            {%- if tagline != blank %} <span>· {{ tagline }}</span>{%- endif -%}
+          </a>
+          <span>{{ item.price | money }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="rw-purchase__note" {{ block.shopify_attributes }}>
+    Pick kit products below, or fill the custom.kit_products metafield (list of products).
+  </p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "RW Kit contents",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "In the kit" },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 6, "info": "Overridden by the custom.kit_products metafield. Each item's custom.tagline metafield shows after its name." }
+  ],
+  "presets": [{ "name": "RW Kit contents" }]
+}
+{% endschema %}

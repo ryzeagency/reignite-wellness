@@ -1,0 +1,16 @@
+{% doc %}
+  Reignite Wellness design layer. Loads brand fonts, the rw- design tokens/stylesheet and
+  the small JS module used by the rw- sections. Rendered from layout/theme.liquid after
+  Horizon's own variables so the brand fonts override the font_picker defaults.
+{% enddoc %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600;1,6..72,700&family=Outfit:wght@300;400;500;600;700&display=swap"
+>
+
+{{ 'reignite.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'reignite.js' | asset_url }}" type="module" fetchpriority="low"></script>

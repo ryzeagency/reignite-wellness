@@ -1,0 +1,150 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "rw-hero",
+      "settings": {
+        "eyebrow": "Rewards",
+        "heading": "JJ Power Points. <em>Earned on every order.</em>",
+        "text": "<p>Earn on every order. Redeem for product. Points combine with promotional discounts, so you never have to choose.</p>",
+        "button_label": "Join free",
+        "button_link": "/account/register",
+        "visual_style": "stat",
+        "stat_label": "Every order",
+        "stat_value": "1",
+        "stat_caption": "point for every $1",
+        "min_height": 360,
+        "flush_bottom": false,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "steps": {
+      "type": "rw-columns",
+      "settings": {
+        "style": "cards",
+        "columns": 3,
+        "show_numbers": true,
+        "eyebrow": "How it works",
+        "heading": "Three <em>simple steps</em>",
+        "background": "#F4F2EE"
+      },
+      "blocks": {
+        "s1": {
+          "type": "column",
+          "settings": {
+            "title": "Join free",
+            "text": "<p>Create your account and your points balance starts automatically.</p>",
+            "tint": "plain"
+          }
+        },
+        "s2": {
+          "type": "column",
+          "settings": {
+            "title": "Earn on every order",
+            "text": "<p>1 point for every $1 you spend, plus bonus points on every subscription renewal.</p>",
+            "tint": "plain"
+          }
+        },
+        "s3": {
+          "type": "column",
+          "settings": {
+            "title": "Redeem for product",
+            "text": "<p>Use your points toward your next order. Points combine with promotional discounts.</p>",
+            "tint": "plain"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "earn": {
+      "type": "rw-comparison",
+      "settings": {
+        "style": "lines",
+        "eyebrow": "Ways to earn",
+        "heading": "Ways to earn",
+        "heading_size": "md",
+        "align": "left",
+        "col_label": "Action",
+        "col_a": "Points",
+        "col_b": "",
+        "aside_eyebrow": "Subscribers earn more",
+        "aside_title": "Stack your savings",
+        "aside_text": "<p>Every renewal earns bonus points on top of your subscription savings of 10% to 20%.</p>",
+        "aside_button_label": "See Subscribe & Save",
+        "aside_button_link": "shopify://pages/subscribe-save",
+        "background": "#FBFAF8"
+      },
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "label": "Every order",
+            "a": "1 point per $1",
+            "b": ""
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "label": "Subscription renewals",
+            "a": "Bonus points",
+            "b": ""
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2"
+      ]
+    },
+    "faq": {
+      "type": "rw-faq",
+      "settings": {
+        "eyebrow": "Questions",
+        "heading": "Points FAQs",
+        "text": "",
+        "question_font": "sans",
+        "open_first": true
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use points with a discount code?",
+            "answer": "<p>Yes. Points combine with promotional discounts.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Where do I see my balance?",
+            "answer": "<p>Sign in to your account to see your points balance and history.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "steps",
+    "earn",
+    "faq"
+  ]
+}

@@ -1,0 +1,128 @@
+{%- liquid
+  assign s = section.settings
+  assign classes = 'rw-hero rw-hero--' | append: s.visual_style
+  if s.image_position == 'left'
+    assign classes = classes | append: ' rw-hero--image-left'
+  endif
+  if s.flush_bottom
+    assign classes = classes | append: ' rw-hero--flush-bottom'
+  endif
+  if section.index == 1
+    assign heading_tag = 'h1'
+    assign eager = true
+  else
+    assign heading_tag = s.heading_tag
+    assign eager = false
+  endif
+-%}
+
+<section {% render 'rw-section-attrs', section: section, class: classes %}>
+  <div class="rw-container">
+    <div class="rw-hero__grid" style="--rw-hero-min: {{ s.min_height }}px;">
+      <div class="rw-hero__content">
+        {% render 'rw-heading',
+          eyebrow: s.eyebrow,
+          heading: s.heading,
+          text: s.text,
+          tag: heading_tag,
+          size: 'xl'
+        %}
+
+        {%- if s.show_rating -%}
+          <div class="rw-hero__rating">
+            <span class="rw-hero__rating-value">{{ s.rating_value }}</span>
+            <span>
+              {% render 'rw-stars', rating: s.rating_value, size: 'sm' %}
+              <small>{{ s.rating_label }}</small>
+            </span>
+          </div>
+        {%- endif -%}
+
+        {%- if s.button_label != blank or s.button_2_label != blank -%}
+          <div class="rw-actions">
+            {% render 'rw-button', label: s.button_label, url: s.button_link, style: s.button_style %}
+            {% render 'rw-button', label: s.button_2_label, url: s.button_2_link, style: 'outline' %}
+          </div>
+        {%- endif -%}
+
+        {%- if s.note != blank -%}
+          <p class="rw-hero__note">{{ s.note }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- case s.visual_style -%}
+        {%- when 'stat' -%}
+          <div class="rw-hero__stat">
+            <span class="rw-hero__stat-label">{{ s.stat_label }}</span>
+            <span class="rw-hero__stat-value">{{ s.stat_value }}</span>
+            <span>{{ s.stat_caption }}</span>
+          </div>
+        {%- when 'arches' -%}
+          <div class="rw-hero__arches">
+            {% render 'rw-media', image: s.image, shape: 'arch', sizes: '(min-width: 990px) 15vw, 30vw', eager: eager %}
+            {% render 'rw-media', image: s.image_2, shape: 'arch', sizes: '(min-width: 990px) 15vw, 30vw', eager: eager %}
+            {% render 'rw-media', image: s.image_3, shape: 'arch', sizes: '(min-width: 990px) 15vw, 30vw', eager: eager %}
+          </div>
+        {%- when 'none' -%}
+        {%- else -%}
+          <div class="rw-hero__visual">
+            {%- if s.show_backdrop -%}<span class="rw-hero__backdrop" aria-hidden="true"></span>{%- endif -%}
+            {% render 'rw-media',
+              image: s.image,
+              shape: s.image_shape,
+              sizes: '(min-width: 990px) 40vw, 90vw',
+              placeholder: 'lifestyle-2',
+              eager: eager
+            %}
+            {%- if s.badge != blank -%}
+              <div class="rw-hero__badge">{{ s.badge }}</div>
+            {%- endif -%}
+          </div>
+      {%- endcase -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Hero",
+  "tag": "div",
+  "class": "rw-shopify-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "After 40, they told you to accept muscle loss. <em>They were wrong</em>", "info": "Use italic for the bold serif emphasis." },
+    { "type": "select", "id": "heading_tag", "label": "Heading tag (when not first section)", "options": [{ "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }], "default": "h2" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>You don’t lose muscle because you age. You lose it when you stop using it, fueling it, and supporting it.</p>" },
+    { "type": "checkbox", "id": "show_rating", "label": "Show rating summary", "default": false },
+    { "type": "text", "id": "rating_value", "label": "Rating value", "default": "4.7" },
+    { "type": "text", "id": "rating_label", "label": "Rating caption", "default": "average rating · verified customer reviews" },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Take the Metabolism Check-In" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "select", "id": "button_style", "label": "Button style", "options": [{ "value": "primary", "label": "Orange" }, { "value": "dark", "label": "Dark" }, { "value": "outline", "label": "Outline" }], "default": "primary" },
+    { "type": "text", "id": "button_2_label", "label": "Second button label" },
+    { "type": "url", "id": "button_2_link", "label": "Second button link" },
+    { "type": "text", "id": "note", "label": "Small note", "info": "e.g. Available December 29, 2026" },
+    { "type": "header", "content": "Visual" },
+    { "type": "select", "id": "visual_style", "label": "Visual", "options": [{ "value": "image", "label": "Image" }, { "value": "arches", "label": "Three arches" }, { "value": "stat", "label": "Stat card" }, { "value": "none", "label": "None" }], "default": "image" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_2", "label": "Image 2 (arches)" },
+    { "type": "image_picker", "id": "image_3", "label": "Image 3 (arches)" },
+    { "type": "select", "id": "image_shape", "label": "Image shape", "options": [{ "value": "arch", "label": "Arch" }, { "value": "rounded", "label": "Rounded" }, { "value": "none", "label": "Cut-out (no frame)" }], "default": "arch" },
+    { "type": "select", "id": "image_position", "label": "Image position", "options": [{ "value": "right", "label": "Right" }, { "value": "left", "label": "Left" }], "default": "right" },
+    { "type": "checkbox", "id": "show_backdrop", "label": "Show offset arch behind image", "default": true },
+    { "type": "richtext", "id": "badge", "label": "Image badge", "default": "<p><strong>JJ Virgin, CNS</strong> · Board Certified in Holistic Nutrition® · Author, The Metabolism Fix</p>" },
+    { "type": "text", "id": "stat_label", "label": "Stat card label", "default": "Every order" },
+    { "type": "text", "id": "stat_value", "label": "Stat card value", "default": "1" },
+    { "type": "text", "id": "stat_caption", "label": "Stat card caption", "default": "point for every $1" },
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "flush_bottom", "label": "Image sits on the bottom edge", "default": true },
+    { "type": "range", "id": "min_height", "label": "Minimum height", "min": 0, "max": 800, "step": 20, "unit": "px", "default": 560 },
+    { "type": "color", "id": "background", "label": "Background", "default": "#EEEAE4" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "dark" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "presets": [{ "name": "RW Hero" }]
+}
+{% endschema %}

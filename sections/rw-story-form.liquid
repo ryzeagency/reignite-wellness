@@ -1,0 +1,61 @@
+{%- liquid
+  assign s = section.settings
+  assign product_options = s.product_options | split: ','
+-%}
+
+<section {% render 'rw-section-attrs', section: section, class: 'rw-story' %}>
+  <div class="rw-container" id="rw-story">
+    <div class="rw-faq__grid">
+      {% render 'rw-heading', eyebrow: s.eyebrow, heading: s.heading, text: s.text, size: 'md' %}
+
+      {%- form 'contact', id: 'rw-story-form', class: 'rw-form-card' -%}
+        <input type="hidden" name="contact[subject]" value="{{ s.subject | escape }}">
+        {%- if form.posted_successfully? -%}
+          <p class="rw-form-message" role="status">{{ s.success }}</p>
+        {%- elsif form.errors -%}
+          <p class="rw-form-message" role="alert">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+        <div class="rw-form-card__row">
+          <label class="rw-field">First name and initial<input type="text" name="contact[name]" autocomplete="name" required></label>
+          <label class="rw-field">Email<input type="email" name="contact[email]" autocomplete="email" required></label>
+        </div>
+        <label class="rw-field">
+          Product
+          <select name="contact[product]">
+            {%- for option in product_options -%}
+              <option>{{ option | strip }}</option>
+            {%- endfor -%}
+          </select>
+        </label>
+        <label class="rw-field">Your story<textarea name="contact[body]" required></textarea></label>
+        <label class="rw-field" style="display: flex; gap: 8px; align-items: center;">
+          <input type="checkbox" name="contact[permission]" value="yes" style="width: auto; min-height: 0;">
+          {{ s.permission_label }}
+        </label>
+        <button type="submit" class="rw-btn rw-btn--primary">{{ s.button_label }}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Share your story",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Your story" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Share your <em>muscle-first story</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Strength, energy, sleep, confidence. Tell us what changed. With your permission, we may feature your story right here.</p>" },
+    { "type": "text", "id": "product_options", "label": "Product options", "info": "Comma-separated.", "default": "SHEatine™ Creatine, Amino Power Powder, ElectroReplenish, Essential Plant-Based Protein Shake, Other" },
+    { "type": "text", "id": "permission_label", "label": "Permission checkbox", "default": "You may feature my story on the site." },
+    { "type": "text", "id": "subject", "label": "Email subject", "default": "Community story submission" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Share my story" },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thank you for sharing your story!" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#FBFAF8" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "dark" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 }
+  ],
+  "presets": [{ "name": "RW Share your story" }]
+}
+{% endschema %}

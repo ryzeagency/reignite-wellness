@@ -1,0 +1,275 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "rw-hero",
+      "settings": {
+        "eyebrow": "The Metabolism Fix · by JJ Virgin",
+        "heading": "Build muscle first. <em>Everything else follows</em>",
+        "text": "<p>JJ Virgin’s muscle-first plan for women over 40. You don’t need to have read the book to start. This page shows you how it works and where you fit.</p>",
+        "button_label": "Take the Check-In",
+        "button_link": "#rw-checkin",
+        "button_2_label": "Get the book",
+        "note": "Available December 29, 2026",
+        "visual_style": "image",
+        "image_shape": "arch",
+        "show_backdrop": false,
+        "badge": "",
+        "min_height": 480
+      }
+    },
+    "big_idea": {
+      "type": "rw-faq",
+      "settings": {
+        "eyebrow": "The big idea",
+        "heading": "Your metabolism doesn’t slow down because you age. <em>It slows down because you lose muscle</em>",
+        "text": "",
+        "faq_schema": false
+      }
+    },
+    "cycle": {
+      "type": "rw-columns",
+      "settings": {
+        "style": "tinted",
+        "columns": 4,
+        "eyebrow": "The cycle",
+        "heading": "One cycle, <em>four parts</em>",
+        "text": "<p>Each part feeds the next. Start wherever you are.</p>",
+        "align": "center",
+        "footnote": "Burn feeds Build, so the cycle starts again.",
+        "background": "#FBFAF8"
+      },
+      "blocks": {
+        "build": {
+          "type": "column",
+          "settings": {
+            "label": "Part 1",
+            "title": "Build",
+            "text": "<p>Lift 2–3 times a week and add load or reps over time. Check muscle quality with grip strength, push-ups, and a 30-second squat test.</p>",
+            "link_label": "Shop Build",
+            "tint": "build"
+          }
+        },
+        "fuel": {
+          "type": "column",
+          "settings": {
+            "label": "Part 2",
+            "title": "Fuel",
+            "text": "<p>Aim for at least 100g of protein a day, with 30g or more at every meal. Get 10g+ of fiber per meal and hydrate with electrolytes.</p>",
+            "link_label": "Shop Fuel",
+            "tint": "fuel"
+          }
+        },
+        "balance": {
+          "type": "column",
+          "settings": {
+            "label": "Part 3",
+            "title": "Balance",
+            "text": "<p>Aim for seven to nine hours of quality sleep. Keep stress in check, and troubleshoot sleep and stress when progress stalls.</p>",
+            "link_label": "Shop Balance",
+            "tint": "balance"
+          }
+        },
+        "burn": {
+          "type": "column",
+          "settings": {
+            "label": "Part 4",
+            "title": "Burn",
+            "text": "<p>Get 8,000+ steps a day and add two high-intensity sessions a week. Cycle calories instead of holding a constant deficit.</p>",
+            "link_label": "Shop Burn",
+            "tint": "burn"
+          }
+        }
+      },
+      "block_order": [
+        "build",
+        "fuel",
+        "balance",
+        "burn"
+      ]
+    },
+    "pillars": {
+      "type": "rw-image-text",
+      "settings": {
+        "image_shape": "arch",
+        "image_position": "left",
+        "align_bottom": true,
+        "background": "#F4F2EE",
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "eyebrow": "Three pillars",
+            "heading": "Three pillars, <em>working like gears</em>",
+            "text": "<p>Move one and the others turn with it. Don’t overthink it: start by eating protein first, moving your body in new ways, and getting enough quality sleep.</p>",
+            "size": "md"
+          }
+        },
+        "steps": {
+          "type": "list",
+          "settings": {
+            "style": "steps",
+            "items": "Fuel | Eat protein first. At least 100g a day.\nBuild | Challenge your muscles. Strength train 2–3 times a week.\nRecover | Sleep through the night. Seven to nine hours."
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "steps"
+      ]
+    },
+    "track": {
+      "type": "rw-columns",
+      "settings": {
+        "style": "lines",
+        "columns": 4,
+        "eyebrow": "Tracking",
+        "heading": "And track it",
+        "text": "<p>The scale alone can’t tell you whether you’re losing fat or muscle.</p>",
+        "background": "#4B5D6B",
+        "tone": "light"
+      },
+      "blocks": {
+        "t1": {
+          "type": "column",
+          "settings": {
+            "title": "Body composition",
+            "text": "<p>Daily, averaged weekly</p>"
+          }
+        },
+        "t2": {
+          "type": "column",
+          "settings": {
+            "title": "Waist and hips",
+            "text": "<p>Re-measure regularly</p>"
+          }
+        },
+        "t3": {
+          "type": "column",
+          "settings": {
+            "title": "Muscle quality",
+            "text": "<p>Grip, push-ups, squats</p>"
+          }
+        },
+        "t4": {
+          "type": "column",
+          "settings": {
+            "title": "Macros",
+            "text": "<p>Daily for your first month</p>"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "first_days": {
+      "type": "rw-faq",
+      "settings": {
+        "eyebrow": "Start here",
+        "heading": "Your first <em>7 days</em>",
+        "text": "<p>Don’t try to do everything at once. Start here.</p>",
+        "questions_eyebrow": "Questions",
+        "questions_heading": "Good questions",
+        "question_font": "sans",
+        "open_first": true
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "text": "Set up your body composition scale and log your first reading."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "text": "Measure your waist and hips, and record your baseline."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "text": "Calculate your daily protein target: 0.7–1g per pound of target body weight."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "text": "Log what you eat for 7 days to see where you’re starting from."
+          }
+        },
+        "s5": {
+          "type": "step",
+          "settings": {
+            "text": "Schedule your first two resistance training sessions this week."
+          }
+        },
+        "s6": {
+          "type": "step",
+          "settings": {
+            "text": "Pick one recovery tool, sleep or heat, to add this week."
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need to read the book first?",
+            "answer": "<p>No. This page covers the plan, and you can start today. The book goes deeper on the science if you want it.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Where do I start?",
+            "answer": "<p>Take the Metabolism Check-In. Your results point you to the right products and a kit.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need supplements to follow the plan?",
+            "answer": "<p>No. Supplements make the plan easier to follow, but food, training and sleep come first.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "q1",
+        "q2",
+        "q3"
+      ]
+    },
+    "checkin": {
+      "type": "rw-checkin",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "big_idea",
+    "cycle",
+    "pillars",
+    "track",
+    "first_days",
+    "checkin"
+  ]
+}

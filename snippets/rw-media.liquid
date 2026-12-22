@@ -1,0 +1,68 @@
+{% doc %}
+  Image (or placeholder) with an optional click-to-play video and an optional shape mask.
+
+  @param {object} [image] - Image object
+  @param {string} [video_url] - YouTube / Vimeo URL (video setting value) — adds a play button
+  @param {object} [video] - Shopify-hosted video (video setting value) — adds a play button
+  @param {string} [shape] - none | rounded | arch | circle
+  @param {string} [ratio] - CSS aspect-ratio value, e.g. "4 / 5"
+  @param {string} [sizes] - sizes attribute
+  @param {string} [placeholder] - Placeholder SVG name, defaults to "lifestyle-1"
+  @param {string} [caption] - Small caption on the media (bottom-left)
+  @param {boolean} [eager] - Load eagerly (above the fold)
+{% enddoc %}
+{%- liquid
+  assign shape = shape | default: 'rounded'
+  assign has_video = false
+  if video_url != blank or video != blank
+    assign has_video = true
+  endif
+  if eager
+    assign loading = 'eager'
+  else
+    assign loading = 'lazy'
+  endif
+-%}
+<div
+  class="rw-media rw-media--{{ shape }}{% if has_video %} rw-video{% endif %}"
+  {% if ratio != blank %}
+    style="--rw-ratio: {{ ratio }};"
+  {% endif %}
+>
+  {%- if image != blank -%}
+    {{ image | image_url: width: 1600 | image_tag: loading: loading, sizes: sizes, widths: '400, 600, 800, 1000, 1200, 1600', alt: image.alt | escape }}
+  {%- elsif video != blank and video.preview_image != blank -%}
+    {{ video.preview_image | image_url: width: 1600 | image_tag: loading: loading, sizes: sizes, alt: video.alt | escape }}
+  {%- else -%}
+    {{ placeholder | default: 'lifestyle-1' | placeholder_svg_tag: 'rw-placeholder' }}
+  {%- endif -%}
+
+  {%- if caption != blank -%}
+    <span class="rw-media__caption">{{ caption }}</span>
+  {%- endif -%}
+
+  {%- if has_video -%}
+    <button type="button" class="rw-play" data-rw-video aria-label="Play video">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+      <template>
+        {%- if video != blank -%}
+          {{ video | video_tag: autoplay: true, controls: true, playsinline: true }}
+        {%- elsif video_url.type == 'youtube' -%}
+          <iframe
+            src="https://www.youtube.com/embed/{{ video_url.id }}?autoplay=1&rel=0"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen
+            title="{{ caption | default: 'Video' | escape }}"
+          ></iframe>
+        {%- elsif video_url.type == 'vimeo' -%}
+          <iframe
+            src="https://player.vimeo.com/video/{{ video_url.id }}?autoplay=1"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            title="{{ caption | default: 'Video' | escape }}"
+          ></iframe>
+        {%- endif -%}
+      </template>
+    </button>
+  {%- endif -%}
+</div>

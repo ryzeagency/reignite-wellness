@@ -1,0 +1,61 @@
+{%- assign s = section.settings -%}
+
+<section {% render 'rw-section-attrs', section: section, class: 'rw-feature' %}>
+  {%- if s.show_circle -%}<span class="rw-feature__circle" aria-hidden="true"></span>{%- endif -%}
+  <div class="rw-container">
+    {% render 'rw-heading', eyebrow: s.eyebrow, heading: s.heading, size: 'lg' %}
+
+    <div class="rw-feature__grid">
+      {% render 'rw-media',
+        image: s.image,
+        video: s.video,
+        video_url: s.video_url,
+        shape: 'rounded',
+        caption: s.caption,
+        sizes: '(min-width: 990px) 55vw, 90vw',
+        placeholder: 'lifestyle-1'
+      %}
+
+      <div class="rw-feature__card">
+        {%- if s.quote != blank -%}
+          <p class="rw-feature__quote">{{ s.quote }}</p>
+        {%- endif -%}
+        {%- if s.text != blank -%}
+          <div class="rw-rte">{{ s.text }}</div>
+        {%- endif -%}
+        {%- if s.cite != blank -%}
+          <p class="rw-feature__cite">{{ s.cite }}</p>
+        {%- endif -%}
+        {%- if s.link_label != blank -%}
+          <div>{% render 'rw-button', label: s.link_label, url: s.link, style: 'link', size: 'sm' %}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Video feature",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The expert behind Reignite Wellness" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "JJ Virgin didn’t accept it. <em>She tested it.</em>" },
+    { "type": "image_picker", "id": "image", "label": "Poster image" },
+    { "type": "video", "id": "video", "label": "Shopify-hosted video" },
+    { "type": "video_url", "id": "video_url", "label": "Or YouTube / Vimeo URL", "accept": ["youtube", "vimeo"] },
+    { "type": "text", "id": "caption", "label": "Video caption" },
+    { "type": "text", "id": "quote", "label": "Card quote" },
+    { "type": "richtext", "id": "text", "label": "Card text", "default": "<p>At 39, JJ had her first DEXA scan, the gold standard for measuring fat, muscle, and bone. Twenty years later, she scanned again. The results were nearly identical. Today, at 63, she’s still getting stronger.</p>" },
+    { "type": "text", "id": "cite", "label": "Card attribution" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Learn more" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "checkbox", "id": "show_circle", "label": "Decorative circle", "default": true },
+    { "type": "color", "id": "background", "label": "Background", "default": "#8694A8" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "light" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 }
+  ],
+  "presets": [{ "name": "RW Video feature" }]
+}
+{% endschema %}

@@ -1,0 +1,183 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "rw-hero",
+      "settings": {
+        "eyebrow": "Subscribe & save",
+        "heading": "You’re in charge of <em>every delivery</em>",
+        "text": "<p>Save more the longer you stay. Skip, swap, or pause any time.</p>",
+        "button_label": "Shop all",
+        "button_link": "shopify://collections/all",
+        "button_style": "dark",
+        "visual_style": "none",
+        "min_height": 300,
+        "background": "#D0C8BF",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "flush_bottom": false
+      }
+    },
+    "offers": {
+      "type": "rw-columns",
+      "settings": {
+        "style": "offers",
+        "columns": 3,
+        "eyebrow": "Staying pays",
+        "heading": "The longer you stay, <em>the more you save</em>",
+        "align": "center",
+        "background": "#F4F2EE"
+      },
+      "blocks": {
+        "o1": {
+          "type": "column",
+          "settings": {
+            "title": "10%",
+            "label": "Your first order",
+            "text": "<p>First month</p>",
+            "tint": "plain"
+          }
+        },
+        "o2": {
+          "type": "column",
+          "settings": {
+            "title": "15%",
+            "label": "After 3 months",
+            "text": "<p>Third month on</p>",
+            "tint": "plain"
+          }
+        },
+        "o3": {
+          "type": "column",
+          "settings": {
+            "title": "20%",
+            "label": "After 6 months",
+            "text": "<p>Sixth month on</p>",
+            "highlight": true
+          }
+        }
+      },
+      "block_order": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    "rules": {
+      "type": "rw-columns",
+      "settings": {
+        "style": "rules",
+        "columns": 4,
+        "eyebrow": "Always in control",
+        "heading": "Your delivery, <em>your rules</em>",
+        "background": "#FBFAF8"
+      },
+      "blocks": {
+        "s1": {
+          "type": "column",
+          "settings": {
+            "title": "Skip",
+            "text": "<p>Skip a delivery when you’re stocked up.</p>"
+          }
+        },
+        "s2": {
+          "type": "column",
+          "settings": {
+            "title": "Swap",
+            "text": "<p>Change products or flavors before your next shipment.</p>"
+          }
+        },
+        "s3": {
+          "type": "column",
+          "settings": {
+            "title": "Pause",
+            "text": "<p>Take a break and pick up when you’re ready.</p>"
+          }
+        },
+        "s4": {
+          "type": "column",
+          "settings": {
+            "title": "Earn points",
+            "text": "<p>Bonus JJ Power Points on every renewal.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "favorites": {
+      "type": "rw-cycle",
+      "settings": {
+        "heading": "Start with <em>a favorite</em>",
+        "text": "",
+        "products_to_show": 4,
+        "link_prefix": "Shop all",
+        "background": "#F4F2EE"
+      },
+      "blocks": {
+        "all": {
+          "type": "step",
+          "settings": {
+            "title": "Favorites",
+            "subtitle": "Subscribe & save",
+            "accent": "#5E7670",
+            "text": "<p>Choose a product and subscribe from its page to start saving.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "all"
+      ]
+    },
+    "faq": {
+      "type": "rw-faq",
+      "settings": {
+        "eyebrow": "Questions",
+        "heading": "Subscription FAQs",
+        "text": "",
+        "question_font": "sans",
+        "open_first": true,
+        "background": "#FBFAF8"
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I cancel anytime?",
+            "answer": "<p>Yes. Skip, swap, pause, or cancel anytime from your account. No obligation.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Do subscribers earn points?",
+            "answer": "<p>Yes. Subscribers earn bonus JJ Power Points on every renewal.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "offers",
+    "rules",
+    "favorites",
+    "faq"
+  ]
+}

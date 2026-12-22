@@ -1,0 +1,95 @@
+{%- liquid
+  assign s = section.settings
+  assign classes = 'rw-compare rw-compare--' | append: s.style
+  assign has_aside = false
+  if s.aside_title != blank
+    assign has_aside = true
+  endif
+-%}
+
+<section {% render 'rw-section-attrs', section: section, class: classes %}>
+  <div class="rw-container">
+    <div class="rw-compare__layout{% if has_aside %} rw-compare__layout--aside{% endif %}">
+      <div>
+        {% render 'rw-heading', eyebrow: s.eyebrow, heading: s.heading, align: s.align, size: s.heading_size %}
+
+        <table class="rw-compare__table">
+          <thead>
+            <tr>
+              <th scope="col">{{ s.col_label }}</th>
+              <th scope="col">{{ s.col_a }}</th>
+              {%- if s.col_b != blank -%}<th scope="col">{{ s.col_b }}</th>{%- endif -%}
+            </tr>
+          </thead>
+          <tbody>
+            {%- for block in section.blocks -%}
+              <tr {{ block.shopify_attributes }}>
+                <th scope="row" style="font-weight: 400; text-transform: none; letter-spacing: 0; font-size: inherit; padding: 16px 12px 16px 0;">{{ block.settings.label }}</th>
+                <td>{{ block.settings.a }}</td>
+                {%- if s.col_b != blank -%}<td>{{ block.settings.b }}</td>{%- endif -%}
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+
+      {%- if has_aside -%}
+        <div class="rw-aside-card">
+          <p class="rw-eyebrow">{{ s.aside_eyebrow }}</p>
+          <p class="rw-aside-card__title">{{ s.aside_title }}</p>
+          <div class="rw-aside-card__text rw-rte">{{ s.aside_text }}</div>
+          {% render 'rw-button', label: s.aside_button_label, url: s.aside_button_link, style: 'dark', size: 'sm' %}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Comparison table",
+  "tag": "div",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "plain", "label": "Plain rows" }, { "value": "lines", "label": "Rows with dividers" }], "default": "plain" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "SHEatine™ vs. ordinary Creatine" },
+    { "type": "select", "id": "heading_size", "label": "Heading size", "options": [{ "value": "lg", "label": "Large" }, { "value": "md", "label": "Medium" }], "default": "lg" },
+    { "type": "select", "id": "align", "label": "Heading alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }], "default": "center" },
+    { "type": "text", "id": "col_label", "label": "First column header" },
+    { "type": "text", "id": "col_a", "label": "Column A header", "default": "SHEatine™" },
+    { "type": "text", "id": "col_b", "label": "Column B header", "info": "Leave blank for a two-column table.", "default": "Typical creatine monohydrate" },
+    { "type": "header", "content": "Side card" },
+    { "type": "text", "id": "aside_eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "aside_title", "label": "Title", "info": "Leave blank to hide the card." },
+    { "type": "richtext", "id": "aside_text", "label": "Text" },
+    { "type": "text", "id": "aside_button_label", "label": "Button label" },
+    { "type": "url", "id": "aside_button_link", "label": "Button link" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#FFFFFF" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "dark" },
+    { "type": "range", "id": "max_width", "label": "Max width", "min": 600, "max": 1160, "step": 20, "unit": "px", "default": 1160 },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Form" },
+        { "type": "text", "id": "a", "label": "Column A", "default": "Creatine HCl, highly concentrated" },
+        { "type": "text", "id": "b", "label": "Column B", "default": "Creatine monohydrate" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "RW Comparison table",
+      "blocks": [
+        { "type": "row", "settings": { "label": "Form", "a": "Creatine HCl, highly concentrated", "b": "Creatine monohydrate" } },
+        { "type": "row", "settings": { "label": "Uptake", "a": "7X better than monohydrate", "b": "Baseline" } },
+        { "type": "row", "settings": { "label": "Daily serving", "a": "1 scoop (2g)", "b": "Larger scoops" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,118 @@
+{%- liquid
+  assign s = section.settings
+  assign product = s.product
+  assign variant = product.selected_or_first_available_variant
+  assign classes = 'rw-kit rw-kit--' | append: s.layout
+  if s.image != blank
+    assign image = s.image
+  else
+    assign image = product.featured_image
+  endif
+  assign rating = product.metafields.reviews.rating.value.rating | default: s.rating
+  if s.button_link != blank
+    assign button_url = s.button_link
+  else
+    assign button_url = product.url
+  endif
+-%}
+
+<section {% render 'rw-section-attrs', section: section, class: classes %}>
+  <div class="rw-container">
+    <div class="rw-kit__grid">
+      <div class="rw-kit__visual">
+        {% render 'rw-media', image: image, shape: 'none', sizes: '(min-width: 990px) 45vw, 90vw', placeholder: 'product-apparel-1' %}
+      </div>
+
+      <div class="rw-kit__content">
+        {%- if s.layout == 'banner' -%}
+          <div class="rw-kit__head">
+            <p class="rw-eyebrow">{{ s.eyebrow }}</p>
+            {% render 'rw-stars', rating: rating, label: s.rating_label, size: 'sm' %}
+          </div>
+          {% render 'rw-heading', heading: s.heading, text: s.text, size: 'lg' %}
+          <div class="rw-actions">
+            <a href="{{ button_url }}" class="rw-btn rw-btn--primary rw-btn--split">
+              <span class="rw-btn__price">
+                {%- if variant.compare_at_price > variant.price -%}<s>{{ variant.compare_at_price | money }}</s>{%- endif -%}
+                {{ variant.price | money }}
+              </span>
+              <span class="rw-btn__divider" aria-hidden="true"></span>
+              <span class="rw-btn__label">{{ s.button_label }}</span>
+            </a>
+          </div>
+        {%- else -%}
+          {% render 'rw-heading', eyebrow: s.eyebrow, heading: s.heading, text: s.text, size: 'lg' %}
+
+          {%- if section.blocks.size > 0 -%}
+            <ul class="rw-kit__items" role="list">
+              {%- for block in section.blocks -%}
+                <li {{ block.shopify_attributes }}>
+                  <strong>{{ block.settings.name }}</strong>
+                  <span>{{ block.settings.text }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          <div class="rw-kit__bar">
+            {% render 'rw-stars', rating: rating, label: s.rating_label, size: 'sm' %}
+            <div class="rw-kit__price">
+              <span>
+                {{ variant.price | money }}
+                {%- if variant.compare_at_price > variant.price %} <s>{{ variant.compare_at_price | money }}</s>{%- endif -%}
+              </span>
+              {% render 'rw-button', label: s.button_label, url: button_url, size: 'sm' %}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Featured kit",
+  "tag": "div",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "options": [{ "value": "split", "label": "Split with item list" }, { "value": "banner", "label": "Cross-sell banner" }], "default": "split" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "image_picker", "id": "image", "label": "Image override", "info": "Defaults to the product's featured image." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "JJ's favorite" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Your first step to <em>building muscle</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p><strong>The Muscle First Kit</strong> gives you everything you need to start, in one kit.</p>" },
+    { "type": "text", "id": "rating", "label": "Fallback rating", "default": "4.7", "info": "Used when the product has no reviews.rating metafield." },
+    { "type": "text", "id": "rating_label", "label": "Rating label", "default": "4.7 avg" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the kit" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to the product page." },
+    { "type": "color", "id": "background", "label": "Background", "default": "#FFFFFF" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "dark" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Kit item",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "SHEatine™ Creatine HCl" },
+        { "type": "text", "id": "text", "label": "Description", "default": "The base layer for strength and power output." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "RW Featured kit",
+      "blocks": [
+        { "type": "item", "settings": { "name": "SHEatine™ Creatine HCl", "text": "The base layer for strength and power output." } },
+        { "type": "item", "settings": { "name": "Amino Power Powder", "text": "Free-form essential amino acids to support muscle." } },
+        { "type": "item", "settings": { "name": "ElectroReplenish", "text": "Electrolytes for hydration while you train." } }
+      ]
+    },
+    {
+      "name": "RW Kit cross-sell banner",
+      "settings": { "layout": "banner", "eyebrow": "Better together", "heading": "The Muscle First kit", "text": "<p>SHEatine, Amino Power Powder, and ElectroReplenish together: everything you need to start building.</p>", "background": "#E3DCD2" }
+    }
+  ]
+}
+{% endschema %}

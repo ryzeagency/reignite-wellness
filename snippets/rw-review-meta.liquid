@@ -1,0 +1,13 @@
+{% doc %}
+  Reviewer avatar initial + name + verified badge.
+
+  @param {string} name - Reviewer name
+  @param {string} [verified_label] - Verified label, defaults to "Verified customer"
+{% enddoc %}
+<p class="rw-review__meta">
+  <span class="rw-avatar" aria-hidden="true">{{ name | strip | slice: 0 | upcase | default: '?' }}</span>
+  <span>{{ name }}</span>
+  {%- if verified_label != false -%}
+    <span class="rw-verified">{{ verified_label | default: 'Verified customer' }}</span>
+  {%- endif -%}
+</p>

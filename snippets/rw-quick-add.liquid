@@ -1,0 +1,48 @@
+{% doc %}
+  "$44.95 | ADD TO CART" pill. A real product form, so it works without JS; reignite.js
+  intercepts it and routes the add through Horizon's cart drawer.
+
+  @param {object} product - Product
+  @param {string} [label] - Button label, defaults to "Add to cart"
+  @param {boolean} [show_compare] - Show the compare-at price struck through
+  @param {boolean} [subscribe] - Add the first selling plan (Subscribe & Save) when available
+  @param {string} [size] - md | sm
+  @param {string} [id_prefix] - Unique prefix for the form id (pass section.id)
+{% enddoc %}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign label = label | default: 'Add to cart'
+  assign selling_plan = blank
+  if subscribe and product.selling_plan_groups.size > 0
+    assign selling_plan = product.selling_plan_groups.first.selling_plans.first
+  endif
+  assign form_id = 'rw-qa-' | append: id_prefix | append: '-' | append: product.id
+-%}
+{%- if product != blank -%}
+  {%- form 'product', product, id: form_id, class: 'rw-quick-add', data-rw-quick-add: '', data-product-id: product.id -%}
+    <input type="hidden" name="id" value="{{ variant.id }}">
+    <input type="hidden" name="quantity" value="1">
+    {%- if selling_plan != blank -%}
+      <input type="hidden" name="selling_plan" value="{{ selling_plan.id }}">
+    {%- endif -%}
+    <button
+      type="submit"
+      class="rw-btn rw-btn--primary rw-btn--{{ size | default: 'md' }} rw-btn--split"
+      {% unless variant.available %}
+        disabled
+      {% endunless %}
+    >
+      <span class="rw-btn__price">
+        {%- if show_compare and variant.compare_at_price > variant.price -%}
+          <s>{{ variant.compare_at_price | money }}</s>
+        {% endif -%}
+        {{- variant.price | money -}}
+      </span>
+      <span class="rw-btn__divider" aria-hidden="true"></span>
+      <span class="rw-btn__label">
+        {%- if variant.available -%}{{ label }}{%- else -%}{{ 'content.product_badge_sold_out' | t }}{%- endif -%}
+      </span>
+      <span class="rw-btn__added" aria-hidden="true">✓</span>
+    </button>
+  {%- endform -%}
+{%- endif -%}

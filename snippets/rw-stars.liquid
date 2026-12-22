@@ -1,0 +1,19 @@
+{% doc %}
+  Five-star rating row.
+
+  @param {number} [rating] - Rating out of 5 (decimals allowed), defaults to 5
+  @param {string} [label] - Text shown after the stars, e.g. "4.7 avg" or "41 reviews"
+  @param {string} [size] - sm | md
+{% enddoc %}
+{%- liquid
+  assign rating = rating | default: 5 | times: 1.0
+  assign pct = rating | divided_by: 5.0 | times: 100 | round
+-%}
+<span class="rw-stars rw-stars--{{ size | default: 'md' }}">
+  <span class="rw-stars__icons" style="--rw-rating: {{ pct }}%;" role="img" aria-label="{{ rating | round: 1 }} / 5">
+    <span aria-hidden="true">★★★★★</span>
+  </span>
+  {%- if label != blank -%}
+    <span class="rw-stars__label">{{ label }}</span>
+  {%- endif -%}
+</span>

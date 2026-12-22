@@ -1,0 +1,47 @@
+{%- liquid
+  assign s = section.settings
+  assign points = s.points | newline_to_br | split: '<br />'
+-%}
+
+<section {% render 'rw-section-attrs', section: section, class: 'rw-banner' %}>
+  <div class="rw-container">
+    <div class="rw-banner__grid">
+      <div class="rw-banner__visual">
+        {% render 'rw-media', image: s.image, shape: 'none', sizes: '(min-width: 990px) 45vw, 90vw', placeholder: 'product-apparel-2' %}
+      </div>
+      <div class="rw-split__content">
+        {% render 'rw-heading', eyebrow: s.eyebrow, heading: s.heading, text: s.text, size: 'md' %}
+        <ul class="rw-banner__points" role="list">
+          {%- for point in points -%}
+            {%- assign p = point | strip -%}
+            {%- if p != blank -%}<li><span>{{ p }}</span></li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {%- if s.button_label != blank -%}
+          <div class="rw-actions">{% render 'rw-button', label: s.button_label, url: s.button_link, style: 'dark', size: 'sm' %}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Subscribe banner",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Product image", "info": "Transparent PNG works best." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Subscribe & save" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "You’re in charge of <em>every delivery</em>" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "points", "label": "Points", "info": "One per line.", "default": "Free US shipping $99+\nSkip, swap, or pause anytime\nEarn JJ Power Points on every renewal" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#A39686" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "light" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "presets": [{ "name": "RW Subscribe banner" }]
+}
+{% endschema %}

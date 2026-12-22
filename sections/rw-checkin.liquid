@@ -1,0 +1,65 @@
+{%- assign s = section.settings -%}
+
+<section {% render 'rw-section-attrs', section: section, class: 'rw-checkin' %}>
+  <div class="rw-checkin__bg">
+    {%- if s.image != blank -%}
+      {{ s.image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400', alt: s.image.alt | escape }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'rw-placeholder' }}
+    {%- endif -%}
+  </div>
+
+  <div class="rw-container">
+    <div class="rw-checkin__inner">
+      <form id="rw-checkin" class="rw-checkin__card" action="{{ s.form_action | default: routes.root_url }}" method="get">
+        {% render 'rw-heading', heading: s.heading, text: s.text, align: 'center', size: 'md' %}
+
+        <div class="rw-checkin__fields">
+          <label class="rw-field">
+            {{ s.label_age }}
+            <input type="number" name="age" min="18" max="110" inputmode="numeric" required>
+          </label>
+          <label class="rw-field">
+            {{ s.label_gender }}
+            <select name="gender" required>
+              <option value="" disabled selected></option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="other">Prefer not to say</option>
+            </select>
+          </label>
+          <label class="rw-field">
+            {{ s.label_height }}
+            <input type="text" name="height" placeholder="5'6&quot;" required>
+          </label>
+          <label class="rw-field">
+            {{ s.label_weight }}
+            <input type="number" name="weight" min="60" max="600" inputmode="numeric" placeholder="lbs" required>
+          </label>
+        </div>
+
+        <button type="submit" class="rw-btn rw-btn--primary">{{ s.button_label }}</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Metabolism check-in",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "The Metabolism <em>Check-In</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Weight, body fat %, fat-free mass, waist. A few numbers, and your results point you straight to the right products and a kit.</p>" },
+    { "type": "url", "id": "form_action", "label": "Results page", "info": "The answers are sent to this page as URL parameters (age, gender, height, weight)." },
+    { "type": "text", "id": "label_age", "label": "Age label", "default": "Age" },
+    { "type": "text", "id": "label_gender", "label": "Gender label", "default": "Gender" },
+    { "type": "text", "id": "label_height", "label": "Height label", "default": "Height" },
+    { "type": "text", "id": "label_weight", "label": "Weight label", "default": "Weight" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get started" },
+    { "type": "color", "id": "background", "label": "Background (behind image)", "default": "#E3DCD2" }
+  ],
+  "presets": [{ "name": "RW Metabolism check-in" }]
+}
+{% endschema %}

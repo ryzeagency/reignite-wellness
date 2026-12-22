@@ -1,0 +1,74 @@
+{%- liquid
+  assign s = section.settings
+  assign networks = 'facebook,instagram,x,youtube,tiktok' | split: ','
+-%}
+
+<section {% render 'rw-section-attrs', section: section, class: 'rw-social' %}>
+  <div class="rw-container">
+    <div class="rw-social__head">
+      {% render 'rw-heading', eyebrow: s.eyebrow, heading: s.heading, size: 'md' %}
+      <div class="rw-social__icons">
+        {%- for network in networks -%}
+          {%- liquid
+            assign url_key = network | append: '_url'
+            assign url = s[url_key]
+          -%}
+          {%- if url != blank -%}
+            <a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ network | capitalize }}">
+              {% render 'rw-social-icon', name: network %}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="rw-social__grid" style="--rw-cols: {{ section.blocks.size | at_least: 1 | at_most: 6 }};">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}" target="_blank" rel="noopener" {{ block.shopify_attributes }} aria-label="{{ block.settings.image.alt | default: 'Social post' | escape }}">
+            {% render 'rw-media', image: block.settings.image, shape: 'none', sizes: '(min-width: 990px) 18vw, 45vw', placeholder: 'lifestyle-1' %}
+          </a>
+        {%- else -%}
+          <div {{ block.shopify_attributes }}>
+            {% render 'rw-media', image: block.settings.image, shape: 'none', sizes: '(min-width: 990px) 18vw, 45vw', placeholder: 'lifestyle-1' %}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Social feed",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Social" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "<em>Follow along with JJ</em>" },
+    { "type": "header", "content": "Social accounts" },
+    { "type": "url", "id": "facebook_url", "label": "Facebook" },
+    { "type": "url", "id": "instagram_url", "label": "Instagram" },
+    { "type": "url", "id": "x_url", "label": "X" },
+    { "type": "url", "id": "youtube_url", "label": "YouTube" },
+    { "type": "url", "id": "tiktok_url", "label": "TikTok" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#F4F2EE" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "dark" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 120 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Post",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "RW Social feed", "blocks": [{ "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }] }
+  ]
+}
+{% endschema %}

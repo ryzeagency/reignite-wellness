@@ -1,0 +1,99 @@
+{%- liquid
+  assign s = section.settings
+  assign classes = 'rw-reviews rw-reviews--' | append: s.layout
+  if s.layout == 'stacked'
+    assign align = 'center'
+  else
+    assign align = 'left'
+  endif
+-%}
+
+<section {% render 'rw-section-attrs', section: section, class: classes %}>
+  <div class="rw-container">
+    <div class="rw-reviews__layout">
+      <div class="rw-reviews__intro">
+        {% render 'rw-heading', eyebrow: s.eyebrow, heading: s.heading, text: s.text, align: align, size: 'lg' %}
+        {% render 'rw-button', label: s.button_label, url: s.button_link, style: 'light' %}
+      </div>
+
+      <div class="rw-carousel" data-rw-carousel>
+        <div class="rw-carousel__track" data-rw-track tabindex="0" aria-label="{{ s.heading | strip_html | escape }}">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'video' -%}
+              <div class="rw-review rw-review--video" {{ block.shopify_attributes }}>
+                {% render 'rw-media',
+                  image: block.settings.image,
+                  video: block.settings.video,
+                  video_url: block.settings.video_url,
+                  shape: 'none',
+                  ratio: '4 / 5',
+                  caption: block.settings.caption,
+                  sizes: '280px',
+                  placeholder: 'lifestyle-1'
+                %}
+              </div>
+            {%- else -%}
+              <figure class="rw-review" style="margin: 0;" {{ block.shopify_attributes }}>
+                {% render 'rw-stars', rating: block.settings.rating, size: 'lg' %}
+                <blockquote class="rw-review__text" style="margin: 0;">“{{ block.settings.text }}”</blockquote>
+                <figcaption>{% render 'rw-review-meta', name: block.settings.name %}</figcaption>
+              </figure>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if section.blocks.size > 3 -%}
+          <div class="rw-carousel__nav">
+            <button type="button" data-rw-scroll="prev" aria-label="Previous reviews">&larr;</button>
+            <button type="button" data-rw-scroll="next" aria-label="Next reviews">&rarr;</button>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Reviews carousel",
+  "tag": "div",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "options": [{ "value": "side", "label": "Heading left" }, { "value": "stacked", "label": "Heading centered above" }], "default": "side" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "From the community" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Verified <em>Reviews</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>See what the Reignite Wellness community has to say about how we’ve helped reach their goals.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "View all reviews" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#5A6B82" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "light" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "text", "label": "Review", "default": "Since I started taking the SHEatine™ 6 months ago, I have noticed a difference in my energy. I don’t feel tired all day like I use to." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Natazha F." }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Video review",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Poster image" },
+        { "type": "video", "id": "video", "label": "Shopify-hosted video" },
+        { "type": "video_url", "id": "video_url", "label": "Or YouTube / Vimeo URL", "accept": ["youtube", "vimeo"] },
+        { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "RW Reviews carousel",
+      "blocks": [{ "type": "review" }, { "type": "video" }, { "type": "review" }, { "type": "review" }]
+    }
+  ]
+}
+{% endschema %}

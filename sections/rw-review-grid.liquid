@@ -1,0 +1,91 @@
+{%- liquid
+  assign s = section.settings
+  assign filter_list = s.filters | split: ','
+-%}
+
+<section {% render 'rw-section-attrs', section: section, class: 'rw-review-grid' %}>
+  <div class="rw-container" data-rw-filter-root>
+    <div class="rw-review-grid__head">
+      {% render 'rw-heading', eyebrow: s.eyebrow, heading: s.heading, size: 'md' %}
+      {%- if s.filters != blank -%}
+        <div class="rw-filters" role="group" aria-label="Filter reviews">
+          <button type="button" data-rw-filter="all" aria-pressed="true">{{ s.all_label }}</button>
+          {%- for f in filter_list -%}
+            {%- assign f = f | strip -%}
+            <button type="button" data-rw-filter="{{ f | handleize }}" aria-pressed="false">{{ f }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="rw-review-grid__list">
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'review' -%}{%- continue -%}{%- endif -%}
+        {%- assign tag = block.settings.category | strip -%}
+        <figure class="rw-review-card" style="margin: 0;" data-rw-filter-item="{{ tag | handleize }}" {{ block.shopify_attributes }}>
+          <div class="rw-review-card__top">
+            {% render 'rw-stars', rating: block.settings.rating, size: 'sm' %}
+            {%- if tag != blank -%}
+              <span class="rw-pill rw-pill--{{ tag | handleize }}">{{ tag }}</span>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.product != blank -%}
+            <a href="{{ block.settings.product.url }}" class="rw-review-card__product" style="color: inherit; text-decoration: none;">{{ block.settings.product.title }}</a>
+          {%- elsif block.settings.product_name != blank -%}
+            <span class="rw-review-card__product">{{ block.settings.product_name }}</span>
+          {%- endif -%}
+          <blockquote class="rw-review-card__text" style="margin: 0;">{{ block.settings.text }}</blockquote>
+          <figcaption>{% render 'rw-review-meta', name: block.settings.name, verified_label: 'Verified' %}</figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+
+    {%- if s.footnote != blank -%}
+      <p class="rw-footnote">{{ s.footnote }}</p>
+    {%- endif -%}
+
+    {% comment %} Reviews app blocks (Okendo, Judge.me, Yotpo…) render below the grid. {% endcomment %}
+    {%- for block in section.blocks -%}
+      {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Review grid",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Verified <em>reviews</em>" },
+    { "type": "text", "id": "filters", "label": "Filter pills", "info": "Comma-separated. Must match each review's category.", "default": "Build, Fuel, Balance, Burn" },
+    { "type": "text", "id": "all_label", "label": "All filter label", "default": "All" },
+    { "type": "text", "id": "footnote", "label": "Footnote" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#F4F2EE" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "dark" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "category", "label": "Category", "default": "Build" },
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "product_name", "label": "Product name (if no product)", "default": "SHEatine™ Creatine" },
+        { "type": "textarea", "id": "text", "label": "Review", "default": "Since I started taking the SHEatine 6 months ago, I have noticed a difference in my energy. I don’t feel tired all day like I use to." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Natazha F." }
+      ]
+    },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "RW Review grid",
+      "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,26 @@
+{% doc %}
+  Eyebrow + heading + optional intro text. Headings come from inline_richtext settings, so
+  editors use italic/bold in the editor for the "serif italic" emphasis from the design.
+
+  @param {string} [eyebrow] - Small uppercase label
+  @param {string} [heading] - Heading HTML (inline richtext)
+  @param {string} [text] - Intro paragraph HTML (richtext)
+  @param {string} [tag] - Heading tag, defaults to h2
+  @param {string} [size] - xl | lg | md | sm, defaults to lg
+  @param {string} [align] - left | center
+{% enddoc %}
+{%- assign tag = tag | default: 'h2' -%}
+{%- assign size = size | default: 'lg' -%}
+{%- if eyebrow != blank or heading != blank or text != blank -%}
+  <div class="rw-heading rw-heading--{{ size }} rw-align-{{ align | default: 'left' }}">
+    {%- if eyebrow != blank -%}
+      <p class="rw-eyebrow">{{ eyebrow }}</p>
+    {%- endif -%}
+    {%- if heading != blank -%}
+      <{{ tag }} class="rw-title">{{ heading }}</{{ tag }}>
+    {%- endif -%}
+    {%- if text != blank -%}
+      <div class="rw-intro rw-rte">{{ text }}</div>
+    {%- endif -%}
+  </div>
+{%- endif -%}

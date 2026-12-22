@@ -1,0 +1,222 @@
+{%- liquid
+  assign s = section.settings
+  assign classes = 'rw-columns rw-columns--' | append: s.style
+  assign columns = section.blocks | where: 'type', 'column'
+  assign accordions = section.blocks | where: 'type', 'accordion'
+  assign col_count = s.columns
+  case s.style
+    when 'stats', 'lines', 'rules'
+      assign gap = '32px'
+    else
+      assign gap = '16px'
+  endcase
+  case s.style
+    when 'products'
+      assign media_ratio = '4 / 3'
+      assign media_shape = 'none'
+    when 'videos'
+      assign media_ratio = '4 / 5'
+      assign media_shape = 'rounded'
+    when 'posts'
+      assign media_ratio = '16 / 9'
+      assign media_shape = 'rounded'
+    else
+      assign media_ratio = '16 / 10'
+      assign media_shape = 'rounded'
+  endcase
+-%}
+
+<section {% render 'rw-section-attrs', section: section, class: classes %}>
+  <div class="rw-container">
+    {%- if s.eyebrow != blank or s.heading != blank or s.text != blank or s.button_label != blank -%}
+      <div class="rw-columns__head"{% if s.align == 'center' %} style="justify-content: center;"{% endif %}>
+        {% render 'rw-heading', eyebrow: s.eyebrow, heading: s.heading, text: s.text, align: s.align, size: s.heading_size %}
+        {% render 'rw-button', label: s.button_label, url: s.button_link, style: 'outline', size: 'sm' %}
+      </div>
+    {%- endif -%}
+
+    <div class="rw-columns__grid" style="--rw-cols: {{ col_count }}; --rw-col-gap: {{ gap }};">
+      {%- if columns.size == 0 and s.blog != blank -%}
+        {%- for article in s.blog.articles limit: col_count -%}
+          <article class="rw-col">
+            <a href="{{ article.url }}">
+              {% render 'rw-media', image: article.image, shape: 'rounded', ratio: media_ratio, sizes: '(min-width: 990px) 30vw, 90vw' %}
+            </a>
+            {%- if article.tags.size > 0 -%}
+              <span><span class="rw-pill rw-pill--{{ article.tags.first | handleize }}">{{ article.tags.first }}</span></span>
+            {%- endif -%}
+            <h3 class="rw-col__title"><a href="{{ article.url }}">{{ article.title }}</a></h3>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+
+      {%- for block in columns -%}
+        {%- liquid
+          assign b = block.settings
+          assign col_classes = 'rw-col'
+          if b.tint != 'none'
+            assign col_classes = col_classes | append: ' rw-col--tint-' | append: b.tint
+          endif
+          if b.highlight
+            assign col_classes = col_classes | append: ' rw-col--highlight'
+          endif
+        -%}
+        <div class="{{ col_classes }}" {{ block.shopify_attributes }}>
+          {%- if b.image != blank or b.video_url != blank or s.style == 'videos' or s.style == 'products' -%}
+            {%- if b.link != blank and b.video_url == blank -%}<a href="{{ b.link }}" tabindex="-1" aria-hidden="true">{%- endif -%}
+            {% render 'rw-media',
+              image: b.image,
+              video_url: b.video_url,
+              shape: media_shape,
+              ratio: media_ratio,
+              caption: b.caption,
+              sizes: '(min-width: 990px) 30vw, 90vw',
+              placeholder: 'product-apparel-1'
+            %}
+            {%- if b.link != blank and b.video_url == blank -%}</a>{%- endif -%}
+          {%- endif -%}
+
+          {%- if s.show_numbers -%}
+            <span class="rw-col__number" aria-hidden="true">{{ forloop.index }}</span>
+          {%- endif -%}
+
+          {%- if b.pill != blank -%}
+            <span><span class="rw-pill rw-pill--{{ b.pill | handleize }}">{{ b.pill }}</span></span>
+          {%- endif -%}
+          {%- if b.label != blank and s.style != 'offers' -%}
+            <p class="rw-col__label">{{ b.label }}</p>
+          {%- endif -%}
+          {%- if b.title != blank -%}
+            <h3 class="rw-col__title">
+              {%- if s.style == 'posts' and b.link != blank -%}<a href="{{ b.link }}">{{ b.title }}</a>{%- else -%}{{ b.title }}{%- endif -%}
+            </h3>
+          {%- endif -%}
+          {%- if b.label != blank and s.style == 'offers' -%}
+            <p class="rw-col__label">{{ b.label }}</p>
+          {%- endif -%}
+          {%- if b.text != blank -%}
+            <div class="rw-col__text rw-rte">{{ b.text }}</div>
+          {%- endif -%}
+          {%- if b.checklist != blank -%}
+            {%- assign lines = b.checklist | newline_to_br | split: '<br />' -%}
+            <ul class="rw-checks" role="list">
+              {%- for line in lines -%}
+                {%- assign item = line | strip -%}
+                {%- if item != blank -%}<li><span>{{ item }}</span></li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if b.link_label != blank -%}
+            <div class="rw-col__link">{% render 'rw-button', label: b.link_label, url: b.link, style: 'link', size: 'sm' %}</div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if accordions.size > 0 -%}
+      <div class="rw-columns__accordions">
+        {%- for block in accordions -%}
+          <details class="rw-accordion" {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.title }}</summary>
+            <div class="rw-accordion__body rw-rte">{{ block.settings.content }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.footnote != blank -%}
+      <p class="rw-columns__footnote">{{ s.footnote }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Columns",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "stats", "label": "Big stats" },
+        { "value": "lines", "label": "Columns with thin top rule" },
+        { "value": "rules", "label": "Columns with bold top rule" },
+        { "value": "cards", "label": "White cards" },
+        { "value": "tinted", "label": "Tinted cards (Build/Fuel/Balance/Burn)" },
+        { "value": "offers", "label": "Offer tiles (10% / 15% / 20%)" },
+        { "value": "products", "label": "Product cards with checklist" },
+        { "value": "videos", "label": "Video tiles" },
+        { "value": "posts", "label": "Blog posts" }
+      ],
+      "default": "cards"
+    },
+    { "type": "range", "id": "columns", "label": "Columns", "min": 2, "max": 5, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "show_numbers", "label": "Number each column", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Quality <em>you can check</em>" },
+    { "type": "richtext", "id": "text", "label": "Intro" },
+    { "type": "select", "id": "heading_size", "label": "Heading size", "options": [{ "value": "lg", "label": "Large" }, { "value": "md", "label": "Medium" }], "default": "md" },
+    { "type": "select", "id": "align", "label": "Heading alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }], "default": "left" },
+    { "type": "text", "id": "button_label", "label": "Header button label" },
+    { "type": "url", "id": "button_link", "label": "Header button link" },
+    { "type": "blog", "id": "blog", "label": "Blog", "info": "Shows the latest posts when the section has no columns." },
+    { "type": "text", "id": "footnote", "label": "Footnote" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#F4F2EE" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "dark" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "video_url", "id": "video_url", "label": "Video (YouTube / Vimeo)", "accept": ["youtube", "vimeo"] },
+        { "type": "text", "id": "caption", "label": "Media caption" },
+        { "type": "text", "id": "pill", "label": "Pill tag" },
+        { "type": "text", "id": "label", "label": "Label", "info": "Small caps label (or the line under the number on offer tiles)." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Third-party tested" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Every batch is tested by an independent lab.</p>" },
+        { "type": "textarea", "id": "checklist", "label": "Checklist", "info": "One item per line." },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "select", "id": "tint", "label": "Card tint", "options": [{ "value": "none", "label": "Default" }, { "value": "build", "label": "Build (sage)" }, { "value": "fuel", "label": "Fuel (wheat)" }, { "value": "balance", "label": "Balance (blue)" }, { "value": "burn", "label": "Burn (rust)" }, { "value": "plain", "label": "White" }], "default": "none" },
+        { "type": "checkbox", "id": "highlight", "label": "Highlight (solid sage)", "default": false }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Full ingredient list" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Add the ingredient list here.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "RW Columns",
+      "blocks": [
+        { "type": "column", "settings": { "title": "Third-party tested", "text": "<p>Every batch is tested by an independent lab.</p>", "link_label": "View COAs" } },
+        { "type": "column", "settings": { "title": "GMP manufactured", "text": "<p>Made in facilities that follow good manufacturing practices.</p>" } },
+        { "type": "column", "settings": { "title": "Full supplement facts", "text": "<p>Every product page shows the full label.</p>" } },
+        { "type": "column", "settings": { "title": "100% no-risk guarantee", "text": "<p>If it’s not for you, we’ll make it right.</p>", "link_label": "Read the guarantee" } }
+      ],
+      "settings": { "columns": 4 }
+    },
+    {
+      "name": "RW Stats bar",
+      "settings": { "style": "stats", "columns": 4, "heading": "", "background": "#3F5260", "tone": "light", "padding_top": 40, "padding_bottom": 40 },
+      "blocks": [
+        { "type": "column", "settings": { "title": "7x", "text": "<p>Higher concentration than creatine monohydrate</p>" } },
+        { "type": "column", "settings": { "title": "0", "text": "<p>Artificial flavors, colors or sweeteners</p>" } },
+        { "type": "column", "settings": { "title": "2g", "text": "<p>One small scoop a day</p>" } },
+        { "type": "column", "settings": { "title": "NSF", "text": "<p>Made with Creatine HCl that is NSF Certified for Sport®</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

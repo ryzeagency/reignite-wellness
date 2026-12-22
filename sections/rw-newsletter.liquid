@@ -1,0 +1,50 @@
+{%- assign s = section.settings -%}
+
+<section {% render 'rw-section-attrs', section: section, class: 'rw-newsletter' %}>
+  <div class="rw-container">
+    <div class="rw-newsletter__grid">
+      {% render 'rw-heading', heading: s.heading, text: s.text, size: 'sm' %}
+
+      {%- form 'customer', id: 'rw-newsletter-form', class: 'rw-newsletter__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label for="rw-newsletter-email-{{ section.id }}">{{ s.label }}</label>
+        <div class="rw-newsletter__row">
+          <input
+            id="rw-newsletter-email-{{ section.id }}"
+            type="email"
+            name="contact[email]"
+            autocomplete="email"
+            placeholder="{{ s.placeholder | escape }}"
+            required
+          >
+          <button type="submit" class="rw-btn rw-btn--dark rw-btn--sm">{{ s.button_label }}</button>
+        </div>
+        {%- if form.posted_successfully? -%}
+          <p class="rw-form-message" role="status">{{ s.success }}</p>
+        {%- elsif form.errors -%}
+          <p class="rw-form-message" role="alert">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Newsletter",
+  "tag": "div",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Get simple nutrition tips <em>from JJ</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>One email a month, plus a free guide to protein-packed smoothies (30g+ each).</p>" },
+    { "type": "text", "id": "label", "label": "Field label", "default": "Email address" },
+    { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "you@email.com" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign up" },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thanks for signing up!" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#E6EBEE" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "dark" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "presets": [{ "name": "RW Newsletter" }]
+}
+{% endschema %}

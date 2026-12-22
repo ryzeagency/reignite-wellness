@@ -1,0 +1,224 @@
+{%- liquid
+  assign s = section.settings
+  assign classes = 'rw-split rw-split--image-' | append: s.image_position
+  if s.align_bottom
+    assign classes = classes | append: ' rw-split--align-bottom'
+  endif
+  case s.image_width
+    when 'narrow'
+      assign split = '0.8fr 1.2fr'
+    when 'wide'
+      assign split = '1.2fr 0.8fr'
+    else
+      assign split = '1fr 1fr'
+  endcase
+  if s.image_position == 'right'
+    case s.image_width
+      when 'narrow'
+        assign split = '1.2fr 0.8fr'
+      when 'wide'
+        assign split = '0.8fr 1.2fr'
+    endcase
+  endif
+-%}
+
+<section {% render 'rw-section-attrs', section: section, class: classes %}>
+  <div class="rw-container">
+    <div class="rw-split__grid" style="--rw-split: {{ split }};">
+      <div class="rw-split__visual">
+        {%- if s.show_deco -%}<span class="rw-split__deco" aria-hidden="true"></span>{%- endif -%}
+        {%- liquid
+          case s.image_shape
+            when 'arch'
+              assign ratio = '4 / 5'
+            when 'circle'
+              assign ratio = '1'
+            when 'none'
+              assign ratio = ''
+            else
+              assign ratio = '4 / 3'
+          endcase
+        -%}
+        {% render 'rw-media',
+          image: s.image,
+          video: s.video,
+          video_url: s.video_url,
+          shape: s.image_shape,
+          ratio: ratio,
+          caption: s.caption,
+          sizes: '(min-width: 990px) 45vw, 90vw',
+          placeholder: 'lifestyle-2'
+        %}
+      </div>
+
+      <div class="rw-split__content">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'heading' -%}
+              <div {{ block.shopify_attributes }}>
+                {% render 'rw-heading',
+                  eyebrow: block.settings.eyebrow,
+                  heading: block.settings.heading,
+                  text: block.settings.text,
+                  size: block.settings.size
+                %}
+              </div>
+            {%- when 'text' -%}
+              <div class="rw-rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            {%- when 'quote' -%}
+              <div class="rw-heading" {{ block.shopify_attributes }}>
+                <blockquote class="rw-quote" style="margin: 0;">{{ block.settings.quote }}</blockquote>
+                {%- if block.settings.text != blank -%}
+                  <div class="rw-rte">{{ block.settings.text }}</div>
+                {%- endif -%}
+                {%- if block.settings.name != blank -%}
+                  <p class="rw-cite">
+                    <strong>{{ block.settings.name }}</strong>
+                    <span>{{ block.settings.title }}</span>
+                  </p>
+                {%- endif -%}
+              </div>
+            {%- when 'rows' -%}
+              {%- assign lines = block.settings.rows | newline_to_br | split: '<br />' -%}
+              <div class="rw-rows" {{ block.shopify_attributes }}>
+                {%- for line in lines -%}
+                  {%- assign parts = line | strip | split: '|' -%}
+                  {%- if parts.size > 0 -%}
+                    <div class="rw-row">
+                      <strong>{{ parts[0] | strip }}</strong>
+                      <span>{{ parts[1] | strip }}</span>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- when 'list' -%}
+              {%- assign lines = block.settings.items | newline_to_br | split: '<br />' -%}
+              {%- case block.settings.style -%}
+                {%- when 'checks' -%}
+                  <ul class="rw-checks" role="list" {{ block.shopify_attributes }}>
+                    {%- for line in lines -%}
+                      {%- assign parts = line | strip | split: '|' -%}
+                      {%- if parts.size > 0 -%}
+                        <li>
+                          <span>
+                            {%- if parts.size > 1 -%}<strong>{{ parts[0] | strip }}</strong>{{ parts[1] | strip }}{%- else -%}{{ parts[0] | strip }}{%- endif -%}
+                          </span>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- when 'steps' -%}
+                  <ol class="rw-steps" {{ block.shopify_attributes }}>
+                    {%- for line in lines -%}
+                      {%- assign parts = line | strip | split: '|' -%}
+                      {%- if parts.size > 0 -%}
+                        <li>
+                          <span>
+                            {%- if parts.size > 1 -%}<strong>{{ parts[0] | strip }}</strong>{{ parts[1] | strip }}{%- else -%}{{ parts[0] | strip }}{%- endif -%}
+                          </span>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ol>
+                {%- else -%}
+                  <ul class="rw-bullets" role="list" {{ block.shopify_attributes }}>
+                    {%- for line in lines -%}
+                      {%- assign item = line | strip -%}
+                      {%- if item != blank -%}<li>{{ item }}</li>{%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+              {%- endcase -%}
+            {%- when 'callout' -%}
+              <div class="rw-callout" {{ block.shopify_attributes }}>
+                <div class="rw-rte">{{ block.settings.text }}</div>
+              </div>
+            {%- when 'button' -%}
+              <div class="rw-actions" {{ block.shopify_attributes }}>
+                {% render 'rw-button', label: block.settings.label, url: block.settings.link, style: block.settings.style %}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Image with text",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "video", "id": "video", "label": "Shopify-hosted video" },
+    { "type": "video_url", "id": "video_url", "label": "Or YouTube / Vimeo URL", "accept": ["youtube", "vimeo"] },
+    { "type": "text", "id": "caption", "label": "Image caption" },
+    { "type": "select", "id": "image_shape", "label": "Image shape", "options": [{ "value": "arch", "label": "Arch" }, { "value": "rounded", "label": "Rounded" }, { "value": "circle", "label": "Circle" }, { "value": "none", "label": "Cut-out (no frame)" }], "default": "arch" },
+    { "type": "select", "id": "image_position", "label": "Image position", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "left" },
+    { "type": "select", "id": "image_width", "label": "Image column", "options": [{ "value": "narrow", "label": "Narrow" }, { "value": "equal", "label": "Equal" }, { "value": "wide", "label": "Wide" }], "default": "equal" },
+    { "type": "checkbox", "id": "align_bottom", "label": "Image sits on the bottom edge", "default": false },
+    { "type": "checkbox", "id": "show_deco", "label": "Decorative circle behind image", "default": false },
+    { "type": "color", "id": "background", "label": "Background", "default": "#F4F2EE" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "dark" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "The plan <em>behind every product</em>" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "select", "id": "size", "label": "Size", "options": [{ "value": "xl", "label": "Extra large" }, { "value": "lg", "label": "Large" }, { "value": "md", "label": "Medium" }], "default": "lg" }
+      ]
+    },
+    { "type": "text", "name": "Text", "settings": [{ "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell your story here.</p>" }] },
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        { "type": "inline_richtext", "id": "quote", "label": "Quote", "default": "“Creatine is <em>non-negotiable for women</em>”" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "name", "label": "Name", "default": "JJ Virgin" },
+        { "type": "text", "id": "title", "label": "Credentials" }
+      ]
+    },
+    {
+      "type": "rows",
+      "name": "Label rows",
+      "settings": [
+        { "type": "textarea", "id": "rows", "label": "Rows", "info": "One per line: Label | Description", "default": "Fuel | Protein builds muscle, supports bone, and keeps you full.\nBuild | Lifting heavy enough to signal growth is how you rebuild what you’ve lost.\nRecover | You grow muscle while you recover, not while you train." }
+      ]
+    },
+    {
+      "type": "list",
+      "name": "List",
+      "settings": [
+        { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "bullets", "label": "Bullets with dividers" }, { "value": "checks", "label": "Checkmarks" }, { "value": "steps", "label": "Numbered steps" }], "default": "bullets" },
+        { "type": "textarea", "id": "items", "label": "Items", "info": "One per line. For checkmarks / steps use Title | Description to add a bold title.", "default": "Products organized by chapter\nSuggested use that matches what’s on the page\nA clear starting point, wherever you are today" }
+      ]
+    },
+    { "type": "callout", "name": "Callout", "settings": [{ "type": "richtext", "id": "text", "label": "Text", "default": "<p><strong>Step 1, Build. Feeds Fuel.</strong> Training raises your protein needs, which is where Fuel comes in.</p>" }] },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Get the book" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "primary", "label": "Orange" }, { "value": "dark", "label": "Dark" }, { "value": "outline", "label": "Outline" }, { "value": "link", "label": "Text link" }], "default": "primary" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "RW Image with text",
+      "blocks": [
+        { "type": "heading", "settings": { "eyebrow": "The book", "heading": "The plan <em>behind every product</em>" } },
+        { "type": "list" },
+        { "type": "button" }
+      ]
+    }
+  ]
+}
+{% endschema %}

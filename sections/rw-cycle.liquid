@@ -1,0 +1,134 @@
+{%- liquid
+  assign s = section.settings
+  assign step_count = section.blocks.size
+-%}
+
+<section {% render 'rw-section-attrs', section: section, class: 'rw-cycle' %}>
+  <div class="rw-container" data-rw-tabs>
+    {% render 'rw-heading', eyebrow: s.eyebrow, heading: s.heading, text: s.text, align: 'center', size: 'lg' %}
+
+    <ul class="rw-cycle__steps" role="tablist" style="--rw-cols: {{ step_count | at_most: 4 | at_least: 1 }};">
+      {%- for block in section.blocks -%}
+        {%- assign panel_id = 'rw-panel-' | append: block.id -%}
+        <li class="rw-cycle__step" role="presentation" {{ block.shopify_attributes }}>
+          <button
+            type="button"
+            class="rw-cycle__tab"
+            role="tab"
+            id="rw-tab-{{ block.id }}"
+            data-rw-tab
+            aria-controls="{{ panel_id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+            style="--rw-accent: {{ block.settings.accent }};"
+          >
+            <span class="rw-cycle__icon" aria-hidden="true">
+              {%- if block.settings.icon != blank -%}
+                {{ block.settings.icon | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
+              {%- else -%}
+                {{ block.settings.title | slice: 0 }}
+              {%- endif -%}
+            </span>
+            <span class="rw-cycle__name">{{ block.settings.title }}</span>
+            <span class="rw-cycle__sub">{{ block.settings.subtitle }}</span>
+          </button>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- for block in section.blocks -%}
+      {%- assign collection = block.settings.collection -%}
+      <div
+        class="rw-cycle__panel"
+        id="rw-panel-{{ block.id }}"
+        role="tabpanel"
+        aria-labelledby="rw-tab-{{ block.id }}"
+        data-rw-panel
+        {% unless forloop.first %}
+          hidden
+        {% endunless %}
+      >
+        <div class="rw-cycle__panel-copy">
+          <h3 class="rw-title" style="font-size: clamp(1.75rem, 2.6vw, 2.25rem);">{{ block.settings.title }}:</h3>
+          {%- if block.settings.text != blank -%}
+            <div class="rw-rte">{{ block.settings.text }}</div>
+          {%- endif -%}
+          {%- if collection != blank -%}
+            {%- capture link_label -%}{{ s.link_prefix }} {{ block.settings.title }}{%- endcapture -%}
+            {% render 'rw-button', label: link_label, url: collection.url, style: 'link' %}
+          {%- endif -%}
+        </div>
+
+        <div class="rw-cycle__products">
+          {%- if collection != blank and collection.products_count > 0 -%}
+            {%- for product in collection.products limit: s.products_to_show -%}
+              <div class="rw-card">
+                <a href="{{ product.url }}" class="rw-card__media" tabindex="-1" aria-hidden="true">
+                  {%- if product.featured_image -%}
+                    {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 20vw, 60vw', alt: product.featured_image.alt | escape }}
+                  {%- else -%}
+                    {{ 'product-apparel-1' | placeholder_svg_tag }}
+                  {%- endif -%}
+                </a>
+                <a href="{{ product.url }}" class="rw-card__title">{{ product.title }}</a>
+                {% render 'rw-quick-add', product: product, size: 'sm', id_prefix: block.id %}
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..3) -%}
+              <div class="rw-card">
+                <div class="rw-card__media">{{ 'product-apparel-1' | placeholder_svg_tag }}</div>
+                <span class="rw-card__title">Product name</span>
+                <span class="rw-btn rw-btn--primary rw-btn--sm">$44.95 | Add to cart</span>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Muscle-first cycle",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Muscle first is a cycle, not a checklist" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Build it, nourish it, recover so it grows, and burn fat without losing it. Each part feeds the next, so start wherever you are and shop what fits.</p>" },
+    { "type": "range", "id": "products_to_show", "label": "Products per step", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "text", "id": "link_prefix", "label": "Collection link prefix", "default": "Shop all" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#FFFFFF" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "dark" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Build" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Challenge your muscles" },
+        { "type": "image_picker", "id": "icon", "label": "Icon", "info": "White line icon, about 60 x 60px." },
+        { "type": "color", "id": "accent", "label": "Accent colour", "default": "#5E7670" },
+        { "type": "richtext", "id": "text", "label": "Panel text", "default": "<p>Strength is the starting point. Creatine, amino acids, and collagen support the training you’re already doing, or ready to start.</p>" },
+        { "type": "collection", "id": "collection", "label": "Products from collection" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "RW Muscle-first cycle",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Build", "subtitle": "Challenge your muscles", "accent": "#5E7670" } },
+        { "type": "step", "settings": { "title": "Fuel", "subtitle": "Eat protein first", "accent": "#D4C2A8", "text": "<p>Protein builds muscle, supports bone, and keeps you full. Start every meal with it.</p>" } },
+        { "type": "step", "settings": { "title": "Balance", "subtitle": "Sleep through the night", "accent": "#8A9BB4", "text": "<p>You grow muscle while you recover. Support sleep, stress, and digestion.</p>" } },
+        { "type": "step", "settings": { "title": "Burn", "subtitle": "Lose fat, keep muscle", "accent": "#B8664A", "text": "<p>Lose fat without losing the muscle you worked for.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

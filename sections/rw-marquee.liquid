@@ -1,0 +1,50 @@
+{%- liquid
+  assign s = section.settings
+  assign classes = 'rw-marquee'
+  if s.animate == false
+    assign classes = classes | append: ' rw-marquee--static'
+  endif
+-%}
+<section {% render 'rw-section-attrs', section: section, class: classes %} aria-label="{{ s.label | escape }}">
+  <div class="rw-marquee__track" style="--rw-speed: {{ s.speed }}s;">
+    {%- for i in (1..2) -%}
+      <ul class="rw-marquee__group" role="list" {% if i == 2 %}aria-hidden="true"{% endif %} style="list-style: none; margin: 0; padding: 0;">
+        {%- for block in section.blocks -%}
+          <li class="rw-marquee__item" {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+        {%- endfor -%}
+        {%- if s.animate -%}
+          {%- for block in section.blocks -%}
+            <li class="rw-marquee__item" aria-hidden="true">{{ block.settings.text }}</li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "RW Trust marquee",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Accessible label", "default": "Credentials" },
+    { "type": "checkbox", "id": "animate", "label": "Scroll continuously", "default": true },
+    { "type": "range", "id": "speed", "label": "Speed (seconds per loop)", "min": 10, "max": 90, "step": 5, "default": 40 },
+    { "type": "color", "id": "background", "label": "Background", "default": "#4B5D6B" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "light" }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Item", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "4x New York Times bestselling author" }] }
+  ],
+  "presets": [
+    {
+      "name": "RW Trust marquee",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Created with JJ Virgin, Fitness Hall of Famer" } },
+        { "type": "item", "settings": { "text": "4x New York Times bestselling author" } },
+        { "type": "item", "settings": { "text": "Formulated with triple-board certified expertise" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

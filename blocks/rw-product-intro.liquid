@@ -1,0 +1,30 @@
+{%- liquid
+  assign product = closest.product
+  assign tagline = product.metafields.custom.subtitle.value | default: block.settings.tagline
+  assign intro = product.metafields.custom.short_description
+  if intro.type == 'rich_text_field'
+    assign intro_html = intro | metafield_tag
+  elsif intro != blank
+    assign intro_html = intro.value | newline_to_br
+  else
+    assign intro_html = product.description | strip_html | truncatewords: block.settings.words
+  endif
+-%}
+
+<div class="rw-product-intro" style="display: grid; gap: 8px; font-size: 0.9375rem; line-height: 1.55;" {{ block.shopify_attributes }}>
+  {%- if tagline != blank -%}<p style="margin: 0;">{{ tagline }}</p>{%- endif -%}
+  {%- if intro_html != blank -%}<div class="rw-rte" style="opacity: 0.85;">{{ intro_html }}</div>{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "RW Product intro",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "Tagline from the custom.subtitle metafield, then custom.short_description (or the start of the description)." },
+    { "type": "text", "id": "tagline", "label": "Fallback tagline" },
+    { "type": "range", "id": "words", "label": "Description words when no short description", "min": 10, "max": 80, "step": 5, "default": 40 }
+  ],
+  "presets": [{ "name": "RW Product intro" }]
+}
+{% endschema %}

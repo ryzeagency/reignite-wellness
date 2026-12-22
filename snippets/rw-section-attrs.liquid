@@ -1,0 +1,21 @@
+{% doc %}
+  Outputs the class + inline style attributes shared by every rw- section:
+  background colour, light/dark text tone and vertical padding.
+
+  @param {object} section - The section object
+  @param {string} [class] - Extra classes
+
+  @example
+  <section {% render 'rw-section-attrs', section: section, class: 'rw-hero' %}>
+{% enddoc %}
+{%- liquid
+  assign s = section.settings
+  assign tone = s.tone | default: 'dark'
+  assign pt = s.padding_top | default: 0
+  assign pb = s.padding_bottom | default: 0
+-%}
+id="rw-{{ section.id }}" class="rw-section rw-tone-{{ tone }} {{ class }}" style="
+{%- if s.background != blank and s.background.alpha != 0 -%}--rw-bg: {{ s.background }};{%- endif -%}
+--rw-pt: {{ pt }}px; --rw-pb: {{ pb }}px;
+{%- if s.max_width != blank -%}--rw-max: {{ s.max_width }}px;{%- endif -%}
+"

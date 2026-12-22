@@ -1,0 +1,21 @@
+{% doc %}
+  Pill button / text link.
+
+  @param {string} label - Button text
+  @param {string} [url] - Link
+  @param {string} [style] - primary | dark | outline | light | link
+  @param {string} [size] - md | sm
+{% enddoc %}
+{%- if label != blank -%}
+  {%- assign style = style | default: 'primary' -%}
+  {%- if url != blank -%}
+    <a href="{{ url }}" class="rw-btn rw-btn--{{ style }} rw-btn--{{ size | default: 'md' }}">
+      {{- label -}}
+      {%- if style == 'link' %} <span aria-hidden="true">&rarr;</span>{% endif -%}
+    </a>
+  {%- else -%}
+    <span class="rw-btn rw-btn--{{ style }} rw-btn--{{ size | default: 'md' }}" role="presentation">
+      {{- label -}}
+    </span>
+  {%- endif -%}
+{%- endif -%}

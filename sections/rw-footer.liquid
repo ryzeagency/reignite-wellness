@@ -1,0 +1,77 @@
+{%- assign s = section.settings -%}
+
+<footer {% render 'rw-section-attrs', section: section, class: 'rw-footer' %}>
+  <div class="rw-container">
+    <div class="rw-footer__grid">
+      <div class="rw-footer__brand">
+        <a href="{{ routes.root_url }}" class="rw-footer__logo{% if s.logo == blank %} rw-footer__logo-text{% endif %}">
+          {%- if s.logo != blank -%}
+            {{ s.logo | image_url: width: 400 | image_tag: loading: 'lazy', alt: shop.name | escape }}
+          {%- else -%}
+            {{ shop.name }}
+          {%- endif -%}
+        </a>
+        {%- if s.tagline != blank -%}<div class="rw-rte">{{ s.tagline }}</div>{%- endif -%}
+        {%- if s.email != blank -%}<a href="mailto:{{ s.email }}">{{ s.email }}</a>{%- endif -%}
+      </div>
+
+      {%- for i in (1..4) -%}
+        {%- liquid
+          assign menu_key = 'menu_' | append: i
+          assign title_key = 'menu_' | append: i | append: '_title'
+          assign menu = s[menu_key]
+          assign title = s[title_key] | default: menu.title
+        -%}
+        {%- if menu != blank -%}
+          <nav class="rw-footer__col" aria-label="{{ title | escape }}">
+            <h3>{{ title }}</h3>
+            <ul role="list">
+              {%- for link in menu.links -%}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="rw-footer__bottom">
+      <div>
+        {%- if s.disclaimer != blank -%}<p>{{ s.disclaimer }}</p>{%- endif -%}
+        <p style="margin-top: 6px;">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+      </div>
+      {%- if s.legal_label != blank -%}
+        <a href="{{ s.legal_link }}">{{ s.legal_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "RW Footer",
+  "tag": "div",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "richtext", "id": "tagline", "label": "Tagline", "default": "<p>Muscle-first supplements for women over 40, with JJ Virgin.</p>" },
+    { "type": "text", "id": "email", "label": "Email", "default": "info@jjvirgin.com" },
+    { "type": "link_list", "id": "menu_1", "label": "Menu 1" },
+    { "type": "text", "id": "menu_1_title", "label": "Menu 1 title", "default": "Shop" },
+    { "type": "link_list", "id": "menu_2", "label": "Menu 2" },
+    { "type": "text", "id": "menu_2_title", "label": "Menu 2 title", "default": "Learn" },
+    { "type": "link_list", "id": "menu_3", "label": "Menu 3" },
+    { "type": "text", "id": "menu_3_title", "label": "Menu 3 title", "default": "Support" },
+    { "type": "link_list", "id": "menu_4", "label": "Menu 4" },
+    { "type": "text", "id": "menu_4_title", "label": "Menu 4 title", "default": "Follow" },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer", "default": "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease." },
+    { "type": "text", "id": "legal_label", "label": "Legal link label", "default": "Legal & disclaimers" },
+    { "type": "url", "id": "legal_link", "label": "Legal link" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#E6EBEE" },
+    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "dark" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 32 }
+  ],
+  "presets": [{ "name": "RW Footer" }]
+}
+{% endschema %}

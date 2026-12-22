@@ -1,0 +1,75 @@
+{%- liquid
+  assign product = closest.product
+  assign variant = product.selected_or_first_available_variant
+  assign product_form_id = 'BuyButtons-ProductForm-' | append: section.id
+  assign allocation = variant.selling_plan_allocations.first
+  assign selling_plan = allocation.selling_plan
+  assign group_name = 'rw-purchase-' | append: block.id
+  if product.requires_selling_plan
+    assign default_subscribe = true
+  else
+    assign default_subscribe = block.settings.default_subscribe
+  endif
+-%}
+
+{%- if product != blank and allocation != blank -%}
+  <fieldset class="rw-purchase" data-rw-purchase {{ block.shopify_attributes }}>
+    <legend>{{ block.settings.legend }}</legend>
+
+    {%- unless product.requires_selling_plan -%}
+      <label class="rw-purchase__option">
+        <input type="radio" name="{{ group_name }}" value="once" {% unless default_subscribe %}checked{% endunless %}>
+        <span>
+          <span class="rw-purchase__title">{{ block.settings.once_label }}</span>
+          {%- if block.settings.once_note != blank -%}<span class="rw-purchase__note" style="display: block;">{{ block.settings.once_note }}</span>{%- endif -%}
+        </span>
+        <span class="rw-purchase__price">{{ variant.price | money }}</span>
+      </label>
+    {%- endunless -%}
+
+    <label class="rw-purchase__option">
+      <input type="radio" name="{{ group_name }}" value="subscribe" {% if default_subscribe %}checked{% endif %}>
+      <span>
+        <span class="rw-purchase__title">{{ block.settings.subscribe_label | default: selling_plan.group_name }}</span>
+        <span class="rw-purchase__note" style="display: block;">{{ block.settings.subscribe_note | default: selling_plan.description }}</span>
+      </span>
+      <span class="rw-purchase__price">
+        {%- if allocation.compare_at_price > allocation.price -%}<s>{{ allocation.compare_at_price | money }}</s>{%- endif -%}
+        {{ allocation.price | money }}
+      </span>
+    </label>
+
+    <input
+      type="hidden"
+      name="selling_plan"
+      value="{{ selling_plan.id }}"
+      form="{{ product_form_id }}"
+      data-rw-selling-plan
+      {% unless default_subscribe %}
+        disabled
+      {% endunless %}
+    >
+  </fieldset>
+
+{%- elsif request.design_mode -%}
+  <p class="rw-purchase__note" {{ block.shopify_attributes }}>
+    Purchase options appear when this product has a subscription selling plan (e.g. from your subscription app).
+  </p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "RW Purchase options",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "Shows one-time vs. Subscribe & Save using the product's first selling plan. Place it above the Buy buttons block." },
+    { "type": "text", "id": "legend", "label": "Label", "default": "Purchase option" },
+    { "type": "text", "id": "once_label", "label": "One-time label", "default": "One-time purchase" },
+    { "type": "text", "id": "once_note", "label": "One-time note", "default": "Earn JJ Power Points: 1 point per $1" },
+    { "type": "text", "id": "subscribe_label", "label": "Subscribe label", "info": "Defaults to the selling plan group name.", "default": "Subscribe & Save 10%" },
+    { "type": "text", "id": "subscribe_note", "label": "Subscribe note", "info": "Defaults to the selling plan description.", "default": "Skip, swap, or pause anytime." },
+    { "type": "checkbox", "id": "default_subscribe", "label": "Select Subscribe & Save by default", "default": false }
+  ],
+  "presets": [{ "name": "RW Purchase options" }]
+}
+{% endschema %}

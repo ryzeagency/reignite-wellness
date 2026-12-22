@@ -1,0 +1,39 @@
+{%- liquid
+  assign product = closest.product
+  assign content = blank
+  if block.settings.source == 'description'
+    assign content = product.description
+  elsif block.settings.metafield_key != blank
+    assign key_parts = block.settings.metafield_key | split: '.'
+    assign namespace = key_parts[0] | strip
+    assign key = key_parts[1] | strip
+    assign field = product.metafields[namespace][key]
+    if field.type == 'rich_text_field'
+      assign content = field | metafield_tag
+    elsif field.type == 'multi_line_text_field'
+      assign content = field.value | newline_to_br
+    else
+      assign content = field.value
+    endif
+  endif
+  if content == blank
+    assign content = block.settings.fallback
+  endif
+-%}
+
+{%- if content != blank -%}
+  <div class="rw-rte" style="font-size: 0.875rem;" {{ block.shopify_attributes }}>{{ content }}</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "RW Product content",
+  "tag": null,
+  "settings": [
+    { "type": "select", "id": "source", "label": "Source", "options": [{ "value": "description", "label": "Product description" }, { "value": "metafield", "label": "Product metafield" }], "default": "metafield" },
+    { "type": "text", "id": "metafield_key", "label": "Metafield (namespace.key)", "default": "custom.how_to_use", "info": "Rich text, multi-line text or single-line text metafields." },
+    { "type": "richtext", "id": "fallback", "label": "Fallback text", "info": "Shown when the metafield is empty." }
+  ],
+  "presets": [{ "name": "RW Product content" }]
+}
+{% endschema %}

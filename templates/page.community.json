@@ -1,0 +1,139 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "rw-hero",
+      "settings": {
+        "eyebrow": "Community",
+        "heading": "Women who put <em>muscle first</em>",
+        "text": "<p>Real reviews, real stories, and JJ’s latest videos, all in one place. See what happens when strength comes first.</p>",
+        "show_rating": true,
+        "rating_value": "4.7",
+        "rating_label": "average rating · verified customer reviews",
+        "button_label": "Share your story",
+        "button_link": "#rw-story",
+        "visual_style": "arches",
+        "min_height": 440
+      }
+    },
+    "reviews": {
+      "type": "rw-review-grid",
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "Verified <em>reviews</em>",
+        "filters": "Build, Fuel, Balance, Burn",
+        "footnote": "Reviews feed from the review platform (verified buyers only)."
+      },
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "category": "Build",
+            "product_name": "SHEatine™ Creatine",
+            "text": "Since I started taking the SHEatine 6 months ago, I have noticed a difference in my energy. I don’t feel tired all day like I use to.",
+            "name": "Natazha F."
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "category": "Build",
+            "product_name": "SHEatine™ Creatine",
+            "text": "I’ve seen a difference in my workouts since taking SHEatine. I really struggled at 61 to do even 1 push up but now I can do 7!",
+            "name": "Laura N."
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "category": "Build",
+            "product_name": "SHEatine™ Creatine",
+            "text": "I love this stuff. It tastes good and for me not any crazy additives. I use it once or twice a day. Makes me feel good.",
+            "name": "Gail S."
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    },
+    "videos": {
+      "type": "rw-columns",
+      "settings": {
+        "style": "videos",
+        "columns": 3,
+        "eyebrow": "Video stories",
+        "heading": "In their <em>own words</em>",
+        "background": "#4F617A",
+        "tone": "light"
+      },
+      "blocks": {
+        "v1": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p>Laura’s first push-up story</p>",
+            "caption": "Customer video"
+          }
+        },
+        "v2": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p>Gail on energy and taste</p>",
+            "caption": "Customer video"
+          }
+        },
+        "v3": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p>Natazha, six months in</p>",
+            "caption": "Customer video"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ]
+    },
+    "learn": {
+      "type": "rw-columns",
+      "settings": {
+        "style": "posts",
+        "columns": 3,
+        "eyebrow": "From JJ",
+        "heading": "Learn <em>with JJ</em>",
+        "button_label": "More from JJ",
+        "button_link": "shopify://blogs/news",
+        "background": "#F4F2EE"
+      }
+    },
+    "story": {
+      "type": "rw-story-form",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "reviews",
+    "videos",
+    "learn",
+    "story"
+  ]
+}

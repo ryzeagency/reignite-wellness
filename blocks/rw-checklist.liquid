@@ -1,0 +1,18 @@
+{%- assign lines = block.settings.items | newline_to_br | split: '<br />' -%}
+<ul class="rw-checks rw-trust" role="list" {{ block.shopify_attributes }}>
+  {%- for line in lines -%}
+    {%- assign item = line | strip -%}
+    {%- if item != blank -%}<li><span>{{ item }}</span></li>{%- endif -%}
+  {%- endfor -%}
+</ul>
+
+{% schema %}
+{
+  "name": "RW Checklist",
+  "tag": null,
+  "settings": [
+    { "type": "textarea", "id": "items", "label": "Items", "info": "One per line.", "default": "Free US shipping on orders $99+\n100% no-risk money back guarantee" }
+  ],
+  "presets": [{ "name": "RW Checklist" }]
+}
+{% endschema %}

@@ -18,8 +18,8 @@
           "settings": {
             "media_presentation": "grid",
             "media_columns": "two",
-            "image_gap": 4,
-            "large_first_image": false,
+            "image_gap": 12,
+            "large_first_image": true,
             "icons_style": "arrow",
             "slideshow_controls_style": "counter",
             "slideshow_mobile_controls_style": "dots",
@@ -28,7 +28,7 @@
             "aspect_ratio": "adapt",
             "constrain_to_viewport": true,
             "media_fit": "contain",
-            "media_radius": 0,
+            "media_radius": 12,
             "extend_media": false,
             "zoom": true,
             "video_loop": false,
@@ -50,7 +50,7 @@
             "custom_width_mobile": 100,
             "height": "fit",
             "details_position": "flex-start",
-            "gap": 28,
+            "gap": 16,
             "sticky_details_desktop": true,
             "background_media": "none",
             "video_position": "cover",
@@ -65,110 +65,53 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "group_icgrde": {
-              "type": "group",
-              "name": "t:names.header",
+            "badges": {
+              "type": "rw-badges",
               "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fit",
-                "custom_height": 100,
-                "background_media": "none",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 0,
+                "category_tags": "Build, Fuel, Balance, Burn",
+                "badge": "JJ's favorite"
+              }
+            },
+            "title": {
+              "type": "text",
+              "name": "t:names.title",
+              "settings": {
+                "text": "<h1>{{ closest.product.title }}</h1>",
+                "type_preset": "h2"
+              }
+            },
+            "review": {
+              "type": "review",
+              "settings": {}
+            },
+            "intro": {
+              "type": "rw-product-intro",
+              "settings": {
+                "words": 40
+              }
+            },
+            "price": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": true,
+                "show_tax_info": true,
+                "type_preset": "paragraph",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "padding-block-start": 4,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
-              "blocks": {
-                "text_xpVMaM": {
-                  "type": "text",
-                  "name": "t:names.title",
-                  "settings": {
-                    "text": "<h1>{{ closest.product.title }}</h1>",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "h3",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "price_tVjtKg": {
-                  "type": "price",
-                  "settings": {
-                    "show_sale_price_first": true,
-                    "show_installments": true,
-                    "show_tax_info": true,
-                    "type_preset": "paragraph",
-                    "width": "100%",
-                    "alignment": "left",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "padding-block-start": 4,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "text_xpVMaM",
-                "price_tVjtKg"
-              ]
-            },
-            "divider_VJhene": {
-              "type": "_divider",
-              "name": "t:names.divider",
-              "settings": {
-                "thickness": 1,
-                "corner_radius": "square",
-                "divider_color": "{{ settings.color_palette.color3 }}",
-                "width_percent": 100,
-                "padding-block-start": 0,
-                "padding-block-end": 0
-              },
               "blocks": {}
             },
-            "variant_picker_R3rGDr": {
+            "variant_picker": {
               "type": "variant-picker",
               "settings": {
                 "variant_style": "buttons",
@@ -181,7 +124,14 @@
               },
               "blocks": {}
             },
-            "buy_buttons_eYQEYi": {
+            "purchase": {
+              "type": "rw-purchase-options",
+              "settings": {
+                "subscribe_label": "Subscribe & Save 10%",
+                "subscribe_note": "Skip, swap, or pause anytime."
+              }
+            },
+            "buy_buttons": {
               "type": "buy-buttons",
               "settings": {
                 "stacking": true,
@@ -216,38 +166,93 @@
               },
               "block_order": []
             },
-            "text_aEtTtq": {
-              "type": "text",
-              "name": "t:names.product_description",
+            "trust": {
+              "type": "rw-checklist",
               "settings": {
-                "text": "{{ closest.product.description }}",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "items": "Free US shipping on orders $99+\n100% no-risk money back guarantee"
+              }
+            },
+            "accordion": {
+              "type": "accordion",
+              "settings": {},
+              "blocks": {
+                "row_description": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Description",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "content": {
+                      "type": "rw-product-content",
+                      "settings": {
+                        "source": "description"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "content"
+                  ]
+                },
+                "row_how_to_use": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "How to use",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "content": {
+                      "type": "rw-product-content",
+                      "settings": {
+                        "source": "metafield",
+                        "metafield_key": "custom.how_to_use",
+                        "fallback": "<p>Mix 1 scoop (2g) into water or a smoothie. Enjoy daily, with or without food.</p>"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "content"
+                  ]
+                },
+                "row_ingredients": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Ingredients",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "content": {
+                      "type": "rw-product-content",
+                      "settings": {
+                        "source": "metafield",
+                        "metafield_key": "custom.ingredients",
+                        "fallback": "<p>See the supplement facts panel in the product images.</p>"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "content"
+                  ]
+                }
               },
-              "blocks": {}
+              "block_order": [
+                "row_description",
+                "row_how_to_use",
+                "row_ingredients"
+              ]
             }
           },
           "block_order": [
-            "group_icgrde",
-            "divider_VJhene",
-            "variant_picker_R3rGDr",
-            "buy_buttons_eYQEYi",
-            "text_aEtTtq"
+            "badges",
+            "title",
+            "review",
+            "intro",
+            "price",
+            "variant_picker",
+            "purchase",
+            "buy_buttons",
+            "trust",
+            "accordion"
           ]
         },
         "disclosures": {
@@ -268,148 +273,380 @@
         "equal_columns": false,
         "limit_details_width": false,
         "gap": 48,
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 32,
+        "padding-block-end": 64
       }
     },
-    "product_recommendations_qggXJq": {
-      "type": "product-recommendations",
+    "stats": {
+      "type": "rw-columns",
+      "settings": {
+        "style": "stats",
+        "columns": 4,
+        "heading": "",
+        "background": "#3F5260",
+        "tone": "light",
+        "padding_top": 40,
+        "padding_bottom": 40
+      },
       "blocks": {
-        "text_cbcgyb": {
-          "type": "text",
-          "name": "t:names.header",
+        "stat_1": {
+          "type": "column",
           "settings": {
-            "text": "<h2>You may also like </h2>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h4",
-            "font": "var(--font-body--family)",
-            "font_size": "",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "title": "7x",
+            "text": "<p>Higher concentration than creatine monohydrate</p>"
+          }
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
+        "stat_2": {
+          "type": "column",
           "settings": {
-            "product_card_gap": 8,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 8,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_DNizbJ": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_M7MJkb": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_gLWgA6": {
-              "type": "price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_DNizbJ",
-            "product_title_M7MJkb",
-            "price_gLWgA6"
-          ]
+            "title": "0",
+            "text": "<p>Artificial flavors, colors or sweeteners</p>"
+          }
+        },
+        "stat_3": {
+          "type": "column",
+          "settings": {
+            "title": "2g",
+            "text": "<p>One small scoop a day</p>"
+          }
+        },
+        "stat_4": {
+          "type": "column",
+          "settings": {
+            "title": "NSF",
+            "text": "<p>Made with Creatine HCl that is NSF Certified for Sport®</p>"
+          }
         }
       },
       "block_order": [
-        "text_cbcgyb"
-      ],
-      "name": "t:names.product_recommendations",
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ]
+    },
+    "rebuilt": {
+      "type": "rw-image-text",
       "settings": {
-        "product": "{{ closest.product }}",
-        "recommendation_type": "related",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 4,
-        "columns": 4,
-        "mobile_columns": "2",
-        "columns_gap": 12,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "gap": 28,
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "image_shape": "arch",
+        "image_position": "left",
+        "image_width": "narrow",
+        "align_bottom": true,
+        "show_deco": true,
+        "background": "#F4F2EE",
+        "padding_top": 64,
+        "padding_bottom": 64
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Creatine, <em>rebuilt for her</em>",
+            "text": "<p>Most creatine was made for men and comes with bloating and water retention. SHEatine™ uses highly concentrated creatine HCl plus taurine and magnesium glycinate, in one small daily scoop.</p>",
+            "size": "lg"
+          }
+        },
+        "list": {
+          "type": "list",
+          "settings": {
+            "style": "checks",
+            "items": "Be unstoppable | Fuel your strength and power.\nPower up | Support energy production and muscle recovery\nLook & feel your best | No bloating, GI upset, or water retention"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "list"
+      ]
+    },
+    "comparison": {
+      "type": "rw-comparison",
+      "settings": {
+        "heading": "SHEatine™ vs. ordinary Creatine",
+        "align": "center",
+        "col_label": "",
+        "col_a": "SHEatine™",
+        "col_b": "Typical creatine monohydrate",
+        "max_width": 900,
+        "background": "#FFFFFF"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Form",
+            "a": "Creatine HCl, highly concentrated",
+            "b": "Creatine monohydrate"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Uptake",
+            "a": "7X better than monohydrate",
+            "b": "Baseline"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Daily serving",
+            "a": "1 scoop (2g)",
+            "b": "Larger scoops"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Bloating & water retention",
+            "a": "Made without",
+            "b": "Commonly associated"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Added support",
+            "a": "Taurine + magnesium glycinate",
+            "b": "Creatine only"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label": "Sweetener",
+            "a": "Stevia, no artificial sweeteners",
+            "b": "Varies"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ]
+    },
+    "ingredients": {
+      "type": "rw-columns",
+      "settings": {
+        "style": "cards",
+        "columns": 3,
+        "heading": "Three ingredients, each with a job",
+        "heading_size": "lg",
+        "background": "#F4F2EE"
+      },
+      "blocks": {
+        "ing_1": {
+          "type": "column",
+          "settings": {
+            "title": "Creatine HCL",
+            "text": "<p>Highly concentrated, with 7X better uptake than monohydrate.</p>",
+            "tint": "build"
+          }
+        },
+        "ing_2": {
+          "type": "column",
+          "settings": {
+            "title": "Taurine",
+            "text": "<p>Supports muscle function, calcium regulation, and recovery.</p>",
+            "tint": "build"
+          }
+        },
+        "ing_3": {
+          "type": "column",
+          "settings": {
+            "title": "Magnesium Glycinate",
+            "text": "<p>Highly absorbable, supporting energy and muscle function.</p>",
+            "tint": "build"
+          }
+        },
+        "acc_1": {
+          "type": "accordion",
+          "settings": {
+            "title": "Full ingredient list",
+            "content": "<p>Add the full ingredient list here.</p>"
+          }
+        },
+        "acc_2": {
+          "type": "accordion",
+          "settings": {
+            "title": "Supplement Facts",
+            "content": "<p>Add the supplement facts here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ing_1",
+        "ing_2",
+        "ing_3",
+        "acc_1",
+        "acc_2"
+      ]
+    },
+    "quote": {
+      "type": "rw-image-text",
+      "settings": {
+        "image_shape": "arch",
+        "image_position": "left",
+        "image_width": "narrow",
+        "align_bottom": true,
+        "background": "#61728A",
+        "tone": "light",
+        "padding_top": 64,
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "quote": {
+          "type": "quote",
+          "settings": {
+            "quote": "“Creatine is <em>non-negotiable for women</em>”",
+            "text": "<p>For years, women tried creatine and quit because of the big scoops and the bloat. So I spent months on the research behind creatine HCl and walked the plant myself before I changed my recommendation. Now I’m in my 60s, and I don’t miss a day.</p>",
+            "name": "JJ Virgin",
+            "title": "Certified Nutrition Specialist · Board Certified in Holistic Nutrition® · Certified Personal Trainer · Certified Exercise Physiologist"
+          }
+        }
+      },
+      "block_order": [
+        "quote"
+      ]
+    },
+    "reviews": {
+      "type": "rw-reviews",
+      "settings": {
+        "layout": "stacked",
+        "eyebrow": "Customer reviews",
+        "heading": "Women <em>love SHEatine™</em>",
+        "text": "",
+        "button_label": "",
+        "background": "#56677D"
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "text": "Since I started taking the SHEatine™ 6 months ago, I have noticed a difference in my energy. I don’t feel tired all day like I use to.",
+            "name": "Natazha F.",
+            "rating": 5
+          }
+        },
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "caption": ""
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "text": "I’ve seen a difference in my workouts since taking SHEatine. I really struggled at 61 to do even 1 push up but now I can do 7!",
+            "name": "Laura N.",
+            "rating": 5
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "text": "I love this stuff. It tastes good and for me not any crazy additives. I use it once or twice a day. Makes me feel good.",
+            "name": "Gail S.",
+            "rating": 5
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "text": "Since I started taking the SHEatine™ 6 months ago, I have noticed a difference in my energy. I don’t feel tired all day like I use to.",
+            "name": "Natazha F.",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "video_1",
+        "review_2",
+        "review_3",
+        "review_4"
+      ]
+    },
+    "faq": {
+      "type": "rw-faq",
+      "settings": {
+        "eyebrow": "Have questions?",
+        "heading": "SHEatine™ FAQ’s",
+        "text": "<p>Still have a question? <a href=\"/pages/contact\">Contact support</a>.</p>"
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Will creatine make me bloated?",
+            "answer": "<p>SHEatine™ uses creatine HCl, which is highly concentrated, so you take a much smaller scoop. It’s made without the bloating and water retention commonly associated with monohydrate.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How much do I take?",
+            "answer": "<p>One small scoop (2g) a day, mixed into water or a smoothie.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Which format should I take?",
+            "answer": "<p>Choose the format that fits your routine. Every format delivers the same daily dose.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Is it tested?",
+            "answer": "<p>Yes. SHEatine™ is made with Creatine HCl that is NSF Certified for Sport®, and every batch is third-party tested.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I skip or pause my membership?",
+            "answer": "<p>Yes. Skip, swap, pause, or cancel anytime from your account.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ]
+    },
+    "kit_banner": {
+      "type": "rw-featured-kit",
+      "settings": {
+        "layout": "banner",
+        "eyebrow": "Better together",
+        "heading": "The Muscle First kit",
+        "text": "<p>SHEatine, Amino Power Powder, and ElectroReplenish together: everything you need to start building.</p>",
+        "rating_label": "4.7 avg",
+        "button_label": "Shop the kit",
+        "background": "#E3DCD2",
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     }
   },
   "order": [
     "main",
-    "product_recommendations_qggXJq"
+    "stats",
+    "rebuilt",
+    "comparison",
+    "ingredients",
+    "quote",
+    "reviews",
+    "faq",
+    "kit_banner"
   ]
 }
