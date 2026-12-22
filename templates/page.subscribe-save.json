@@ -16,7 +16,7 @@
         "heading": "You’re in charge of <em>every delivery</em>",
         "text": "<p>Save more the longer you stay. Skip, swap, or pause any time.</p>",
         "button_label": "Shop all",
-        "button_link": "shopify://collections/all",
+        "button_link": "/collections/all",
         "button_style": "dark",
         "visual_style": "none",
         "min_height": 300,

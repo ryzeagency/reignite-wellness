@@ -84,7 +84,7 @@
         "aside_title": "Stack your savings",
         "aside_text": "<p>Every renewal earns bonus points on top of your subscription savings of 10% to 20%.</p>",
         "aside_button_label": "See Subscribe & Save",
-        "aside_button_link": "shopify://pages/subscribe-save",
+        "aside_button_link": "/pages/subscribe-save",
         "background": "#FBFAF8"
       },
       "blocks": {

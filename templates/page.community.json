@@ -19,7 +19,7 @@
         "rating_value": "4.7",
         "rating_label": "average rating · verified customer reviews",
         "button_label": "Share your story",
-        "button_link": "#rw-story",
+        "button_link": "/pages/community#rw-story",
         "visual_style": "arches",
         "min_height": 440
       }
@@ -120,7 +120,7 @@
         "eyebrow": "From JJ",
         "heading": "Learn <em>with JJ</em>",
         "button_label": "More from JJ",
-        "button_link": "shopify://blogs/news",
+        "button_link": "/blogs/news",
         "background": "#F4F2EE"
       }
     },

@@ -16,7 +16,7 @@
         "heading": "Meet JJ Virgin. <em>Aging powerfully</em>",
         "text": "<p>JJ is a four-time New York Times bestselling author and nutrition expert whose mission is to help people age powerfully, build resilience, and feel incredible at every stage of life.</p>",
         "button_label": "Take the Metabolism Check-In",
-        "button_link": "shopify://pages/metabolism-fix",
+        "button_link": "/pages/metabolism-fix",
         "visual_style": "image",
         "image_shape": "arch",
         "show_backdrop": false,
@@ -169,7 +169,7 @@
           "type": "button",
           "settings": {
             "label": "Explore the plan",
-            "link": "shopify://pages/metabolism-fix",
+            "link": "/pages/metabolism-fix",
             "style": "primary"
           }
         }

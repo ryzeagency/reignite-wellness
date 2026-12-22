@@ -15,7 +15,7 @@
         "heading": "After 40, they told you to accept muscle loss. <em>They were wrong</em>",
         "text": "<p>You don’t lose muscle because you age. You lose it when you stop using it, fueling it, and supporting it. <strong>JJ Virgin cracked the code on getting it back, and at 63 she’s living proof.</strong></p>",
         "button_label": "Take the Metabolism Check-In",
-        "button_link": "#rw-checkin",
+        "button_link": "/#rw-checkin",
         "visual_style": "image",
         "image_shape": "arch",
         "show_backdrop": true,
@@ -176,7 +176,7 @@
         "heading": "JJ Virgin didn’t accept it. <em>She tested it.</em>",
         "text": "<p>At 39, JJ had her first DEXA scan, the gold standard for measuring fat, muscle, and bone. Twenty years later, she scanned again. The results were nearly identical: same lean mass, same bone density, same body composition. Today, at 63, she’s still getting stronger.</p><p>That’s why she wrote The Metabolism Fix. You don’t lose muscle because you age. You lose it when you stop using it, fueling it, and supporting it. The research points the same way: in one study cited in the book, people who prioritized protein lost more fat while preserving lean muscle. Muscle first is the way to metabolic health, and it works at any age.</p>",
         "link_label": "Learn more",
-        "link": "shopify://pages/about",
+        "link": "/pages/about",
         "background": "#8694A8",
         "tone": "light"
       }
@@ -254,7 +254,7 @@
           "settings": {
             "label": "Learn the full plan",
             "style": "primary",
-            "link": "shopify://pages/metabolism-fix"
+            "link": "/pages/metabolism-fix"
           }
         }
       },
@@ -272,7 +272,7 @@
         "heading": "Verified <em>Reviews</em>",
         "text": "<p>See what the Reignite Wellness community has to say about how we’ve helped reach their goals.</p>",
         "button_label": "View all reviews",
-        "button_link": "shopify://pages/community",
+        "button_link": "/pages/community",
         "background": "#5A6B82"
       },
       "blocks": {
