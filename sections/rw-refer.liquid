@@ -1,0 +1,36 @@
+{%- assign s = section.settings -%}
+<div class="sec rf {{ s.bg }}">
+  <div class="w">
+    <div class="txt">
+      <p class="eb">{{ s.eyebrow }}</p>
+      <h2>{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<p class="sub">{{ s.text }}</p>{%- endif -%}
+      <p class="acts"><a class="btn white" href="{{ s.button_link | default: routes.account_url }}">{{ s.button_label }}</a></p>
+    </div>
+    <div class="two">
+      <div><p class="eb">They get</p><b>{{ s.they_get }}</b>{{ s.they_get_text }}</div>
+      <div><p class="eb">You get</p><b>{{ s.you_get }}</b>{{ s.you_get_text }}</div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Refer a friend",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Refer a friend" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Give 20%. <em>Get $20.</em>" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Send a friend your link. They save on their first order, and you get a thank-you once they buy." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get my link" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "they_get", "label": "They get", "default": "20%" },
+    { "type": "text", "id": "they_get_text", "label": "They get text", "default": "off their first order" },
+    { "type": "text", "id": "you_get", "label": "You get", "default": "$20" },
+    { "type": "text", "id": "you_get_text", "label": "You get text", "default": "off your next order" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-green", "label": "Green" }, { "value": "bg-slate", "label": "Slate" }, { "value": "bg-navy", "label": "Navy" }], "default": "bg-green" }
+  ],
+  "presets": [{ "name": "RW Refer a friend" }]
+}
+{% endschema %}

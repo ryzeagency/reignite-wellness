@@ -1,0 +1,47 @@
+{%- assign s = section.settings -%}
+<div class="fnd {{ s.bg }}">
+  <div class="w">
+    {% render 'rw-img', image: s.image, fallback: s.image_fallback, alt: s.image_alt, sizes: '(min-width: 900px) 45vw, 90vw' %}
+    <div class="tx">
+      {%- if s.eyebrow != blank -%}<p class="eb">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2>{{ s.heading }}</h2>
+      <div class="rte">{{ s.text }}</div>
+      {%- if section.blocks.size > 0 -%}
+        <div class="st">
+          {%- for block in section.blocks -%}<div {{ block.shopify_attributes }}><b>{{ block.settings.value }}</b>{{ block.settings.label }}</div>{%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if s.credentials != blank -%}<p style="margin-top: 24px; font-size: 15px">{{ s.credentials }}</p>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Founder",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_fallback", "label": "Design image (until one is picked)", "default": "rw-jj-founder.webp" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "JJ Virgin flexing and holding The Metabolism Fix" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Meet our founder" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "JJ Virgin, <em>living proof</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>JJ is a triple-board-certified nutrition expert, Fitness Hall of Famer, and four-time New York Times bestselling author.</p>" },
+    { "type": "text", "id": "credentials", "label": "Credentials line", "default": "CNS · BCHN · EP-C" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-cream", "label": "Cream" }, { "value": "bg-paper", "label": "Paper" }, { "value": "bg-sand", "label": "Sand" }], "default": "bg-cream" }
+  ],
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "4×" },
+        { "type": "text", "id": "label", "label": "Label", "default": "NYT bestselling author" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RW Founder", "blocks": [{ "type": "stat" }, { "type": "stat" }, { "type": "stat" }] }]
+}
+{% endschema %}

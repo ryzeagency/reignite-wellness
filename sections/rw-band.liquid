@@ -1,0 +1,98 @@
+{%- liquid
+  assign s = section.settings
+  assign product = s.product
+  assign variant = product.selected_or_first_available_variant
+  if s.button_link != blank
+    assign button_url = s.button_link
+  else
+    assign button_url = product.url
+  endif
+-%}
+<div class="band {{ s.style }}{% if s.light %} light{% endif %}">
+  {% render 'rw-img', image: s.image, fallback: s.image_fallback, alt: s.image_alt, sizes: '100vw', width: 2400 %}
+  <div class="w{% if s.wide %} wide{% endif %}">
+    <div>
+      {%- if s.style == 'bt' -%}
+        <div class="rl" style="justify-content: space-between; max-width: 640px; flex-wrap: wrap">
+          <p class="eb" style="margin: 0">{{ s.eyebrow }}</p>
+          {%- if s.rating_label != blank -%}
+            <span class="rl">{% render 'rw-stars', label: s.rating_label %} {{ s.rating_label }}</span>
+          {%- endif -%}
+        </div>
+      {%- elsif s.eyebrow != blank -%}
+        <p class="eb">{{ s.eyebrow }}</p>
+      {%- endif -%}
+      <h2>{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<div class="rte sub">{{ s.text }}</div>{%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <dl class="rows">
+          {%- for block in section.blocks -%}
+            <div {{ block.shopify_attributes }}><dt>{{ block.settings.title }}</dt><dd>{{ block.settings.text }}</dd></div>
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+
+      {%- case s.buy_style -%}
+        {%- when 'bar' -%}
+          <div class="kitbuy">
+            {% render 'rw-stars', label: s.rating_label %}
+            <span>{{ s.rating_label }}</span>
+            {%- if variant -%}
+              <span class="pr">{{ variant.price | money }}{% if variant.compare_at_price > variant.price %}<s>{{ variant.compare_at_price | money }}</s>{% endif %}</span>
+            {%- endif -%}
+            <a class="btn" href="{{ button_url }}">{{ s.button_label }}</a>
+          </div>
+        {%- when 'split' -%}
+          <p class="acts">
+            <a class="btn split" style="font-size: 15px; padding-inline: 28px" href="{{ button_url }}">
+              {%- if variant -%}
+                <span>{% if variant.compare_at_price > variant.price %}<s style="color: #fff; margin-right: 8px">{{ variant.compare_at_price | money }}</s>{% endif %}{{ variant.price | money }}</span>
+              {%- endif -%}
+              <span>{{ s.button_label }}</span>
+            </a>
+          </p>
+        {%- when 'button' -%}
+          {%- if s.button_label != blank -%}
+            <p class="acts"><a class="btn" href="{{ button_url }}">{{ s.button_label }}</a></p>
+          {%- endif -%}
+      {%- endcase -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Image band",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Layout", "options": [{ "value": "lav", "label": "Kit (lavender, text right)" }, { "value": "bt", "label": "Better together (text right)" }, { "value": "bc", "label": "Book on counter (text right, wider image)" }], "default": "lav" },
+    { "type": "checkbox", "id": "light", "label": "Lighter headings", "default": true },
+    { "type": "checkbox", "id": "wide", "label": "Wide container", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "text", "id": "image_fallback", "label": "Design image (until one is picked)", "default": "rw-bg-kit-lavender.webp" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "JJ’s favorite" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Your first step to <em>building muscle</em>" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "header", "content": "Buy row" },
+    { "type": "select", "id": "buy_style", "label": "Style", "options": [{ "value": "bar", "label": "Stars, price and button" }, { "value": "split", "label": "Price | label button" }, { "value": "button", "label": "Plain button" }, { "value": "none", "label": "None" }], "default": "bar" },
+    { "type": "product", "id": "product", "label": "Product (for price)" },
+    { "type": "text", "id": "rating_label", "label": "Rating label", "default": "4.7 avg" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the kit" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to the product page." }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "SHEatine™ Creatine HCl" },
+        { "type": "text", "id": "text", "label": "Text", "default": "The base layer for strength and power output." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RW Image band" }]
+}
+{% endschema %}

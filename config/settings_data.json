@@ -52,7 +52,7 @@
     "button_border_radius_primary": 100,
     "secondary_button_border_width": 1,
     "button_border_radius_secondary": 100,
-    "cart_type": "drawer",
+    "cart_type": "page",
     "cart_price_font": "subheading",
     "show_cart_note": false,
     "show_add_discount_code": true,
@@ -77,15 +77,15 @@
     "palette_input_border": "{{ settings.color_palette.color3 }}",
     "palette_variant_border": "{{ settings.color_palette.color3 }}",
     "color_palette": {
-      "background": "#F4F2EE",
-      "foreground": "#2A2A2A",
-      "color1": "#4B5D6B",
+      "background": "#F6F4F0",
+      "foreground": "#21211F",
+      "color1": "#4E5F6E",
       "color2": "#EEEAE4",
-      "color3": "#DDD6CC"
+      "color3": "#DAD3C8"
     },
-    "palette_primary_button_background": "#B5601C",
+    "palette_primary_button_background": "#AD5A12",
     "palette_primary_button_text": "#FFFFFF",
-    "palette_primary_button_border": "#B5601C"
+    "palette_primary_button_border": "#AD5A12"
   },
   "presets": {
     "Default": {

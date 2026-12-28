@@ -17,12 +17,7 @@
     },
     "footer": {
       "type": "rw-footer",
-      "settings": {
-        "menu_1_title": "Shop",
-        "menu_2_title": "Learn",
-        "menu_3_title": "Support",
-        "menu_4_title": "Follow"
-      }
+      "settings": {}
     }
   },
   "order": [

@@ -10,327 +10,91 @@
 {
   "sections": {
     "main": {
-      "type": "product-information",
+      "type": "rw-main-product",
+      "settings": {
+        "rating_label": "4.7 avg · 76 reviews",
+        "show_avg": true,
+        "gallery_fallback": "rw-product-kit.webp, rw-kit-1.webp, rw-kit-2.webp, rw-kit-3.webp, rw-kit-4.webp",
+        "subscribe_label": "Subscribe & Save 10%",
+        "subscribe_note": "Delivered every 1 or 3 months. Pause or cancel anytime.",
+        "checks": "Free US shipping on orders $99+\n60-day, 100% money-back guarantee\nThird-party tested"
+      },
       "blocks": {
-        "media-gallery": {
-          "type": "_product-media-gallery",
-          "static": true,
+        "f1": {
+          "type": "fact",
           "settings": {
-            "media_presentation": "grid",
-            "media_columns": "two",
-            "image_gap": 12,
-            "large_first_image": true,
-            "icons_style": "arrow",
-            "slideshow_controls_style": "counter",
-            "slideshow_mobile_controls_style": "dots",
-            "thumbnail_position": "right",
-            "thumbnail_width": 44,
-            "aspect_ratio": "adapt",
-            "constrain_to_viewport": true,
-            "media_fit": "contain",
-            "media_radius": 12,
-            "extend_media": false,
-            "zoom": true,
-            "video_loop": false,
-            "hide_variants": true,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "label": "What it does",
+            "text": "Supports strength, hydration and recovery"
+          }
         },
-        "product-details": {
-          "type": "_product-details",
-          "static": true,
+        "f2": {
+          "type": "fact",
           "settings": {
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "details_position": "flex-start",
-            "gap": 16,
-            "sticky_details_desktop": true,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 24,
-            "padding-block-end": 24,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "badges": {
-              "type": "rw-badges",
-              "settings": {
-                "category_tags": "Build, Fuel, Balance, Burn",
-                "badge": "JJ's favorite"
-              }
-            },
-            "title": {
-              "type": "text",
-              "name": "t:names.title",
-              "settings": {
-                "text": "<h1>{{ closest.product.title }}</h1>",
-                "type_preset": "h2"
-              }
-            },
-            "review": {
-              "type": "review",
-              "settings": {}
-            },
-            "intro": {
-              "type": "rw-product-intro",
-              "settings": {
-                "words": 40
-              }
-            },
-            "price": {
-              "type": "price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": true,
-                "show_tax_info": true,
-                "type_preset": "paragraph",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "variant_picker": {
-              "type": "variant-picker",
-              "settings": {
-                "variant_style": "buttons",
-                "show_swatches": false,
-                "alignment": "left",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "purchase": {
-              "type": "rw-purchase-options",
-              "settings": {
-                "subscribe_label": "Subscribe & Save 10%",
-                "subscribe_note": "15% after 3 months, 20% after 6. Skip, swap, or pause anytime."
-              }
-            },
-            "buy_buttons": {
-              "type": "buy-buttons",
-              "settings": {
-                "stacking": true,
-                "show_pickup_availability": false,
-                "gift_card_form": true,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "quantity": {
-                  "type": "quantity",
-                  "static": true,
-                  "settings": {},
-                  "blocks": {}
-                },
-                "add-to-cart": {
-                  "type": "add-to-cart",
-                  "static": true,
-                  "settings": {
-                    "style_class": "button"
-                  },
-                  "blocks": {}
-                },
-                "accelerated-checkout": {
-                  "type": "accelerated-checkout",
-                  "static": true,
-                  "settings": {},
-                  "blocks": {}
-                }
-              },
-              "block_order": []
-            },
-            "trust": {
-              "type": "rw-checklist",
-              "settings": {
-                "items": "Free US shipping on orders $99+\n60-day, 100% money-back guarantee\nThird-party tested"
-              }
-            },
-            "accordion": {
-              "type": "accordion",
-              "settings": {},
-              "blocks": {
-                "row_description": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "Description",
-                    "open_by_default": false
-                  },
-                  "blocks": {
-                    "content": {
-                      "type": "rw-product-content",
-                      "settings": {
-                        "source": "description"
-                      }
-                    }
-                  },
-                  "block_order": [
-                    "content"
-                  ]
-                },
-                "row_how_to_use": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "How to use",
-                    "open_by_default": false
-                  },
-                  "blocks": {
-                    "content": {
-                      "type": "rw-product-content",
-                      "settings": {
-                        "source": "metafield",
-                        "metafield_key": "custom.how_to_use",
-                        "fallback": "<p>Mix 1 scoop (2g) into water or a smoothie. Enjoy daily, with or without food.</p>"
-                      }
-                    }
-                  },
-                  "block_order": [
-                    "content"
-                  ]
-                },
-                "row_ingredients": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "Ingredients",
-                    "open_by_default": false
-                  },
-                  "blocks": {
-                    "content": {
-                      "type": "rw-product-content",
-                      "settings": {
-                        "source": "metafield",
-                        "metafield_key": "custom.ingredients",
-                        "fallback": "<p>See the supplement facts panel in the product images.</p>"
-                      }
-                    }
-                  },
-                  "block_order": [
-                    "content"
-                  ]
-                }
-              },
-              "block_order": [
-                "row_description",
-                "row_how_to_use",
-                "row_ingredients"
-              ]
-            },
-            "kit_contents": {
-              "type": "rw-kit-contents",
-              "settings": {
-                "label": "In the kit"
-              }
-            }
-          },
-          "block_order": [
-            "badges",
-            "title",
-            "review",
-            "intro",
-            "price",
-            "kit_contents",
-            "variant_picker",
-            "purchase",
-            "buy_buttons",
-            "trust",
-            "accordion"
-          ]
+            "label": "When to take it",
+            "text": "Before, during and after your workout"
+          }
         },
-        "disclosures": {
-          "type": "disclosures",
+        "f3": {
+          "type": "fact",
           "settings": {
-            "padding-block-start": 0,
-            "padding-block-end": 0
-          },
-          "blocks": {}
+            "label": "Goes with",
+            "text": "Protein first and two workouts a week"
+          }
         }
       },
       "block_order": [
-        "disclosures"
-      ],
-      "settings": {
-        "content_width": "content-center-aligned",
-        "desktop_media_position": "left",
-        "equal_columns": false,
-        "limit_details_width": false,
-        "gap": 48,
-        "padding-block-start": 32,
-        "padding-block-end": 64
-      }
+        "f1",
+        "f2",
+        "f3"
+      ]
     },
     "from_jj": {
-      "type": "rw-video-feature",
+      "type": "rw-expert",
       "settings": {
+        "bg": "bg-blue",
+        "arch": false,
+        "light": false,
+        "wide": false,
         "eyebrow": "From JJ",
         "heading": "What I take <em>every time I train</em>",
+        "image_fallback": "",
         "caption": "Video: JJ walks through her training-day kit",
         "quote": "“It’s simple, it works, and it’s become a non-negotiable part of my routine.”",
-        "text": "<p>JJ trains smarter, not harder. That means fueling for strength, hydration and recovery, without extras that don’t move the needle.</p>",
-        "cite": "JJ Virgin · Founder, Reignite Wellness™",
-        "link_label": "",
-        "show_circle": false,
-        "background": "#61728A",
-        "tone": "light"
+        "text": "<p>JJ trains smarter, not harder. That means fueling for strength, hydration and recovery, without extras that don’t move the needle.</p><p>JJ Virgin · Founder, Reignite Wellness™</p>",
+        "link_label": ""
       }
     },
     "inside": {
-      "type": "rw-columns",
+      "type": "rw-pcards",
       "settings": {
-        "style": "products",
-        "columns": 3,
-        "eyebrow": "What's inside",
-        "heading": "Three essentials, <em>one routine</em>",
-        "background": "#F4F2EE"
+        "eyebrow": "What’s inside"
       },
       "blocks": {
         "p1": {
-          "type": "column",
+          "type": "card",
           "settings": {
             "title": "SHEatine™ Creatine",
-            "text": "<p>A Better Creatine® for Women, orange powder</p>",
-            "checklist": "CON-CRĒT® creatine HCl, NSF Certified for Sport®\nWith taurine and magnesium glycinate\nSupports strength, power, muscle and performance*\nHighly soluble, without the bloating many link to monohydrate"
+            "image_fallback": "rw-product-sheatine.webp",
+            "text": "A Better Creatine® for Women, orange powder",
+            "checks": "CON-CRĒT® creatine HCl, NSF Certified for Sport®\nWith taurine and magnesium glycinate\nSupports strength, power, muscle and performance*\nHighly soluble, without the bloating many link to monohydrate"
           }
         },
         "p2": {
-          "type": "column",
+          "type": "card",
           "settings": {
             "title": "ElectroReplenish",
-            "text": "<p>Five essential electrolytes, lemon-orange</p>",
-            "checklist": "Sodium, potassium, chloride, magnesium and calcium\nPlus vitamin C, B6 and methylated B12\nSupports hydration and steady energy while you sweat*\nJust 10 calories, no added sugar"
+            "image_fallback": "rw-product-electroreplenish.webp",
+            "text": "Five essential electrolytes, lemon-orange",
+            "checks": "Sodium, potassium, chloride, magnesium and calcium\nPlus vitamin C, B6 and methylated B12\nSupports hydration and steady energy while you sweat*\nJust 10 calories, no added sugar"
           }
         },
         "p3": {
-          "type": "column",
+          "type": "card",
           "settings": {
             "title": "Amino Power Powder",
-            "text": "<p>All nine essential amino acids, free form</p>",
-            "checklist": "4.5 g essential amino acids per scoop, leucine-enriched\nSupports muscle protein synthesis and recovery*\nZero sugar\nNo whey, dairy or soy"
+            "image_fallback": "rw-product-amino.webp",
+            "text": "All nine essential amino acids, free form",
+            "checks": "4.5 g essential amino acids per scoop, leucine-enriched\nSupports muscle protein synthesis and recovery*\nZero sugar\nNo whey, dairy or soy"
           }
         }
       },
@@ -341,141 +105,104 @@
       ]
     },
     "routine": {
-      "type": "rw-columns",
+      "type": "rw-cols",
       "settings": {
-        "style": "lines",
-        "columns": 3,
         "eyebrow": "How to use it",
         "heading": "Your training-day routine",
-        "text": "<p>Take them at the moments that matter most, or mix all three into one bottle for your whole routine in a single drink.</p>",
-        "background": "#4B5D6B",
-        "tone": "light"
+        "text": "Take them at the moments that matter most, or mix all three into one bottle for your whole routine in a single drink."
       },
       "blocks": {
-        "r1": {
+        "c1": {
           "type": "column",
           "settings": {
             "label": "Before",
             "title": "SHEatine™ Creatine",
-            "text": "<p>JJ takes it before her workout to help her muscles work harder.</p>"
+            "text": "JJ takes it before her workout to help her muscles work harder."
           }
         },
-        "r2": {
+        "c2": {
           "type": "column",
           "settings": {
             "label": "During",
             "title": "ElectroReplenish",
-            "text": "<p>Sip it while you train, especially on hot days or harder sessions.</p>"
+            "text": "Sip it while you train, especially on hot days or harder sessions."
           }
         },
-        "r3": {
+        "c3": {
           "type": "column",
           "settings": {
             "label": "While you train",
             "title": "Amino Power Powder",
-            "text": "<p>Helps reduce muscle breakdown and jumpstart recovery as you train.*</p>"
+            "text": "Helps reduce muscle breakdown and jumpstart recovery as you train.*"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "why": {
+      "type": "rw-g2",
+      "settings": {
+        "eyebrow": "Why these three together",
+        "heading": "Muscle soaks up blood sugar <em>like a sponge</em>",
+        "text": "So keeping and building it matters for your metabolism. Creatine fuels strength and power, essential amino acids help build and protect the muscle itself, and electrolytes keep you hydrated through training.",
+        "note": "<p><strong>Step 1, Build. Feeds Fuel.</strong> Training raises your protein needs, which is where Fuel comes in.</p>",
+        "card_eyebrow": "Clean by design",
+        "card_checks": "All three naturally sweetened with stevia\nNo artificial sweeteners\nNo artificial flavors or colors in SHEatine™\nMade to complement protein-first eating and resistance training\nThird-party tested",
+        "card_note": "Not recommended for individuals with phenylketonuria (PKU).",
+        "bg": "bg-paper"
+      }
+    },
+    "reviews": {
+      "type": "rw-reviews",
+      "settings": {
+        "centered": true,
+        "bg": "bg-deep",
+        "show_wave": false,
+        "eyebrow": "Customer reviews",
+        "heading": "Women who put <em>muscle first</em>",
+        "button_label": ""
+      },
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Since I started taking the SHEatine 6 months ago, I have noticed a difference in my energy. I don’t feel tired all day like I use to.",
+            "name": "Natazha F."
+          }
+        },
+        "v1": {
+          "type": "video",
+          "settings": {
+            "image_fallback": "rw-review-video.webp"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Love the taste, and the ability to get it every month automatically. My adult daughter takes it as well. She also loves it as well.",
+            "name": "Stefanie H."
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "I love the taste and feel great using SHEatine. I definitely recommend and have already ordered it again!!",
+            "name": "Deborah H."
           }
         }
       },
       "block_order": [
         "r1",
+        "v1",
         "r2",
         "r3"
-      ]
-    },
-    "why": {
-      "type": "rw-image-text",
-      "settings": {
-        "image_shape": "none",
-        "image_position": "right",
-        "background": "#FBFAF8"
-      },
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "eyebrow": "Why these three together",
-            "heading": "Muscle soaks up blood sugar <em>like a sponge</em>",
-            "text": "<p>So keeping and building it matters for your metabolism. Creatine fuels strength and power, essential amino acids help build and protect the muscle itself, and electrolytes keep you hydrated through training.</p>",
-            "size": "md"
-          }
-        },
-        "callout": {
-          "type": "callout",
-          "settings": {
-            "text": "<p><strong>Step 1, Build. Feeds Fuel.</strong> Training raises your protein needs, which is where Fuel comes in.</p>"
-          }
-        },
-        "clean": {
-          "type": "list",
-          "settings": {
-            "style": "checks",
-            "items": "All three naturally sweetened with stevia\nNo artificial sweeteners\nNo artificial flavors or colors in SHEatine™\nMade to complement protein-first eating and resistance training\nThird-party tested"
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "callout",
-        "clean"
-      ]
-    },
-    "reviews": {
-      "type": "rw-reviews",
-      "settings": {
-        "layout": "stacked",
-        "eyebrow": "Customer reviews",
-        "heading": "Women who put <em>muscle first</em>",
-        "text": "",
-        "button_label": "",
-        "background": "#56677D"
-      },
-      "blocks": {
-        "review_1": {
-          "type": "review",
-          "settings": {
-            "text": "Since I started taking the SHEatine™ 6 months ago, I have noticed a difference in my energy. I don’t feel tired all day like I use to.",
-            "name": "Natazha F.",
-            "rating": 5
-          }
-        },
-        "video_1": {
-          "type": "video",
-          "settings": {
-            "caption": ""
-          }
-        },
-        "review_2": {
-          "type": "review",
-          "settings": {
-            "text": "I’ve seen a difference in my workouts since taking SHEatine. I really struggled at 61 to do even 1 push up but now I can do 7!",
-            "name": "Laura N.",
-            "rating": 5
-          }
-        },
-        "review_3": {
-          "type": "review",
-          "settings": {
-            "text": "I love this stuff. It tastes good and for me not any crazy additives. I use it once or twice a day. Makes me feel good.",
-            "name": "Gail S.",
-            "rating": 5
-          }
-        },
-        "review_4": {
-          "type": "review",
-          "settings": {
-            "text": "Since I started taking the SHEatine™ 6 months ago, I have noticed a difference in my energy. I don’t feel tired all day like I use to.",
-            "name": "Natazha F.",
-            "rating": 5
-          }
-        }
-      },
-      "block_order": [
-        "review_1",
-        "video_1",
-        "review_2",
-        "review_3",
-        "review_4"
       ]
     },
     "faq": {
@@ -483,7 +210,6 @@
       "settings": {
         "eyebrow": "Questions",
         "heading": "Muscle First Kit FAQs",
-        "text": "<p>Still have a question? <a href=\"/pages/contact\">Contact support</a>.</p>",
         "open_first": true
       },
       "blocks": {
@@ -498,56 +224,56 @@
           "type": "question",
           "settings": {
             "question": "When should I take each one?",
-            "answer": "<p>SHEatine™ before you train, ElectroReplenish during, and Amino Power Powder while you train.</p>"
+            "answer": "<p>Take SHEatine™ before your workout, and sip ElectroReplenish and Amino Power Powder while you train.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
             "question": "Will the creatine make me bloated?",
-            "answer": "<p>SHEatine™ uses creatine HCl in a small 2g scoop, made without the bloating commonly associated with monohydrate.</p>"
+            "answer": "<p>SHEatine™ uses highly soluble creatine HCl, without the bloating many link to monohydrate.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
             "question": "Is this kit for beginners?",
-            "answer": "<p>Yes. It’s designed to support you whether you’re just starting strength training or already lifting.</p>"
+            "answer": ""
           }
         },
         "q5": {
           "type": "question",
           "settings": {
             "question": "What are they sweetened with?",
-            "answer": "<p>All three are naturally sweetened with stevia.</p>"
+            "answer": "<p>All three are naturally sweetened with stevia. No artificial sweeteners.</p>"
           }
         },
         "q6": {
           "type": "question",
           "settings": {
             "question": "Is it dairy free?",
-            "answer": "<p>Yes. Amino Power Powder contains no whey, dairy or soy.</p>"
+            "answer": ""
           }
         },
         "q7": {
           "type": "question",
           "settings": {
             "question": "Who shouldn’t take it?",
-            "answer": "<p>Not recommended for individuals with phenylketonuria (PKU). Check with your healthcare provider if you are pregnant, nursing or taking medication.</p>"
+            "answer": "<p>The kit is not recommended for individuals with phenylketonuria (PKU).</p>"
           }
         },
         "q8": {
           "type": "question",
           "settings": {
             "question": "How does Subscribe & Save work?",
-            "answer": "<p>Save 10% on your first order, 15% after 3 months and 20% after 6. Skip, swap, or pause anytime.</p>"
+            "answer": "<p>You save 10% and get a delivery every 1 or 3 months. Pause or cancel anytime.</p>"
           }
         },
         "q9": {
           "type": "question",
           "settings": {
             "question": "Shipping & returns",
-            "answer": "<p>Free US shipping on orders $99+, and a 60-day, 100% money-back guarantee.</p>"
+            "answer": "<p>US shipping is free on orders $99+. The kit has a 60-day, 100% money-back guarantee.</p>"
           }
         }
       },
@@ -562,6 +288,51 @@
         "q8",
         "q9"
       ]
+    },
+    "pairs": {
+      "type": "rw-pcards",
+      "settings": {
+        "heading": "Pairs well with",
+        "compact": true,
+        "show_buy": true
+      },
+      "blocks": {
+        "p1": {
+          "type": "card",
+          "settings": {
+            "title": "Collagen Peptides+",
+            "image_fallback": "rw-product-collagen.webp",
+            "text": "Collagen with vitamin C for connective tissue support."
+          }
+        },
+        "p2": {
+          "type": "card",
+          "settings": {
+            "title": "Essential Plant-Based Protein Shake",
+            "text": "20g of protein plus boosted aminos."
+          }
+        },
+        "p3": {
+          "type": "card",
+          "settings": {
+            "title": "Protein Digestive Enzymes",
+            "text": "Support for digesting the protein you eat."
+          }
+        },
+        "p4": {
+          "type": "card",
+          "settings": {
+            "title": "Magnesium Body Calm",
+            "text": "Magnesium to help you wind down."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
     }
   },
   "order": [
@@ -571,6 +342,7 @@
     "routine",
     "why",
     "reviews",
-    "faq"
+    "faq",
+    "pairs"
   ]
 }

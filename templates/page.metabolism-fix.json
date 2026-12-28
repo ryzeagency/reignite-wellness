@@ -10,182 +10,139 @@
 {
   "sections": {
     "hero": {
-      "type": "rw-hero",
+      "type": "rw-split",
       "settings": {
+        "style": "shelf",
         "eyebrow": "The Metabolism Fix · by JJ Virgin",
-        "heading": "Build muscle first. <em>Everything else follows</em>",
-        "text": "<p>JJ Virgin’s muscle-first plan for women over 40. You don’t need to have read the book to start. This page shows you how it works and where you fit.</p>",
+        "heading": "Build muscle first. <em>Everything else follows.</em>",
+        "text": "JJ Virgin’s muscle-first plan for women over 40. You don’t need to have read the book to start. This page shows you how it works and where you fit.",
         "button_label": "Take the Check-In",
-        "button_link": "/pages/metabolism-fix#rw-checkin",
-        "button_2_label": "Get the book",
-        "note": "Available December 29, 2026",
-        "visual_style": "image",
-        "image_shape": "arch",
-        "show_backdrop": false,
-        "badge": "",
-        "min_height": 480
+        "button_link": "/#check-in",
+        "link_label": "Get the book",
+        "link": "/products/the-metabolism-fix",
+        "note": "The Metabolism Fix book is available now.",
+        "image_fallback": "rw-book-front.webp",
+        "image_alt": "The Metabolism Fix book by JJ Virgin"
       }
     },
-    "big_idea": {
-      "type": "rw-faq",
+    "idea": {
+      "type": "rw-g2",
       "settings": {
         "eyebrow": "The big idea",
-        "heading": "Your metabolism doesn’t slow down because you age. <em>It slows down because you lose muscle</em>",
-        "text": "",
-        "faq_schema": false
+        "heading": "Your metabolism doesn’t slow down because you age. <em>It slows down because you lose muscle.</em>",
+        "body": "<p>Muscle is active tissue: it burns calories even at rest and soaks up blood sugar like a sponge.</p><p>So the plan starts with building and protecting muscle, then supports it with protein, recovery, and targeted fat loss. Muscle first, and fat loss becomes a natural byproduct.</p>"
       }
     },
     "cycle": {
-      "type": "rw-columns",
+      "type": "rw-cards",
       "settings": {
-        "style": "tinted",
-        "columns": 4,
+        "filled": true,
+        "centered": true,
         "eyebrow": "The cycle",
         "heading": "One cycle, <em>four parts</em>",
-        "text": "<p>Each part feeds the next. Start wherever you are.</p>",
-        "align": "center",
+        "text": "Each part feeds the next. Start wherever you are.",
         "footnote": "Burn feeds Build, so the cycle starts again.",
-        "background": "#FBFAF8"
+        "bg": "bg-paper"
       },
       "blocks": {
-        "build": {
-          "type": "column",
+        "c1": {
+          "type": "card",
           "settings": {
-            "label": "Part 1",
+            "step": "build",
+            "tag": "Part 1",
             "title": "Build",
-            "text": "<p>Lift 2–3 times a week and add load or reps over time. Check muscle quality with grip strength, push-ups, and a 30-second squat test.</p>",
-            "link_label": "Shop Build",
-            "tint": "build"
+            "text": "Lift 2–3 times a week and add load or reps over time. Check muscle quality with grip strength, push-ups, and a 30-second squat test.",
+            "link_label": "Shop Build"
           }
         },
-        "fuel": {
-          "type": "column",
+        "c2": {
+          "type": "card",
           "settings": {
-            "label": "Part 2",
+            "step": "fuel",
+            "tag": "Part 2",
             "title": "Fuel",
-            "text": "<p>Aim for at least 100g of protein a day, with 30g or more at every meal. Get 10g+ of fiber per meal and hydrate with electrolytes.</p>",
-            "link_label": "Shop Fuel",
-            "tint": "fuel"
+            "text": "Aim for at least 100g of protein a day, with 30g or more at every meal. Get 10g+ of fiber per meal and hydrate with electrolytes.",
+            "link_label": "Shop Protein"
           }
         },
-        "balance": {
-          "type": "column",
+        "c3": {
+          "type": "card",
           "settings": {
-            "label": "Part 3",
+            "step": "balance",
+            "tag": "Part 3",
             "title": "Balance",
-            "text": "<p>Aim for seven to nine hours of quality sleep. Keep stress in check, and troubleshoot sleep and stress when progress stalls.</p>",
-            "link_label": "Shop Balance",
-            "tint": "balance"
+            "text": "Aim for seven to nine hours of quality sleep. Keep stress in check, and troubleshoot sleep and stress when progress stalls.",
+            "link_label": "Shop Balance"
           }
         },
-        "burn": {
-          "type": "column",
+        "c4": {
+          "type": "card",
           "settings": {
-            "label": "Part 4",
+            "step": "burn",
+            "tag": "Part 4",
             "title": "Burn",
-            "text": "<p>Get 8,000+ steps a day and add two high-intensity sessions a week. Cycle calories instead of holding a constant deficit.</p>",
-            "link_label": "Shop Burn",
-            "tint": "burn"
+            "text": "Get 8,000+ steps a day and add two high-intensity sessions a week. Cycle calories instead of holding a constant deficit.",
+            "link_label": "Shop Burn"
           }
         }
       },
       "block_order": [
-        "build",
-        "fuel",
-        "balance",
-        "burn"
-      ]
-    },
-    "pillars": {
-      "type": "rw-image-text",
-      "settings": {
-        "image_shape": "arch",
-        "image_position": "left",
-        "align_bottom": true,
-        "background": "#F4F2EE",
-        "padding_bottom": 0
-      },
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "eyebrow": "Three pillars",
-            "heading": "Three pillars, <em>working like gears</em>",
-            "text": "<p>Move one and the others turn with it. Don’t overthink it: start by eating protein first, moving your body in new ways, and getting enough quality sleep.</p>",
-            "size": "md"
-          }
-        },
-        "steps": {
-          "type": "list",
-          "settings": {
-            "style": "steps",
-            "items": "Fuel | Eat protein first. At least 100g a day.\nBuild | Challenge your muscles. Strength train 2–3 times a week.\nRecover | Sleep through the night. Seven to nine hours."
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "steps"
+        "c1",
+        "c2",
+        "c3",
+        "c4"
       ]
     },
     "track": {
-      "type": "rw-columns",
+      "type": "rw-cols",
       "settings": {
-        "style": "lines",
-        "columns": 4,
+        "style": "plain",
+        "columns": "4",
         "eyebrow": "Tracking",
         "heading": "And track it",
-        "text": "<p>The scale alone can’t tell you whether you’re losing fat or muscle.</p>",
-        "background": "#4B5D6B",
-        "tone": "light"
+        "text": "The scale alone can’t tell you whether you’re losing fat or muscle."
       },
       "blocks": {
-        "t1": {
+        "c1": {
           "type": "column",
           "settings": {
             "title": "Body composition",
-            "text": "<p>Daily, averaged weekly</p>"
+            "text": "Daily, averaged weekly"
           }
         },
-        "t2": {
+        "c2": {
           "type": "column",
           "settings": {
             "title": "Waist and hips",
-            "text": "<p>Re-measure regularly</p>"
+            "text": "Re-measure regularly"
           }
         },
-        "t3": {
+        "c3": {
           "type": "column",
           "settings": {
             "title": "Muscle quality",
-            "text": "<p>Grip, push-ups, squats</p>"
+            "text": "Grip, push-ups, squats"
           }
         },
-        "t4": {
+        "c4": {
           "type": "column",
           "settings": {
             "title": "Macros",
-            "text": "<p>Daily for your first month</p>"
+            "text": "Daily for your first month"
           }
         }
       },
       "block_order": [
-        "t1",
-        "t2",
-        "t3",
-        "t4"
+        "c1",
+        "c2",
+        "c3",
+        "c4"
       ]
     },
-    "first_days": {
-      "type": "rw-faq",
+    "start": {
+      "type": "rw-start",
       "settings": {
-        "eyebrow": "Start here",
-        "heading": "Your first <em>7 days</em>",
-        "text": "<p>Don’t try to do everything at once. Start here.</p>",
-        "questions_eyebrow": "Questions",
-        "questions_heading": "Good questions",
-        "question_font": "sans",
-        "open_first": true
+        "cta_link": "/#check-in"
       },
       "blocks": {
         "s1": {
@@ -235,14 +192,14 @@
           "type": "question",
           "settings": {
             "question": "Where do I start?",
-            "answer": "<p>Take the Metabolism Check-In. Your results point you to the right products and a kit.</p>"
+            "answer": "<p>Take the Metabolism Check-In. A few numbers point you to the right starting step and kit.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
             "question": "Do I need supplements to follow the plan?",
-            "answer": "<p>No. Supplements make the plan easier to follow, but food, training and sleep come first.</p>"
+            "answer": "<p>No. Supplements support protein and lifting. They don’t replace them.</p>"
           }
         }
       },
@@ -257,19 +214,13 @@
         "q2",
         "q3"
       ]
-    },
-    "checkin": {
-      "type": "rw-checkin",
-      "settings": {}
     }
   },
   "order": [
     "hero",
-    "big_idea",
+    "idea",
     "cycle",
-    "pillars",
     "track",
-    "first_days",
-    "checkin"
+    "start"
   ]
 }

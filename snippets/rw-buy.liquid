@@ -1,0 +1,25 @@
+{% doc %}
+  "$44.95 | Add to cart" split button: a real product form, so it works without JS.
+  reignite.js intercepts [data-add] forms and opens the cart drawer.
+
+  @param {object} product - Product
+  @param {string} [label] - Button label, defaults to "Add to cart"
+  @param {string} [class] - Extra button classes
+{% enddoc %}
+{%- assign variant = product.selected_or_first_available_variant -%}
+{%- if product != blank -%}
+  {%- form 'product', product, class: 'buy', data-add: '' -%}
+    <input type="hidden" name="id" value="{{ variant.id }}">
+    <button
+      class="btn split {{ class }}"
+      type="submit"
+      aria-label="Add {{ product.title | escape }} to cart"
+      {% unless variant.available %}
+        disabled
+      {% endunless %}
+    >
+      <span>{{ variant.price | money }}</span>
+      <span>{% if variant.available %}{{ label | default: 'Add to cart' }}{% else %}Sold out{% endif %}</span>
+    </button>
+  {%- endform -%}
+{%- endif -%}

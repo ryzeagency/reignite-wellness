@@ -10,48 +10,111 @@
 {
   "sections": {
     "hero": {
-      "type": "rw-hero",
+      "type": "rw-split",
       "settings": {
-        "eyebrow": "About",
-        "heading": "Meet JJ Virgin. <em>Aging powerfully</em>",
-        "text": "<p>JJ is a four-time New York Times bestselling author and nutrition expert whose mission is to help people age powerfully, build resilience, and feel incredible at every stage of life.</p>",
-        "button_label": "Take the Metabolism Check-In",
-        "button_link": "/pages/metabolism-fix",
-        "visual_style": "image",
-        "image_shape": "arch",
-        "show_backdrop": false,
-        "badge": "",
-        "min_height": 520
+        "style": "cutout",
+        "eyebrow": "About Reignite Wellness",
+        "heading": "Built on muscle. <em>Backed by JJ.</em>",
+        "text": "Reignite Wellness™ makes clean, clinically studied supplements for women in their 40s, 50s, 60s and beyond. Every product was created with nutrition expert JJ Virgin to help you build strength and age powerfully.",
+        "button_label": "Take the Check-In",
+        "button_link": "/#check-in",
+        "link_label": "Shop the collection",
+        "link": "/collections/all",
+        "image_fallback": "rw-jj-seated.webp",
+        "image_alt": "JJ Virgin"
       }
     },
-    "credentials": {
-      "type": "rw-marquee",
+    "trust": {
+      "type": "rw-trust",
       "settings": {
-        "animate": false
+        "scroll": false,
+        "bg": "bg-slate"
+      },
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "text": "Over 1 million people helped"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "text": "Third-party tested"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "text": "Clinically studied ingredients"
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "text": "100% satisfaction guarantee"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "story": {
+      "type": "rw-g2",
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "Why Reignite <em>exists</em>",
+        "body": "<p>Most wellness advice was built for a body 20 years younger than the one you have now. After 40, protecting lean muscle matters for energy, strength, and independence.</p><p>Reignite Wellness started from one belief: muscle changes everything. It steadies blood sugar, protects your metabolism, and keeps you strong for the life you want to live.</p><p>So we built a store around a simple order of operations, the same muscle-first plan JJ teaches in The Metabolism Fix. Every product has a job in that plan, and nothing is on the shelf just to fill it.</p>"
+      }
+    },
+    "make": {
+      "type": "rw-cards",
+      "settings": {
+        "centered": true,
+        "eyebrow": "What we make",
+        "heading": "One cycle, <em>four steps</em>",
+        "text": "Build it, fuel it, recover so it grows, and burn fat without losing it. Each step feeds the next.",
+        "bg": "bg-ice"
       },
       "blocks": {
         "c1": {
-          "type": "item",
+          "type": "card",
           "settings": {
-            "text": "4x New York Times bestselling author"
+            "step": "build",
+            "tag": "Build",
+            "title": "Strength and muscle",
+            "text": "Creatine, essential aminos, and collagen to build and protect lean muscle."
           }
         },
         "c2": {
-          "type": "item",
+          "type": "card",
           "settings": {
-            "text": "CNS · BCHN · EP-C"
+            "step": "fuel",
+            "tag": "Fuel",
+            "title": "Protein first",
+            "text": "Shakes, bars, and enzymes that make 30g of protein at every meal easier."
           }
         },
         "c3": {
-          "type": "item",
+          "type": "card",
           "settings": {
-            "text": "Fitness Hall of Famer"
+            "step": "balance",
+            "tag": "Balance",
+            "title": "Sleep and recovery",
+            "text": "Vitamin D, omega-3s, and magnesium, because recovery is when muscle grows."
           }
         },
         "c4": {
-          "type": "item",
+          "type": "card",
           "settings": {
-            "text": "Founder of Reignite Wellness"
+            "step": "burn",
+            "tag": "Burn",
+            "title": "Lose fat, keep muscle",
+            "text": "Metabolic support, electrolytes, and fiber for the final step."
           }
         }
       },
@@ -62,80 +125,136 @@
         "c4"
       ]
     },
-    "approach": {
-      "type": "rw-faq",
+    "products": {
+      "type": "rw-tiles",
       "settings": {
-        "eyebrow": "Her approach",
-        "heading": "Why muscle <em>comes first</em>",
-        "text": "<p>Most weight loss advice was built for a body 20 years younger than the one you have now. After 40, protecting lean muscle matters for energy, strength, and independence.</p><p>At 39, JJ had her first DEXA scan. Twenty years later she scanned again, and the results were nearly identical: same lean mass, same bone density, same body composition. Her conclusion: you don’t lose muscle because you age. You lose it when you stop using it, fueling it, and supporting it.</p><p>Reignite Wellness makes science-backed supplements designed to support strength, confidence, recovery, and long-term wellness.</p>",
-        "faq_schema": false
-      }
-    },
-    "quote": {
-      "type": "rw-image-text",
-      "settings": {
-        "image_shape": "rounded",
-        "image_position": "right",
-        "caption": "Photo: JJ training, natural light",
-        "background": "#61728A",
-        "tone": "light"
+        "link": "/collections/all"
       },
       "blocks": {
-        "quote": {
-          "type": "quote",
+        "t1": {
+          "type": "tile",
           "settings": {
-            "quote": "<em>“Aging powerfully means building the</em> <strong>strength to meet whatever comes next — not shrinking to fit into an old idea of what getting older looks like.”</strong>",
-            "name": "",
-            "text": "<p>JJ VIRGIN</p>"
+            "tag": "Build",
+            "title": "SHEatine™ Creatine",
+            "text": "Supports strength, lean muscle and recovery.",
+            "link_label": "See SHEatine",
+            "image_fallback": "rw-product-sheatine.webp"
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "tag": "Build",
+            "title": "Amino Power Powder",
+            "text": "All nine essential amino acids, free form.",
+            "link_label": "See Amino Power",
+            "image_fallback": "rw-product-amino.webp"
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "settings": {
+            "tag": "Burn",
+            "title": "ElectroReplenish",
+            "text": "Five essential electrolytes, lemon-orange.",
+            "link_label": "See ElectroReplenish",
+            "image_fallback": "rw-product-electroreplenish.webp"
+          }
+        },
+        "t4": {
+          "type": "tile",
+          "settings": {
+            "tag": "Kit",
+            "title": "The Muscle First Kit",
+            "text": "All three, for before, during and after your workout.",
+            "link_label": "See the kit",
+            "image_fallback": "rw-product-kit.webp"
           }
         }
       },
       "block_order": [
-        "quote"
+        "t1",
+        "t2",
+        "t3",
+        "t4"
       ]
     },
-    "quality": {
-      "type": "rw-columns",
+    "founder": {
+      "type": "rw-founder",
       "settings": {
-        "style": "cards",
-        "columns": 4,
-        "eyebrow": "What we stand for",
-        "heading": "Quality <em>you can check</em>",
-        "background": "#F4F2EE"
+        "text": "<p>JJ is a triple-board-certified nutrition expert, Fitness Hall of Famer, and four-time New York Times bestselling author. She has spent four decades helping women age powerfully.</p><p>At 39, JJ had her first DEXA scan. Twenty years later she scanned again, and the results were nearly identical: same lean mass, same bone density, same body composition. Her conclusion: you don’t lose muscle because you age. You lose it when you stop using it, fueling it, and supporting it.</p><p>Reignite Wellness is how she puts that plan in your hands. Every product follows her muscle-first approach, and they’re the same ones she takes herself.</p>"
       },
       "blocks": {
-        "c1": {
-          "type": "column",
+        "s1": {
+          "type": "stat",
           "settings": {
+            "value": "4×",
+            "label": "NYT bestselling author"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "value": "23M+",
+            "label": "Well Beyond 40 podcast downloads"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "value": "40 yrs",
+            "label": "in nutrition and fitness"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "quote": {
+      "type": "rw-quote",
+      "settings": {}
+    },
+    "standards": {
+      "type": "rw-cards",
+      "settings": {},
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "icon": "flask",
             "title": "Third-party tested",
-            "text": "<p>Every batch is tested by an independent lab.</p>",
+            "text": "Every batch is tested by an independent lab.",
             "link_label": "View COAs",
-            "tint": "plain"
+            "link": "/pages/testing"
           }
         },
         "c2": {
-          "type": "column",
+          "type": "card",
           "settings": {
+            "icon": "factory",
             "title": "GMP manufactured",
-            "text": "<p>Made in facilities that follow good manufacturing practices.</p>",
-            "tint": "plain"
+            "text": "Made in facilities that follow good manufacturing practices."
           }
         },
         "c3": {
-          "type": "column",
+          "type": "card",
           "settings": {
+            "icon": "label",
             "title": "Full supplement facts",
-            "text": "<p>Every product page shows the full label.</p>",
-            "tint": "plain"
+            "text": "Every product page shows the full label."
           }
         },
         "c4": {
-          "type": "column",
+          "type": "card",
           "settings": {
+            "icon": "shield",
             "title": "100% no-risk guarantee",
-            "text": "<p>If it’s not for you, we’ll make it right.</p>",
+            "text": "If it’s not for you, we’ll make it right.",
             "link_label": "Read the guarantee",
-            "tint": "plain"
+            "link": "/policies/refund-policy"
           }
         }
       },
@@ -147,45 +266,32 @@
       ]
     },
     "plan": {
-      "type": "rw-image-text",
+      "type": "rw-band",
       "settings": {
-        "image_shape": "arch",
-        "image_position": "left",
-        "align_bottom": true,
-        "background": "#FBFAF8",
-        "padding_bottom": 0
-      },
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "eyebrow": "The Metabolism Fix",
-            "heading": "The plan <em>behind every product</em>",
-            "text": "<p>JJ’s book is the muscle-first plan: the research, the step-by-step program, and the reason behind everything in this store.</p>",
-            "size": "md"
-          }
-        },
-        "button": {
-          "type": "button",
-          "settings": {
-            "label": "Explore the plan",
-            "link": "/pages/metabolism-fix",
-            "style": "primary"
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "button"
-      ]
+        "style": "bc",
+        "light": false,
+        "wide": false,
+        "image_fallback": "rw-bg-book-counter.webp",
+        "image_alt": "The Metabolism Fix book beside three supplement jars",
+        "eyebrow": "The Metabolism Fix",
+        "heading": "The plan <em>behind every product</em>",
+        "text": "<p>JJ’s book is the muscle-first plan: the research, the step-by-step program, and the reason behind everything in this store.</p>",
+        "buy_style": "split",
+        "button_label": "Explore the plan",
+        "button_link": "/pages/metabolism-fix",
+        "rating_label": ""
+      }
     }
   },
   "order": [
     "hero",
-    "credentials",
-    "approach",
+    "trust",
+    "story",
+    "make",
+    "products",
+    "founder",
     "quote",
-    "quality",
+    "standards",
     "plan"
   ]
 }

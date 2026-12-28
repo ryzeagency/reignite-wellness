@@ -1,0 +1,20 @@
+<div class="quote {{ section.settings.bg }}">
+  <div class="w">
+    <blockquote>{{ section.settings.quote }}</blockquote>
+    <p>{{ section.settings.name }}</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Quote",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "“Aging powerfully means building the strength to meet whatever comes next — not shrinking to fit into an old idea of what getting older looks like.”" },
+    { "type": "text", "id": "name", "label": "Name", "default": "JJ Virgin" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-blue", "label": "Blue" }, { "value": "bg-navy", "label": "Navy" }, { "value": "bg-slate", "label": "Slate" }, { "value": "bg-green", "label": "Green" }], "default": "bg-blue" }
+  ],
+  "presets": [{ "name": "RW Quote" }]
+}
+{% endschema %}

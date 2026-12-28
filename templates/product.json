@@ -10,608 +10,365 @@
 {
   "sections": {
     "main": {
-      "type": "product-information",
+      "type": "rw-main-product",
+      "settings": {
+        "tagline": "A better creatine® for women.",
+        "gallery_fallback": "rw-product-sheatine.webp, rw-sheatine-1.webp, rw-sheatine-2.webp, rw-sheatine-3.webp, rw-sheatine-4.webp",
+        "rating_label": "41 reviews",
+        "alt_link_label": "Prefer capsules? See SHEatine™ Creatine Capsules",
+        "alt_link": "/products/sheatine-creatine-capsules"
+      },
       "blocks": {
-        "media-gallery": {
-          "type": "_product-media-gallery",
-          "static": true,
+        "f1": {
+          "type": "fact",
           "settings": {
-            "media_presentation": "grid",
-            "media_columns": "two",
-            "image_gap": 12,
-            "large_first_image": true,
-            "icons_style": "arrow",
-            "slideshow_controls_style": "counter",
-            "slideshow_mobile_controls_style": "dots",
-            "thumbnail_position": "right",
-            "thumbnail_width": 44,
-            "aspect_ratio": "adapt",
-            "constrain_to_viewport": true,
-            "media_fit": "contain",
-            "media_radius": 12,
-            "extend_media": false,
-            "zoom": true,
-            "video_loop": false,
-            "hide_variants": true,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "label": "What it does",
+            "text": "Supports strength, lean muscle and recovery"
+          }
         },
-        "product-details": {
-          "type": "_product-details",
-          "static": true,
+        "f2": {
+          "type": "fact",
           "settings": {
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "details_position": "flex-start",
-            "gap": 16,
-            "sticky_details_desktop": true,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 24,
-            "padding-block-end": 24,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "badges": {
-              "type": "rw-badges",
-              "settings": {
-                "category_tags": "Build, Fuel, Balance, Burn",
-                "badge": "JJ's favorite"
-              }
-            },
-            "title": {
-              "type": "text",
-              "name": "t:names.title",
-              "settings": {
-                "text": "<h1>{{ closest.product.title }}</h1>",
-                "type_preset": "h2"
-              }
-            },
-            "review": {
-              "type": "review",
-              "settings": {}
-            },
-            "intro": {
-              "type": "rw-product-intro",
-              "settings": {
-                "words": 40
-              }
-            },
-            "price": {
-              "type": "price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": true,
-                "show_tax_info": true,
-                "type_preset": "paragraph",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "variant_picker": {
-              "type": "variant-picker",
-              "settings": {
-                "variant_style": "buttons",
-                "show_swatches": false,
-                "alignment": "left",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "purchase": {
-              "type": "rw-purchase-options",
-              "settings": {
-                "subscribe_label": "Subscribe & Save 10%",
-                "subscribe_note": "Skip, swap, or pause anytime."
-              }
-            },
-            "buy_buttons": {
-              "type": "buy-buttons",
-              "settings": {
-                "stacking": true,
-                "show_pickup_availability": false,
-                "gift_card_form": true,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "quantity": {
-                  "type": "quantity",
-                  "static": true,
-                  "settings": {},
-                  "blocks": {}
-                },
-                "add-to-cart": {
-                  "type": "add-to-cart",
-                  "static": true,
-                  "settings": {
-                    "style_class": "button"
-                  },
-                  "blocks": {}
-                },
-                "accelerated-checkout": {
-                  "type": "accelerated-checkout",
-                  "static": true,
-                  "settings": {},
-                  "blocks": {}
-                }
-              },
-              "block_order": []
-            },
-            "trust": {
-              "type": "rw-checklist",
-              "settings": {
-                "items": "Free US shipping on orders $99+\n100% no-risk money back guarantee"
-              }
-            },
-            "accordion": {
-              "type": "accordion",
-              "settings": {},
-              "blocks": {
-                "row_description": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "Description",
-                    "open_by_default": false
-                  },
-                  "blocks": {
-                    "content": {
-                      "type": "rw-product-content",
-                      "settings": {
-                        "source": "description"
-                      }
-                    }
-                  },
-                  "block_order": [
-                    "content"
-                  ]
-                },
-                "row_how_to_use": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "How to use",
-                    "open_by_default": false
-                  },
-                  "blocks": {
-                    "content": {
-                      "type": "rw-product-content",
-                      "settings": {
-                        "source": "metafield",
-                        "metafield_key": "custom.how_to_use",
-                        "fallback": "<p>Mix 1 scoop (2g) into water or a smoothie. Enjoy daily, with or without food.</p>"
-                      }
-                    }
-                  },
-                  "block_order": [
-                    "content"
-                  ]
-                },
-                "row_ingredients": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "Ingredients",
-                    "open_by_default": false
-                  },
-                  "blocks": {
-                    "content": {
-                      "type": "rw-product-content",
-                      "settings": {
-                        "source": "metafield",
-                        "metafield_key": "custom.ingredients",
-                        "fallback": "<p>See the supplement facts panel in the product images.</p>"
-                      }
-                    }
-                  },
-                  "block_order": [
-                    "content"
-                  ]
-                }
-              },
-              "block_order": [
-                "row_description",
-                "row_how_to_use",
-                "row_ingredients"
-              ]
-            }
-          },
-          "block_order": [
-            "badges",
-            "title",
-            "review",
-            "intro",
-            "price",
-            "variant_picker",
-            "purchase",
-            "buy_buttons",
-            "trust",
-            "accordion"
-          ]
+            "label": "When to take it",
+            "text": "One scoop a day, in water or any drink"
+          }
         },
-        "disclosures": {
-          "type": "disclosures",
+        "f3": {
+          "type": "fact",
           "settings": {
-            "padding-block-start": 0,
-            "padding-block-end": 0
-          },
-          "blocks": {}
+            "label": "Goes with",
+            "text": "Protein, lifting and the Muscle First Kit"
+          }
+        },
+        "a1": {
+          "type": "accordion",
+          "settings": {
+            "title": "Description",
+            "source": "description",
+            "text": "<p>Most creatine was made for men and comes with bloating and water retention. SHEatine™ uses highly concentrated creatine HCl plus taurine and magnesium glycinate, in one small daily scoop.</p>"
+          }
+        },
+        "a2": {
+          "type": "accordion",
+          "settings": {
+            "title": "How to use",
+            "source": "metafield",
+            "metafield_key": "custom.how_to_use",
+            "text": "<p>Mix 1 scoop (2g) into water or a smoothie. Enjoy daily, with or without food.</p>"
+          }
+        },
+        "a3": {
+          "type": "accordion",
+          "settings": {
+            "title": "Ingredients",
+            "source": "metafield",
+            "metafield_key": "custom.ingredients",
+            "text": "<p>Per 1 scoop (2g): 750 mg creatine HCl, 1,000 mg taurine, 50 mg magnesium glycinate.</p>"
+          }
         }
       },
       "block_order": [
-        "disclosures"
-      ],
-      "settings": {
-        "content_width": "content-center-aligned",
-        "desktop_media_position": "left",
-        "equal_columns": false,
-        "limit_details_width": false,
-        "gap": 48,
-        "padding-block-start": 32,
-        "padding-block-end": 64
-      }
+        "f1",
+        "f2",
+        "f3",
+        "a1",
+        "a2",
+        "a3"
+      ]
     },
     "stats": {
-      "type": "rw-columns",
-      "settings": {
-        "style": "stats",
-        "columns": 4,
-        "heading": "",
-        "background": "#3F5260",
-        "tone": "light",
-        "padding_top": 40,
-        "padding_bottom": 40
-      },
+      "type": "rw-stats",
+      "settings": {},
       "blocks": {
-        "stat_1": {
-          "type": "column",
+        "s1": {
+          "type": "stat",
           "settings": {
-            "title": "7x",
-            "text": "<p>Higher concentration than creatine monohydrate</p>"
+            "value": "7x",
+            "text": "Higher concentration than creatine monohydrate"
           }
         },
-        "stat_2": {
-          "type": "column",
+        "s2": {
+          "type": "stat",
           "settings": {
-            "title": "0",
-            "text": "<p>Artificial flavors, colors or sweeteners</p>"
+            "value": "0",
+            "text": "Artificial flavors, colors or sweeteners"
           }
         },
-        "stat_3": {
-          "type": "column",
+        "s3": {
+          "type": "stat",
           "settings": {
-            "title": "2g",
-            "text": "<p>One small scoop a day</p>"
+            "value": "750 mg",
+            "text": "Creatine HCl per serving, comparable to 5 g monohydrate"
           }
         },
-        "stat_4": {
-          "type": "column",
+        "s4": {
+          "type": "stat",
           "settings": {
-            "title": "NSF",
-            "text": "<p>Made with Creatine HCl that is NSF Certified for Sport®</p>"
+            "value": "NSF",
+            "text": "Made with Creatine HCl that is NSF Certified for Sport®"
           }
         }
       },
       "block_order": [
-        "stat_1",
-        "stat_2",
-        "stat_3",
-        "stat_4"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ]
     },
     "rebuilt": {
-      "type": "rw-image-text",
+      "type": "rw-wib",
       "settings": {
-        "image_shape": "arch",
-        "image_position": "left",
-        "image_width": "narrow",
-        "align_bottom": true,
-        "show_deco": true,
-        "background": "#F4F2EE",
-        "padding_top": 64,
-        "padding_bottom": 64
+        "text": "Most creatine was made for men and comes with bloating and water retention. SHEatine™ uses highly concentrated creatine HCl plus taurine and magnesium glycinate, in one small daily scoop."
       },
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "b1": {
+          "type": "benefit",
           "settings": {
-            "heading": "Creatine, <em>rebuilt for her</em>",
-            "text": "<p>Most creatine was made for men and comes with bloating and water retention. SHEatine™ uses highly concentrated creatine HCl plus taurine and magnesium glycinate, in one small daily scoop.</p>",
-            "size": "lg"
+            "title": "Be unstoppable",
+            "text": "Fuel your strength and power."
           }
         },
-        "list": {
-          "type": "list",
+        "b2": {
+          "type": "benefit",
           "settings": {
-            "style": "checks",
-            "items": "Be unstoppable | Fuel your strength and power.\nPower up | Support energy production and muscle recovery\nLook & feel your best | No bloating, GI upset, or water retention"
+            "title": "Power up",
+            "text": "Support energy production and muscle recovery"
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "title": "Look & feel your best",
+            "text": "No bloating, upset stomach, or water retention"
           }
         }
       },
       "block_order": [
-        "heading",
-        "list"
+        "b1",
+        "b2",
+        "b3"
       ]
     },
-    "comparison": {
-      "type": "rw-comparison",
-      "settings": {
-        "heading": "SHEatine™ vs. ordinary Creatine",
-        "align": "center",
-        "col_label": "",
-        "col_a": "SHEatine™",
-        "col_b": "Typical creatine monohydrate",
-        "max_width": 900,
-        "background": "#FFFFFF"
-      },
+    "compare": {
+      "type": "rw-compare",
+      "settings": {},
       "blocks": {
-        "row_1": {
+        "c1": {
           "type": "row",
           "settings": {
-            "label": "Form",
-            "a": "Creatine HCl, highly concentrated",
-            "b": "Creatine monohydrate"
+            "label": "Made for women over 40",
+            "a": true,
+            "b": false
           }
         },
-        "row_2": {
+        "c2": {
           "type": "row",
           "settings": {
-            "label": "Uptake",
-            "a": "7X better than monohydrate",
-            "b": "Baseline"
+            "label": "7x more concentrated than monohydrate",
+            "a": true,
+            "b": false
           }
         },
-        "row_3": {
+        "c3": {
           "type": "row",
           "settings": {
-            "label": "Daily serving",
-            "a": "1 scoop (2g)",
-            "b": "Larger scoops"
+            "label": "A small 750 mg dose, not a 5 g scoop",
+            "a": true,
+            "b": false
           }
         },
-        "row_4": {
+        "c4": {
           "type": "row",
           "settings": {
-            "label": "Bloating & water retention",
-            "a": "Made without",
-            "b": "Commonly associated"
+            "label": "Dissolves clear in water",
+            "a": true,
+            "b": false
           }
         },
-        "row_5": {
+        "c5": {
           "type": "row",
           "settings": {
-            "label": "Added support",
-            "a": "Taurine + magnesium glycinate",
-            "b": "Creatine only"
+            "label": "Reduced bloating and water retention",
+            "a": true,
+            "b": false
           }
         },
-        "row_6": {
+        "c6": {
           "type": "row",
           "settings": {
-            "label": "Sweetener",
-            "a": "Stevia, no artificial sweeteners",
-            "b": "Varies"
+            "label": "Taurine and magnesium added",
+            "a": true,
+            "b": false
           }
         }
       },
       "block_order": [
-        "row_1",
-        "row_2",
-        "row_3",
-        "row_4",
-        "row_5",
-        "row_6"
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
       ]
     },
     "ingredients": {
-      "type": "rw-columns",
-      "settings": {
-        "style": "cards",
-        "columns": 3,
-        "heading": "Three ingredients, each with a job",
-        "heading_size": "lg",
-        "background": "#F4F2EE"
-      },
+      "type": "rw-ingredients",
+      "settings": {},
       "blocks": {
-        "ing_1": {
-          "type": "column",
+        "i1": {
+          "type": "ingredient",
           "settings": {
-            "title": "Creatine HCL",
-            "text": "<p>Highly concentrated, with 7X better uptake than monohydrate.</p>",
-            "tint": "build"
+            "icon": "fuel-pump",
+            "title": "The fuel",
+            "subtitle": "Creatine HCl",
+            "text": "7x more concentrated than monohydrate, so a small dose is enough to fill the tank."
           }
         },
-        "ing_2": {
-          "type": "column",
+        "i2": {
+          "type": "ingredient",
           "settings": {
-            "title": "Taurine",
-            "text": "<p>Supports muscle function, calcium regulation, and recovery.</p>",
-            "tint": "build"
+            "icon": "fuel-line",
+            "title": "The fuel line",
+            "subtitle": "Taurine",
+            "text": "Carries creatine into the muscle, where the work happens."
           }
         },
-        "ing_3": {
-          "type": "column",
+        "i3": {
+          "type": "ingredient",
           "settings": {
-            "title": "Magnesium Glycinate",
-            "text": "<p>Highly absorbable, supporting energy and muscle function.</p>",
-            "tint": "build"
+            "icon": "spark",
+            "title": "The spark plug",
+            "subtitle": "Magnesium Glycinate",
+            "text": "Helps turn that fuel into energy your muscles can use."
           }
         },
-        "acc_1": {
+        "acc1": {
           "type": "accordion",
           "settings": {
             "title": "Full ingredient list",
-            "content": "<p>Add the full ingredient list here.</p>"
+            "content": ""
           }
         },
-        "acc_2": {
+        "acc2": {
           "type": "accordion",
           "settings": {
             "title": "Supplement Facts",
-            "content": "<p>Add the supplement facts here.</p>"
+            "content": "<p>Per 1 scoop (2g): 750 mg creatine HCl, 1,000 mg taurine, 50 mg magnesium glycinate.</p>"
           }
         }
       },
       "block_order": [
-        "ing_1",
-        "ing_2",
-        "ing_3",
-        "acc_1",
-        "acc_2"
+        "i1",
+        "i2",
+        "i3",
+        "acc1",
+        "acc2"
       ]
     },
     "quote": {
-      "type": "rw-image-text",
+      "type": "rw-expert",
       "settings": {
-        "image_shape": "arch",
-        "image_position": "left",
-        "image_width": "narrow",
-        "align_bottom": true,
-        "background": "#61728A",
-        "tone": "light",
-        "padding_top": 64,
-        "padding_bottom": 0
-      },
-      "blocks": {
-        "quote": {
-          "type": "quote",
-          "settings": {
-            "quote": "“Creatine is <em>non-negotiable for women</em>”",
-            "text": "<p>For years, women tried creatine and quit because of the big scoops and the bloat. So I spent months on the research behind creatine HCl and walked the plant myself before I changed my recommendation. Now I’m in my 60s, and I don’t miss a day.</p>",
-            "name": "JJ Virgin",
-            "title": "Certified Nutrition Specialist · Board Certified in Holistic Nutrition® · Certified Personal Trainer · Certified Exercise Physiologist"
-          }
-        }
-      },
-      "block_order": [
-        "quote"
-      ]
+        "layout": "open",
+        "bg": "bg-blue",
+        "arch": false,
+        "eyebrow": "",
+        "heading": "",
+        "image_fallback": "",
+        "caption": "Video: JJ walks through her training-day kit",
+        "quote": "“Creatine is <em>non-negotiable for women</em>”",
+        "text": "<p>For years, women tried creatine and quit because of the big scoops and the bloat. So I spent months on the research behind creatine HCl and walked the plant myself before I changed my recommendation. Now I’m in my 60s, and I don’t miss a day.</p><p><strong>JJ Virgin</strong><br>Certified Nutrition Specialist · Board Certified in Holistic Nutrition® · Certified Personal Trainer · Certified Exercise Physiologist</p>",
+        "link_label": ""
+      }
     },
     "reviews": {
       "type": "rw-reviews",
       "settings": {
-        "layout": "stacked",
+        "centered": true,
+        "bg": "bg-deep",
+        "show_wave": false,
         "eyebrow": "Customer reviews",
         "heading": "Women <em>love SHEatine™</em>",
-        "text": "",
-        "button_label": "",
-        "background": "#56677D"
+        "button_label": ""
       },
       "blocks": {
-        "review_1": {
+        "r1": {
           "type": "review",
           "settings": {
-            "text": "Since I started taking the SHEatine™ 6 months ago, I have noticed a difference in my energy. I don’t feel tired all day like I use to.",
-            "name": "Natazha F.",
-            "rating": 5
+            "rating": 5,
+            "text": "Since I started taking the SHEatine 6 months ago, I have noticed a difference in my energy. I don’t feel tired all day like I use to.",
+            "name": "Natazha F."
           }
         },
-        "video_1": {
+        "v1": {
           "type": "video",
           "settings": {
-            "caption": ""
+            "image_fallback": "rw-review-video.webp"
           }
         },
-        "review_2": {
+        "r2": {
           "type": "review",
           "settings": {
-            "text": "I’ve seen a difference in my workouts since taking SHEatine. I really struggled at 61 to do even 1 push up but now I can do 7!",
-            "name": "Laura N.",
-            "rating": 5
+            "rating": 5,
+            "text": "Love the taste, and the ability to get it every month automatically. My adult daughter takes it as well. She also loves it as well.",
+            "name": "Stefanie H."
           }
         },
-        "review_3": {
+        "r3": {
           "type": "review",
           "settings": {
-            "text": "I love this stuff. It tastes good and for me not any crazy additives. I use it once or twice a day. Makes me feel good.",
-            "name": "Gail S.",
-            "rating": 5
-          }
-        },
-        "review_4": {
-          "type": "review",
-          "settings": {
-            "text": "Since I started taking the SHEatine™ 6 months ago, I have noticed a difference in my energy. I don’t feel tired all day like I use to.",
-            "name": "Natazha F.",
-            "rating": 5
+            "rating": 5,
+            "text": "I love the taste and feel great using SHEatine. I definitely recommend and have already ordered it again!!",
+            "name": "Deborah H."
           }
         }
       },
       "block_order": [
-        "review_1",
-        "video_1",
-        "review_2",
-        "review_3",
-        "review_4"
+        "r1",
+        "v1",
+        "r2",
+        "r3"
       ]
     },
     "faq": {
       "type": "rw-faq",
       "settings": {
-        "eyebrow": "Have questions?",
-        "heading": "SHEatine™ FAQ’s",
-        "text": "<p>Still have a question? <a href=\"/pages/contact\">Contact support</a>.</p>"
+        "heading": "SHEatine™ FAQ’s"
       },
       "blocks": {
         "q1": {
           "type": "question",
           "settings": {
             "question": "Will creatine make me bloated?",
-            "answer": "<p>SHEatine™ uses creatine HCl, which is highly concentrated, so you take a much smaller scoop. It’s made without the bloating and water retention commonly associated with monohydrate.</p>"
+            "answer": "<p>SHEatine™ uses a small 750 mg dose of highly concentrated creatine HCl, without the bloating many people link to monohydrate.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "How much do I take?",
-            "answer": "<p>One small scoop (2g) a day, mixed into water or a smoothie.</p>"
+            "answer": "<p>One scoop (2g) a day, in water or any drink, with or without food.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
             "question": "Which format should I take?",
-            "answer": "<p>Choose the format that fits your routine. Every format delivers the same daily dose.</p>"
+            "answer": "<p>Choose the orange or unflavored powder if you like to mix a drink. Prefer capsules? SHEatine™ Creatine comes in those too.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
             "question": "Is it tested?",
-            "answer": "<p>Yes. SHEatine™ is made with Creatine HCl that is NSF Certified for Sport®, and every batch is third-party tested.</p>"
+            "answer": "<p>Yes. Every batch is tested by an independent lab, and SHEatine™ is made with creatine HCl that is NSF Certified for Sport®.</p>"
           }
         },
         "q5": {
           "type": "question",
           "settings": {
             "question": "Can I skip or pause my membership?",
-            "answer": "<p>Yes. Skip, swap, pause, or cancel anytime from your account.</p>"
+            "answer": "<p>Yes. Skip, swap, or pause anytime.</p>"
           }
         }
       },
@@ -623,18 +380,20 @@
         "q5"
       ]
     },
-    "kit_banner": {
-      "type": "rw-featured-kit",
+    "better_together": {
+      "type": "rw-band",
       "settings": {
-        "layout": "banner",
+        "style": "bt",
+        "wide": false,
+        "image_fallback": "rw-bg-better-together.webp",
+        "image_alt": "The Muscle First Kit on stone pedestals",
         "eyebrow": "Better together",
+        "rating_label": "4.7 avg",
         "heading": "The Muscle First kit",
         "text": "<p>SHEatine, Amino Power Powder, and ElectroReplenish together: everything you need to start building.</p>",
-        "rating_label": "4.7 avg",
+        "buy_style": "split",
         "button_label": "Shop the kit",
-        "background": "#E3DCD2",
-        "padding_top": 64,
-        "padding_bottom": 64
+        "button_link": "/products/the-muscle-first-kit"
       }
     }
   },
@@ -642,11 +401,11 @@
     "main",
     "stats",
     "rebuilt",
-    "comparison",
+    "compare",
     "ingredients",
     "quote",
     "reviews",
     "faq",
-    "kit_banner"
+    "better_together"
   ]
 }

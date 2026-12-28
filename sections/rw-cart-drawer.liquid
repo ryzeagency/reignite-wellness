@@ -1,0 +1,103 @@
+{%- liquid
+  assign s = section.settings
+  assign threshold = s.free_shipping_threshold | times: 100 | at_least: 1
+  assign left = threshold | minus: cart.total_price
+  assign pct = cart.total_price | times: 100 | divided_by: threshold | at_most: 100
+  assign points = cart.total_price | divided_by: 100 | times: s.points_per_dollar
+-%}
+
+<dialog class="drawer" id="cart" aria-label="Cart">
+  <div class="ct" data-cart>
+    <header class="ct-h">
+      <h2>Your cart <span>({{ cart.item_count }})</span></h2>
+      <button class="x" type="button" data-close aria-label="Close cart">{% render 'rw-icon', name: 'close' %}</button>
+    </header>
+
+    {%- if cart.item_count == 0 -%}
+      <div>
+        <p>Your cart is empty.</p>
+        <p class="acts"><a class="btn" href="{{ routes.all_products_collection_url }}">Shop all products</a></p>
+      </div>
+    {%- else -%}
+      <div>
+        <p>
+          {%- if left > 0 -%}
+            You’re {{ left | money }} away from free US shipping.
+          {%- else -%}
+            You’ve got free US shipping.
+          {%- endif -%}
+        </p>
+        <div class="bar"><i style="width: {{ pct }}%"></i></div>
+      </div>
+
+      {%- for item in cart.items -%}
+        <div class="li" data-key="{{ item.key }}">
+          <span class="th">
+            {%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: alt: '' }}{%- endif -%}
+          </span>
+          <div>
+            <h3><a href="{{ item.url }}">{{ item.product.title }}</a></h3>
+            <p>
+              {%- unless item.product.has_only_default_variant -%}{{ item.variant.title }} · {% endunless -%}
+              {%- if item.selling_plan_allocation -%}{{ item.selling_plan_allocation.selling_plan.name }}{%- else -%}One-time purchase{%- endif -%}
+            </p>
+            <div class="qty">
+              <button type="button" data-q="-1" aria-label="Remove one">−</button>
+              <input value="{{ item.quantity }}" aria-label="Quantity" readonly>
+              <button type="button" data-q="1" aria-label="Add one">+</button>
+            </div>
+          </div>
+          <div class="rt">
+            {{ item.final_line_price | money }}
+            <button class="rm" type="button" data-rm>Remove</button>
+          </div>
+        </div>
+      {%- endfor -%}
+
+      {%- if s.upsell_heading != blank -%}
+        <div>
+          <div class="up">
+            <p><b>{{ s.upsell_heading }}</b>{{ s.upsell_text }}</p>
+            {%- if s.upsell_link != blank -%}<a class="btn line" href="{{ s.upsell_link }}">View</a>{%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div>
+        <form class="disc" data-discount>
+          <label class="vh" for="rw-discount">Discount code</label>
+          <input id="rw-discount" name="discount" placeholder="Discount code">
+          <button class="btn line">Apply</button>
+        </form>
+        <p class="tot"><span>Subtotal</span><b>{{ cart.total_price | money }}</b></p>
+        {%- if s.points_per_dollar > 0 -%}
+          <p>You’ll earn {{ points }} JJ Power Points. Points combine with promotions.</p>
+        {%- endif -%}
+        <form action="{{ routes.cart_url }}" method="post">
+          <button class="btn full" name="checkout">Checkout</button>
+        </form>
+      </div>
+    {%- endif -%}
+  </div>
+</dialog>
+
+<dialog id="video" class="video" aria-label="Video">
+  <button type="button" class="x" data-close aria-label="Close">{% render 'rw-icon', name: 'close' %}</button>
+  <div></div>
+</dialog>
+<p id="toast" role="status"></p>
+
+{% schema %}
+{
+  "name": "RW Cart drawer",
+  "tag": "div",
+  "class": "rwx",
+  "settings": [
+    { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold ($)", "default": 99 },
+    { "type": "range", "id": "points_per_dollar", "label": "JJ Power Points per $1", "min": 0, "max": 10, "step": 1, "default": 2 },
+    { "type": "text", "id": "upsell_heading", "label": "Upsell heading", "default": "The Muscle First Kit saves $34.97" },
+    { "type": "text", "id": "upsell_text", "label": "Upsell text", "default": "SHEatine™ Creatine, Amino Power Powder, and ElectroReplenish." },
+    { "type": "url", "id": "upsell_link", "label": "Upsell link" }
+  ]
+}
+{% endschema %}

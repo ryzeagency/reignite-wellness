@@ -1,0 +1,23 @@
+{% doc %}
+  Product card used in the cycle tabs and collection grids (.pc).
+
+  @param {object} product - Product
+{% enddoc %}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign title = product.title
+  if product.has_only_default_variant == false and variant.title != blank
+    assign title = product.title | append: ' · ' | append: variant.title
+  endif
+-%}
+<article class="pc">
+  <a class="pc-img" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 900px) 22vw, 45vw' }}
+    {%- else -%}
+      <small>Add product photo</small>
+    {%- endif -%}
+  </a>
+  <h3><a href="{{ product.url }}">{{ title }}</a></h3>
+  {% render 'rw-buy', product: product %}
+</article>

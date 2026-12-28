@@ -1,0 +1,54 @@
+{%- assign s = section.settings -%}
+<div class="sec light {{ s.bg }}">
+  <div class="w wide center">
+    <h2>{{ s.heading }}</h2>
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th><span class="vh">Feature</span></th>
+          <th scope="col">{{ s.col_a }}</th>
+          <th scope="col">{{ s.col_b }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for block in section.blocks -%}
+          <tr {{ block.shopify_attributes }}>
+            <th scope="row">{{ block.settings.label }}</th>
+            <td>
+              {%- if block.settings.a -%}{% render 'rw-icon', name: 'check' %}<span class="vh">Yes</span>{%- else -%}{% render 'rw-icon', name: 'close' %}<span class="vh">No</span>{%- endif -%}
+            </td>
+            <td>
+              {%- if block.settings.b -%}{% render 'rw-icon', name: 'check' %}<span class="vh">Yes</span>{%- else -%}{% render 'rw-icon', name: 'close' %}<span class="vh">No</span>{%- endif -%}
+            </td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Comparison",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "SHEatine™ Creatine vs. ordinary creatine" },
+    { "type": "text", "id": "col_a", "label": "Highlighted column", "default": "SHEatine™ Creatine" },
+    { "type": "text", "id": "col_b", "label": "Other column", "default": "Ordinary creatine" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-white", "label": "White" }, { "value": "bg-cream", "label": "Cream" }, { "value": "bg-paper", "label": "Paper" }], "default": "bg-white" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Feature", "default": "Made for women over 40" },
+        { "type": "checkbox", "id": "a", "label": "Highlighted column has it", "default": true },
+        { "type": "checkbox", "id": "b", "label": "Other column has it", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RW Comparison", "blocks": [{ "type": "row" }, { "type": "row" }, { "type": "row" }] }]
+}
+{% endschema %}

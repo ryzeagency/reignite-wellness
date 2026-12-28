@@ -1,0 +1,39 @@
+{%- liquid
+  assign s = section.settings
+  assign points = s.points | newline_to_br | split: '<br />'
+-%}
+<div class="sbs light">
+  <div class="w wide">
+    {% render 'rw-img', image: s.image, fallback: s.image_fallback, alt: s.image_alt, sizes: '(min-width: 900px) 45vw, 100vw' %}
+    <div>
+      {%- if s.link != blank -%}<a href="{{ s.link }}" style="text-decoration: none">{%- endif -%}
+      <p class="eb">{{ s.eyebrow }}</p>
+      <h2>{{ s.heading }}</h2>
+      {%- if s.link != blank -%}</a>{%- endif -%}
+      <ul class="checks">
+        {%- for p in points -%}
+          {%- assign p = p | strip -%}
+          {%- if p != blank -%}<li>{% render 'rw-icon', name: 'check' %}<span>{{ p }}</span></li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Subscribe band",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_fallback", "label": "Design image (until one is picked)", "default": "rw-jars-falling.webp" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Amino Power Powder, ElectroReplenish and SHEatine Creatine jars" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Subscribe & Save" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "You’re in charge of <em>every delivery</em>" },
+    { "type": "url", "id": "link", "label": "Heading link" },
+    { "type": "textarea", "id": "points", "label": "Points", "info": "One per line.", "default": "Free US shipping $99+\nSkip, swap, or pause anytime\nEarn JJ Power Points on every renewal" }
+  ],
+  "presets": [{ "name": "RW Subscribe band" }]
+}
+{% endschema %}

@@ -1,0 +1,48 @@
+{%- liquid
+  assign s = section.settings
+  assign checks = s.card_checks | newline_to_br | split: '<br />'
+-%}
+<div class="sec {{ s.bg }}">
+  <div class="w g2">
+    <div>
+      {%- if s.eyebrow != blank -%}<p class="eb">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2>{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<p class="sub">{{ s.text }}</p>{%- endif -%}
+      {%- if s.note != blank -%}
+        <div class="note"><span class="dot">{% render 'rw-icon', name: 'arrow' %}</span><div>{{ s.note }}</div></div>
+      {%- endif -%}
+    </div>
+    {%- if s.card_checks != blank -%}
+      <div class="card">
+        {%- if s.card_eyebrow != blank -%}<p class="eb">{{ s.card_eyebrow }}</p>{%- endif -%}
+        <ul class="checks">
+          {%- for c in checks -%}{%- assign c = c | strip -%}{%- if c != blank -%}<li>{% render 'rw-icon', name: 'check' %}<span>{{ c }}</span></li>{%- endif -%}{%- endfor -%}
+        </ul>
+        {%- if s.card_note != blank -%}<p style="margin-top: 18px; font-size: 16px; color: var(--mute)">{{ s.card_note }}</p>{%- endif -%}
+      </div>
+    {%- elsif s.body != blank -%}
+      <div class="rte" style="padding-top: 8px">{{ s.body }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Two columns",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our story" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Why Reignite <em>exists</em>" },
+    { "type": "textarea", "id": "text", "label": "Text under heading" },
+    { "type": "richtext", "id": "note", "label": "Callout under heading" },
+    { "type": "header", "content": "Right column" },
+    { "type": "richtext", "id": "body", "label": "Text", "info": "Start with a paragraph in bold-free text; the first paragraph shows larger when it uses the Lead style." },
+    { "type": "text", "id": "card_eyebrow", "label": "Card eyebrow", "info": "Use the card instead of text by filling the checklist." },
+    { "type": "textarea", "id": "card_checks", "label": "Card checklist", "info": "One per line." },
+    { "type": "text", "id": "card_note", "label": "Card small print" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-cream", "label": "Cream" }, { "value": "bg-paper", "label": "Paper" }, { "value": "bg-white", "label": "White" }, { "value": "bg-sand", "label": "Sand" }], "default": "bg-cream" }
+  ],
+  "presets": [{ "name": "RW Two columns" }]
+}
+{% endschema %}

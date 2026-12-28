@@ -1,0 +1,48 @@
+{%- assign s = section.settings -%}
+<div class="sec {{ s.bg }}">
+  <div class="w">
+    <h2>{{ s.heading }}</h2>
+    {%- if s.text != blank -%}<p class="sub">{{ s.text }}</p>{%- endif -%}
+    <div class="rw">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <div {{ block.shopify_attributes }}>
+          <div class="a{% if b.dark %} dk{% endif %}" style="--h: {{ b.height }}px; --c: {{ b.color }}">
+            <span><b>{{ b.points }}</b>points</span>
+            <em>{{ b.reward }}</em>
+          </div>
+          <p>{{ b.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Rewards",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "What your points <em>get you</em>" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Use them early or save up for something bigger." },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-paper", "label": "Paper" }, { "value": "bg-cream", "label": "Cream" }], "default": "bg-paper" }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "reward",
+      "name": "Reward",
+      "settings": [
+        { "type": "text", "id": "points", "label": "Points", "default": "200" },
+        { "type": "text", "id": "reward", "label": "Reward", "default": "$5 off" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Every 200 points takes another $5 off your order." },
+        { "type": "range", "id": "height", "label": "Arch height", "min": 200, "max": 600, "step": 10, "unit": "px", "default": 240 },
+        { "type": "color", "id": "color", "label": "Arch colour", "default": "#EBDFCA" },
+        { "type": "checkbox", "id": "dark", "label": "Light text", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RW Rewards", "blocks": [{ "type": "reward" }] }]
+}
+{% endschema %}

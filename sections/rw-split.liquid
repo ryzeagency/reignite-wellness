@@ -1,0 +1,65 @@
+{%- assign s = section.settings -%}
+<div class="split bg-sand {{ s.style }}">
+  <div class="w hw">
+    <div class="txt">
+      {%- if s.eyebrow != blank -%}<p class="eb">{{ s.eyebrow }}</p>{%- endif -%}
+      <h1>{{ s.heading }}</h1>
+      {%- if s.text != blank -%}<p class="sub lead">{{ s.text }}</p>{%- endif -%}
+      {%- if s.show_rating -%}
+        <div class="rate">
+          <b>{{ s.rating_value }}</b>
+          <span>{% render 'rw-stars', label: s.rating_value, small: true %}<br>{{ s.rating_caption }}</span>
+        </div>
+      {%- endif -%}
+      {%- if s.button_label != blank or s.link_label != blank -%}
+        <p class="acts">
+          {%- if s.button_label != blank -%}<a class="btn" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a>{%- endif -%}
+          {% render 'rw-lnk', label: s.link_label, url: s.link %}
+        </p>
+      {%- endif -%}
+      {%- if s.note != blank -%}<p class="sub">{{ s.note }}</p>{%- endif -%}
+    </div>
+    <div class="art">
+      {%- case s.style -%}
+        {%- when 'cutout' -%}
+          <div class="cut">{% render 'rw-img', image: s.image, fallback: s.image_fallback, alt: s.image_alt, sizes: '(min-width: 900px) 40vw, 90vw', eager: true %}</div>
+        {%- when 'shelf' -%}
+          <div class="shelf">
+            <img src="{{ 'rw-arch-shelf.webp' | asset_url }}" alt="" width="877" height="1039">
+            {% render 'rw-img', image: s.image, fallback: s.image_fallback, alt: s.image_alt, sizes: '(min-width: 900px) 30vw, 60vw', eager: true %}
+          </div>
+        {%- else -%}
+          {% render 'rw-img', image: s.image, fallback: s.image_fallback, alt: s.image_alt, sizes: '(min-width: 900px) 55vw, 100vw', eager: true, width: 2000 %}
+          {%- if s.badge_value != blank -%}<p class="badge"><b>{{ s.badge_value }}</b>{{ s.badge_text }}</p>{%- endif -%}
+      {%- endcase -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Page hero",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Image style", "options": [{ "value": "cutout", "label": "Cut-out on arch" }, { "value": "shelf", "label": "Book on arch shelf" }, { "value": "wideart", "label": "Wide image" }, { "value": "plain", "label": "Image with badge" }, { "value": "photo", "label": "Full-bleed photo" }], "default": "cutout" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "About Reignite Wellness" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Built on muscle. <em>Backed by JJ.</em>" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "show_rating", "label": "Show rating", "default": false },
+    { "type": "text", "id": "rating_value", "label": "Rating", "default": "4.7" },
+    { "type": "text", "id": "rating_caption", "label": "Rating caption", "default": "average rating · verified customer reviews" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Take the Check-In" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "link_label", "label": "Text link label" },
+    { "type": "url", "id": "link", "label": "Text link" },
+    { "type": "text", "id": "note", "label": "Note under buttons" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_fallback", "label": "Design image (until one is picked)", "default": "rw-jj-seated.webp" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "text", "id": "badge_value", "label": "Badge value", "info": "Image with badge style, e.g. 20% off" },
+    { "type": "text", "id": "badge_text", "label": "Badge text", "default": "a 6-month supply" }
+  ],
+  "presets": [{ "name": "RW Page hero" }]
+}
+{% endschema %}

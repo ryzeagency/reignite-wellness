@@ -1,0 +1,44 @@
+{%- liquid
+  assign s = section.settings
+  assign dots = s.list | newline_to_br | split: '<br />'
+-%}
+<div class="sec book light {{ s.bg }}">
+  <div class="w wide">
+    <div class="cov">
+      {% render 'rw-img', image: s.image, fallback: s.image_fallback, alt: 'The Metabolism Fix book by JJ Virgin', sizes: '(min-width: 900px) 40vw, 86vw' %}
+    </div>
+    <div>
+      {%- if s.eyebrow != blank -%}<p class="eb">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2>{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<p class="sub">{{ s.text }}</p>{%- endif -%}
+      {%- if s.list != blank -%}
+        <ul class="dots">
+          {%- for d in dots -%}{%- assign d = d | strip -%}{%- if d != blank -%}<li>{{ d }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if s.button_label != blank -%}
+        <p class="acts"><a class="btn" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a></p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Book",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Book image" },
+    { "type": "text", "id": "image_fallback", "label": "Design image (until one is picked)", "default": "rw-book-tilted.webp" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The book" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "The plan <em>behind every product</em>" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "list", "label": "Bullet list", "info": "One per line." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get the book" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-cream", "label": "Cream" }, { "value": "bg-paper", "label": "Paper" }, { "value": "bg-sand", "label": "Sand" }], "default": "bg-cream" }
+  ],
+  "presets": [{ "name": "RW Book" }]
+}
+{% endschema %}

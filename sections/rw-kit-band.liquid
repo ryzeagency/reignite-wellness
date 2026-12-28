@@ -1,0 +1,41 @@
+{%- liquid
+  assign s = section.settings
+  assign p = s.product
+  assign v = p.selected_or_first_available_variant
+-%}
+<div class="kb {{ s.bg }}">
+  <div class="w">
+    <div class="im">
+      {%- if s.image != blank -%}
+        {% render 'rw-img', image: s.image, sizes: '40vw' %}
+      {%- else -%}
+        <img src="{{ s.image_fallback | default: 'rw-kit-trio.webp' | asset_url }}" alt="{{ p.title | default: 'The Muscle First Kit' | escape }}" loading="lazy">
+      {%- endif -%}
+    </div>
+    <div>
+      <h2>{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<p class="sub">{{ s.text }}</p>{%- endif -%}
+      {%- if v -%}<p class="pr">{{ v.price | money }} {% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money }}</s>{% endif %}</p>{%- endif -%}
+      <a class="btn white" href="{{ s.button_link | default: p.url | default: '#' }}">{{ s.button_label }}</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Kit band",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Kit product" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_fallback", "label": "Design image (until one is picked)", "default": "rw-kit-trio.webp" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Want all three? <em>Get the kit.</em>" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "The Muscle First Kit has SHEatine Creatine, Amino Power, and ElectroReplenish. Get it every month or every 3 months." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "See the kit" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to the product page." },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-green", "label": "Green" }, { "value": "bg-slate", "label": "Slate" }, { "value": "bg-navy", "label": "Navy" }], "default": "bg-green" }
+  ],
+  "presets": [{ "name": "RW Kit band" }]
+}
+{% endschema %}

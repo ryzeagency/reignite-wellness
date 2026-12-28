@@ -1,0 +1,77 @@
+{%- liquid
+  assign s = section.settings
+  assign left = s.menu_left
+  assign right = s.menu_right
+-%}
+
+<div class="hd-wrap">
+  <header class="hd">
+    <div class="w">
+      <nav class="l" aria-label="Main">
+        <button class="x burger" type="button" data-open="menu" aria-label="Menu">{% render 'rw-icon', name: 'menu' %}</button>
+        <ul>
+          {%- for link in left.links -%}
+            <li><a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+        {%- if s.logo != blank -%}
+          {{ s.logo | image_url: width: 400 | image_tag: alt: shop.name, style: 'width: 182px' }}
+        {%- else -%}
+          <img src="{{ 'rw-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" width="1179" height="230">
+        {%- endif -%}
+      </a>
+
+      <div class="r">
+        <ul>
+          {%- for link in right.links -%}
+            <li><a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+        <div class="icons">
+          <a href="{{ routes.search_url }}" aria-label="Search">{% render 'rw-icon', name: 'search' %}</a>
+          <a class="acct" href="{{ routes.account_url }}" aria-label="Account">{% render 'rw-icon', name: 'account' %}</a>
+          <a href="{{ routes.cart_url }}" data-cart-open aria-label="Cart">
+            {%- render 'rw-icon', name: 'cart' -%}
+            <span class="count" data-count data-n="{{ cart.item_count }}">{{ cart.item_count }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="drawer left" id="menu" aria-label="Menu">
+    <nav class="mnav">
+      <button class="x" type="button" data-close aria-label="Close">{% render 'rw-icon', name: 'close' %}</button>
+      <ul>
+        {%- for link in left.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+        {%- for link in right.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+      </ul>
+      {%- if s.menu_more != blank -%}
+        <p class="eb">{{ s.more_label }}</p>
+        <ul>
+          {%- for link in s.menu_more.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </nav>
+  </dialog>
+</div>
+
+{% schema %}
+{
+  "name": "RW Header",
+  "tag": "section",
+  "class": "rwx",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Defaults to the Reignite Wellness logo." },
+    { "type": "link_list", "id": "menu_left", "label": "Left menu", "info": "e.g. Start here, Build, Burn" },
+    { "type": "link_list", "id": "menu_right", "label": "Right menu", "info": "e.g. Balance, Kits, The Book" },
+    { "type": "link_list", "id": "menu_more", "label": "Extra links in the mobile menu", "info": "e.g. All products, Subscribe & Save, JJ Power Points, Community, About" },
+    { "type": "text", "id": "more_label", "label": "Extra links heading", "default": "More" }
+  ],
+  "presets": [{ "name": "RW Header" }]
+}
+{% endschema %}

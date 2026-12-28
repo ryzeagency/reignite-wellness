@@ -1,0 +1,273 @@
+{%- liquid
+  assign s = section.settings
+  assign variant = product.selected_or_first_available_variant
+  assign plan_group = product.selling_plan_groups.first
+  assign categories = s.category_tags | split: ','
+  assign badge = product.metafields.custom.badge.value | default: s.badge
+  assign tagline = product.metafields.custom.subtitle.value | default: s.tagline
+  assign rating = product.metafields.reviews.rating.value.rating
+  assign rating_count = product.metafields.reviews.rating_count.value
+  if rating_count != blank
+    capture rating_label
+      if s.show_avg
+        echo rating | round: 1 | append: ' avg · '
+      endif
+      echo rating_count | append: ' reviews'
+    endcapture
+  else
+    assign rating_label = s.rating_label
+  endif
+  assign kit_products = product.metafields.custom.kit_products.value | default: s.kit_products
+  assign crumb_collection = collection | default: product.collections.first
+-%}
+
+<div class="pdp">
+  <div class="w wide">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a> /
+      {% if crumb_collection %}<a href="{{ crumb_collection.url }}">{{ crumb_collection.title }}</a>{% else %}<a href="{{ routes.all_products_collection_url }}">Shop</a>{% endif %} /
+      {{ product.title }}
+    </nav>
+
+    <div class="pg">
+      <div class="gal">
+        {%- for media in product.media limit: s.media_limit -%}
+          <div>
+            {%- if media.media_type == 'image' -%}
+              {%- if forloop.first -%}
+                {{ media | image_url: width: 1200 | image_tag: loading: 'eager', alt: media.alt, sizes: '(min-width: 900px) 45vw, 100vw' }}
+              {%- else -%}
+                {{ media | image_url: width: 800 | image_tag: loading: 'lazy', alt: media.alt, sizes: '(min-width: 900px) 22vw, 50vw' }}
+              {%- endif -%}
+            {%- else -%}
+              {{ media.preview_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: media.alt }}
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          {%- assign gallery = s.gallery_fallback | split: ',' -%}
+          {%- for file in gallery -%}
+            <div><img src="{{ file | strip | asset_url }}" alt="{{ product.title | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"></div>
+          {%- else -%}
+            <div><small style="color: var(--mute)">Add product photo</small></div>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="pi">
+        {%- for category in categories -%}
+          {%- assign category = category | strip -%}
+          {%- if product.tags contains category -%}<span class="tag {{ category | handleize }}">{{ category }}</span> {% endif -%}
+        {%- endfor -%}
+        {%- if badge != blank -%}<span class="tag ink">{{ badge }}</span>{%- endif -%}
+        <h1>{{ product.title }}</h1>
+        {%- if rating_label != blank -%}
+          <p class="rl">{% render 'rw-stars', label: rating_label %} {{ rating_label }}</p>
+        {%- endif -%}
+        {%- if tagline != blank -%}<p style="margin-top: 12px; font-weight: 500">{{ tagline }}</p>{%- endif -%}
+
+        {%- assign facts = section.blocks | where: 'type', 'fact' -%}
+        {%- if facts.size > 0 -%}
+          <dl class="facts">
+            {%- for block in facts -%}
+              <dt {{ block.shopify_attributes }}>{{ block.settings.label }}</dt><dd>{{ block.settings.text }}</dd>
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+
+        {%- form 'product', product, data-product: '', data-add: '' -%}
+          <p class="price">
+            <span data-price>{{ variant.price | money }}</span>
+            {%- if variant.compare_at_price > variant.price -%}
+              <s>{{ variant.compare_at_price | money }}</s>
+              <span class="tag burn">Save {{ variant.compare_at_price | minus: variant.price | money }}</span>
+            {%- endif -%}
+          </p>
+
+          {%- if kit_products != blank and kit_products.size > 0 -%}
+            <div class="card inkit">
+              <p class="eb">{{ s.kit_label }}</p>
+              <ul>
+                {%- for item in kit_products -%}
+                  <li>
+                    <span>
+                      {{- item.title -}}
+                      {%- assign item_tag = item.metafields.custom.tagline.value -%}
+                      {%- if item_tag != blank %} <span style="color: var(--body)">· {{ item_tag }}</span>{% endif -%}
+                    </span>
+                    <small>{{ item.price | money }}</small>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <fieldset>
+                <legend>{{ option.name }}</legend>
+                <div class="opts">
+                  {%- for value in option.values -%}
+                    <label class="opt">
+                      <input type="radio" name="opt-{{ forloop.parentloop.index }}" data-opt="{{ forloop.parentloop.index }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                      <span>
+                        {%- if value.swatch.color -%}<i style="background: {{ value.swatch.color }}"></i>{%- endif -%}
+                        {{- value -}}
+                      </span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          {%- if s.alt_link_label != blank -%}
+            <p style="margin-bottom: 22px"><a href="{{ s.alt_link }}" style="color: #48605c">{{ s.alt_link_label }}</a></p>
+          {%- endif -%}
+
+          <input type="hidden" name="id" value="{{ variant.id }}">
+
+          {%- if plan_group -%}
+            <fieldset>
+              <legend>Purchase option</legend>
+              {%- unless product.requires_selling_plan -%}
+                <label class="po">
+                  <input type="radio" name="po" value="" checked>
+                  <span>One-time purchase<b style="font-weight: 400" data-once>{{ variant.price | money }}</b>{%- if s.once_note != blank -%}<small>{{ s.once_note }}</small>{%- endif -%}</span>
+                </label>
+              {%- endunless -%}
+              <label class="po">
+                <input type="radio" name="po" value="sub" {% if product.requires_selling_plan %}checked{% endif %}>
+                <span>{{ s.subscribe_label | default: plan_group.name }}<b style="font-weight: 400" data-sub></b>{%- if s.subscribe_note != blank -%}<small>{{ s.subscribe_note }}</small>{%- endif -%}</span>
+              </label>
+              <div class="freq" data-freq hidden>
+                <label for="plan-{{ section.id }}">Delivery</label>
+                <select class="inp" id="plan-{{ section.id }}" data-plan-sel>
+                  {%- for plan in plan_group.selling_plans -%}<option value="{{ plan.id }}">{{ plan.name }}</option>{%- endfor -%}
+                </select>
+              </div>
+              <input type="hidden" name="selling_plan" value="">
+            </fieldset>
+          {%- endif -%}
+
+          <div class="atc">
+            <div class="qty">
+              <button type="button" data-step="-1" aria-label="Fewer">−</button>
+              <input name="quantity" type="number" value="1" min="1" aria-label="Quantity">
+              <button type="button" data-step="1" aria-label="More">+</button>
+            </div>
+            <button class="btn" type="submit" data-atc {% unless variant.available %}disabled{% endunless %}>
+              {%- if variant.available -%}Add to cart · {{ variant.price | money }}{%- else -%}Sold out{%- endif -%}
+            </button>
+          </div>
+
+          <script type="application/json" data-variants>
+            [
+              {%- for v in product.variants -%}
+                {
+                  "id": {{ v.id }},
+                  "o": {{ v.options | json }},
+                  "p": {{ v.price }},
+                  "a": {{ v.available }},
+                  "s": {
+                    {%- for alloc in v.selling_plan_allocations -%}
+                      "{{ alloc.selling_plan.id }}": {{ alloc.price }}{% unless forloop.last %},{% endunless %}
+                    {%- endfor -%}
+                  }
+                }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          </script>
+        {%- endform -%}
+
+        {%- assign checks = s.checks | newline_to_br | split: '<br />' -%}
+        {%- if s.checks != blank -%}
+          <ul class="checks">
+            {%- for c in checks -%}{%- assign c = c | strip -%}{%- if c != blank -%}<li>{% render 'rw-icon', name: 'check' %}<span>{{ c }}</span></li>{%- endif -%}{%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        <div style="margin-top: 16px">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'accordion' -%}
+              {%- liquid
+                assign body = blank
+                if block.settings.source == 'description'
+                  assign body = product.description
+                elsif block.settings.source == 'metafield' and block.settings.metafield_key != blank
+                  assign key_parts = block.settings.metafield_key | split: '.'
+                  assign ns = key_parts[0] | strip
+                  assign key = key_parts[1] | strip
+                  assign field = product.metafields[ns][key]
+                  if field.type == 'rich_text_field'
+                    assign body = field | metafield_tag
+                  elsif field != blank
+                    assign body = field.value | newline_to_br
+                  endif
+                endif
+                if body == blank
+                  assign body = block.settings.text
+                endif
+              -%}
+              {%- if body != blank -%}
+                <details class="acc" {{ block.shopify_attributes }}>
+                  <summary>{{ block.settings.title }}</summary>
+                  <div class="rte">{{ body }}</div>
+                </details>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "RW Product",
+  "tag": "section",
+  "class": "rwx",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "range", "id": "media_limit", "label": "Images to show", "min": 1, "max": 9, "step": 1, "default": 5 },
+    { "type": "text", "id": "gallery_fallback", "label": "Design images (until the product has photos)", "info": "Comma-separated theme asset filenames." },
+    { "type": "text", "id": "category_tags", "label": "Category tags", "info": "Product tags shown as coloured pills.", "default": "Build, Fuel, Balance, Burn, Kit" },
+    { "type": "text", "id": "badge", "label": "Dark badge", "info": "Overridden by the custom.badge metafield.", "default": "JJ’s favorite" },
+    { "type": "text", "id": "rating_label", "label": "Rating label when there are no review metafields", "default": "41 reviews" },
+    { "type": "checkbox", "id": "show_avg", "label": "Show average with review count", "default": false },
+    { "type": "text", "id": "tagline", "label": "Tagline", "info": "Overridden by the custom.subtitle metafield." },
+    { "type": "text", "id": "kit_label", "label": "Kit list label", "default": "In the kit" },
+    { "type": "product_list", "id": "kit_products", "label": "Kit products", "limit": 6, "info": "Overridden by the custom.kit_products metafield. Each item's custom.tagline shows after its name." },
+    { "type": "text", "id": "alt_link_label", "label": "Alternative product link", "info": "e.g. Prefer capsules? See SHEatine™ Creatine Capsules" },
+    { "type": "url", "id": "alt_link", "label": "Alternative product URL" },
+    { "type": "text", "id": "once_note", "label": "One-time note", "default": "Earn JJ Power Points: 2 points per $1" },
+    { "type": "text", "id": "subscribe_label", "label": "Subscribe label", "default": "Subscribe & Save up to 20%" },
+    { "type": "text", "id": "subscribe_note", "label": "Subscribe note", "default": "Skip, swap, or pause anytime." },
+    { "type": "textarea", "id": "checks", "label": "Checklist", "default": "Free US shipping on orders $99+\n100% no-risk money back guarantee" }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "What it does" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Supports strength, lean muscle and recovery" }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Description" },
+        { "type": "select", "id": "source", "label": "Content", "options": [{ "value": "description", "label": "Product description" }, { "value": "metafield", "label": "Product metafield" }, { "value": "text", "label": "Text below" }], "default": "text" },
+        { "type": "text", "id": "metafield_key", "label": "Metafield (namespace.key)", "default": "custom.how_to_use" },
+        { "type": "richtext", "id": "text", "label": "Text (or fallback)" }
+      ]
+    }
+  ]
+}
+{% endschema %}

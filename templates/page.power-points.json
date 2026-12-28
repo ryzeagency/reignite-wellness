@@ -10,141 +10,294 @@
 {
   "sections": {
     "hero": {
-      "type": "rw-hero",
+      "type": "rw-split",
       "settings": {
-        "eyebrow": "Rewards",
-        "heading": "JJ Power Points. <em>Earned on every order.</em>",
-        "text": "<p>Earn on every order. Redeem for product. Points combine with promotional discounts, so you never have to choose.</p>",
+        "style": "photo",
+        "eyebrow": "JJ Power Points",
+        "heading": "Your first $5 off <em>is on us.</em>",
+        "text": "Join free and get 200 JJ Power Points to start. That’s $5 off a one-time order. Then earn more every time you shop.",
         "button_label": "Join free",
         "button_link": "/account/register",
-        "visual_style": "stat",
-        "stat_label": "Every order",
-        "stat_value": "1",
-        "stat_caption": "point for every $1",
-        "min_height": 360,
-        "flush_bottom": false,
-        "padding_top": 56,
-        "padding_bottom": 56
+        "link_label": "Check my points",
+        "link": "/account",
+        "image_fallback": "rw-bg-points-hero.webp",
+        "image_alt": ""
       }
     },
-    "steps": {
-      "type": "rw-columns",
+    "trust": {
+      "type": "rw-trust",
       "settings": {
-        "style": "cards",
-        "columns": 3,
-        "show_numbers": true,
-        "eyebrow": "How it works",
-        "heading": "Three <em>simple steps</em>",
-        "background": "#F4F2EE"
+        "scroll": false,
+        "bg": "bg-slate"
       },
       "blocks": {
-        "s1": {
-          "type": "column",
+        "t1": {
+          "type": "item",
           "settings": {
-            "title": "Join free",
-            "text": "<p>Create your account and your points balance starts automatically.</p>",
-            "tint": "plain"
+            "text": "Free to join"
           }
         },
-        "s2": {
-          "type": "column",
+        "t2": {
+          "type": "item",
           "settings": {
-            "title": "Earn on every order",
-            "text": "<p>1 point for every $1 you spend, plus bonus points on every subscription renewal.</p>",
-            "tint": "plain"
+            "text": "2 points for every $1"
           }
         },
-        "s3": {
-          "type": "column",
+        "t3": {
+          "type": "item",
           "settings": {
-            "title": "Redeem for product",
-            "text": "<p>Use your points toward your next order. Points combine with promotional discounts.</p>",
-            "tint": "plain"
+            "text": "200 points = $5 off"
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "text": "Up to $50 off at once"
           }
         }
       },
       "block_order": [
-        "s1",
-        "s2",
-        "s3"
+        "t1",
+        "t2",
+        "t3",
+        "t4"
       ]
     },
-    "earn": {
-      "type": "rw-comparison",
-      "settings": {
-        "style": "lines",
-        "eyebrow": "Ways to earn",
-        "heading": "Ways to earn",
-        "heading_size": "md",
-        "align": "left",
-        "col_label": "Action",
-        "col_a": "Points",
-        "col_b": "",
-        "aside_eyebrow": "Subscribers earn more",
-        "aside_title": "Stack your savings",
-        "aside_text": "<p>Every renewal earns bonus points on top of your subscription savings of 10% to 20%.</p>",
-        "aside_button_label": "See Subscribe & Save",
-        "aside_button_link": "/pages/subscribe-save",
-        "background": "#FBFAF8"
+    "calc": {
+      "type": "rw-points-calc",
+      "settings": {},
+      "blocks": {
+        "a1": {
+          "type": "action",
+          "settings": {
+            "title": "Join JJ Power Points",
+            "note": "Once, when you create your account",
+            "points": 200,
+            "checked": true
+          }
+        },
+        "a2": {
+          "type": "action",
+          "settings": {
+            "title": "Follow JJ on Instagram",
+            "note": "Once",
+            "points": 200,
+            "checked": true
+          }
+        },
+        "a3": {
+          "type": "action",
+          "settings": {
+            "title": "Like JJ on Facebook",
+            "note": "Once",
+            "points": 200,
+            "checked": true
+          }
+        },
+        "a4": {
+          "type": "action",
+          "settings": {
+            "title": "Review a product",
+            "note": "Your honest opinion counts",
+            "points": 400,
+            "checked": false
+          }
+        },
+        "a5": {
+          "type": "action",
+          "settings": {
+            "title": "Celebrate your birthday",
+            "note": "Once a year",
+            "points": 400,
+            "checked": false
+          }
+        },
+        "a6": {
+          "type": "action",
+          "settings": {
+            "title": "Share on Facebook",
+            "note": "Up to once a week",
+            "points": 100,
+            "checked": false
+          }
+        },
+        "a7": {
+          "type": "action",
+          "settings": {
+            "title": "Post about us on X",
+            "note": "Up to once a week",
+            "points": 50,
+            "checked": false
+          }
+        }
       },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7"
+      ]
+    },
+    "rewards": {
+      "type": "rw-rewards",
+      "settings": {},
       "blocks": {
         "r1": {
-          "type": "row",
+          "type": "reward",
           "settings": {
-            "label": "Every order",
-            "a": "1 point per $1",
-            "b": ""
+            "points": "200",
+            "reward": "$5 off",
+            "text": "Every 200 points takes another $5 off your order.",
+            "height": 240,
+            "color": "#EBDFCA",
+            "dark": false
           }
         },
         "r2": {
-          "type": "row",
+          "type": "reward",
           "settings": {
-            "label": "Subscription renewals",
-            "a": "Bonus points",
-            "b": ""
+            "points": "400",
+            "reward": "Free shipping",
+            "text": "Handy when your order is under $99.",
+            "height": 320,
+            "color": "#C5CFBD",
+            "dark": false
+          }
+        },
+        "r3": {
+          "type": "reward",
+          "settings": {
+            "points": "2,000",
+            "reward": "$50 off",
+            "text": "The most you can use at once.",
+            "height": 440,
+            "color": "#B4C2CF",
+            "dark": false
+          }
+        },
+        "r4": {
+          "type": "reward",
+          "settings": {
+            "points": "2,500",
+            "reward": "A free shake",
+            "text": "A 30-serving Vanilla All-In-One, Paleo-Inspired or Plant-Based.",
+            "height": 540,
+            "color": "#4E5F6E",
+            "dark": true
           }
         }
       },
       "block_order": [
         "r1",
-        "r2"
+        "r2",
+        "r3",
+        "r4"
       ]
+    },
+    "use": {
+      "type": "rw-cols",
+      "settings": {
+        "style": "num",
+        "heading": "Using them <em>is easy</em>",
+        "bg": "bg-cream"
+      },
+      "blocks": {
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Sign in",
+            "text": "Your balance is waiting in your account. Tap Check My Points to open it."
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "Pick a reward",
+            "text": "Choose money off, free shipping, or a free shake. You’ll get a code."
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "title": "Use it at checkout",
+            "text": "Add the code to a one-time order and the savings come right off."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "refer": {
+      "type": "rw-refer",
+      "settings": {}
     },
     "faq": {
       "type": "rw-faq",
       "settings": {
-        "eyebrow": "Questions",
-        "heading": "Points FAQs",
+        "eyebrow": "",
+        "heading": "Points <em>questions</em>",
         "text": "",
-        "question_font": "sans",
         "open_first": true
       },
       "blocks": {
         "q1": {
           "type": "question",
           "settings": {
-            "question": "Can I use points with a discount code?",
-            "answer": "<p>Yes. Points combine with promotional discounts.</p>"
+            "question": "Can I use my points on a subscription?",
+            "answer": "<p>Not right now. Rewards apply to one-time orders.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "Where do I see my balance?",
-            "answer": "<p>Sign in to your account to see your points balance and history.</p>"
+            "answer": "<p>Sign in and tap Check My Points. Your balance is waiting in your account.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How many points can I use at once?",
+            "answer": "<p>Up to 2,000 points, which takes $50 off.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Which free shake can I choose?",
+            "answer": "<p>A 30-serving Vanilla All-In-One, Paleo-Inspired or Plant-Based.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How often can I earn for sharing?",
+            "answer": "<p>Up to once a week each for sharing on Facebook and posting on X.</p>"
           }
         }
       },
       "block_order": [
         "q1",
-        "q2"
+        "q2",
+        "q3",
+        "q4",
+        "q5"
       ]
     }
   },
   "order": [
     "hero",
-    "steps",
-    "earn",
+    "trust",
+    "calc",
+    "rewards",
+    "use",
+    "refer",
     "faq"
   ]
 }

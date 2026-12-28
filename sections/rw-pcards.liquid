@@ -1,0 +1,72 @@
+{%- assign s = section.settings -%}
+<div class="sec {{ s.bg }}">
+  <div class="w">
+    {%- if s.eyebrow != blank -%}<p class="eb">{{ s.eyebrow }}</p>{%- endif -%}
+    <h2>{{ s.heading }}</h2>
+    <div class="{% if s.compact %}g4 sm{% else %}g3{% endif %} mt">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign p = block.settings.product
+          assign title = block.settings.title | default: p.title
+          assign checks = block.settings.checks | newline_to_br | split: '<br />'
+          if block.settings.image != blank
+            assign img = block.settings.image
+          else
+            assign img = p.featured_image
+          endif
+        -%}
+        <article class="pcard" {{ block.shopify_attributes }}>
+          <div class="im">
+            {%- if img -%}
+              {{ img | image_url: width: 600 | image_tag: loading: 'lazy', alt: img.alt, sizes: '300px' }}
+            {%- elsif block.settings.image_fallback != blank -%}
+              <img src="{{ block.settings.image_fallback | asset_url }}" alt="{{ title | escape }}" loading="lazy">
+            {%- else -%}
+              <span>Add product photo</span>
+            {%- endif -%}
+          </div>
+          <div class="bd">
+            <h3>{% if p %}<a href="{{ p.url }}" style="text-decoration: none">{{ title }}</a>{% else %}{{ title }}{% endif %}</h3>
+            {%- if block.settings.text != blank -%}<p{% unless s.compact %} style="font-size: 15.5px"{% endunless %}>{{ block.settings.text }}</p>{%- endif -%}
+            {%- if block.settings.checks != blank -%}
+              <ul class="checks">
+                {%- for c in checks -%}{%- assign c = c | strip -%}{%- if c != blank -%}<li>{% render 'rw-icon', name: 'check' %}<span>{{ c }}</span></li>{%- endif -%}{%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if s.show_buy and p -%}{% render 'rw-buy', product: p %}{%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Product cards",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Three essentials, <em>one routine</em>" },
+    { "type": "checkbox", "id": "compact", "label": "Compact 4-column cards", "default": false },
+    { "type": "checkbox", "id": "show_buy", "label": "Show add to cart", "default": false },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-cream", "label": "Cream" }, { "value": "bg-paper", "label": "Paper" }, { "value": "bg-white", "label": "White" }], "default": "bg-cream" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Product card",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "title", "label": "Title override" },
+        { "type": "image_picker", "id": "image", "label": "Image override" },
+        { "type": "text", "id": "image_fallback", "label": "Design image (until a product is picked)" },
+        { "type": "text", "id": "text", "label": "Short description" },
+        { "type": "textarea", "id": "checks", "label": "Checklist", "info": "One per line." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RW Product cards", "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }] }]
+}
+{% endschema %}

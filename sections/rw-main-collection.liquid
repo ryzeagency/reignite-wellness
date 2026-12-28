@@ -1,0 +1,33 @@
+{%- assign s = section.settings -%}
+<div class="sec {{ s.bg }}">
+  <div class="w">
+    <h1>{{ collection.title }}</h1>
+    {%- if s.show_description and collection.description != blank -%}<div class="rte sub">{{ collection.description }}</div>{%- endif -%}
+    {%- paginate collection.products by s.per_page -%}
+      <div class="plg">
+        {%- for product in collection.products -%}
+          {% render 'rw-pc', product: product %}
+        {%- else -%}
+          <p>No products here yet.</p>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="pag" aria-label="Pagination">{{ paginate | default_pagination: previous: '← Previous', next: 'Next →' }}</nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Collection grid",
+  "tag": "section",
+  "class": "rwx",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": false },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-cream", "label": "Cream" }, { "value": "bg-paper", "label": "Paper" }], "default": "bg-cream" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,72 @@
+{%- assign s = section.settings -%}
+<div class="sec {{ s.bg }}">
+  <div class="w">
+    <div class="hd3">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="eb">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2>{{ s.heading }}</h2>
+      </div>
+      {%- if s.button_label != blank -%}<a class="btn line" href="{{ s.button_link | default: s.blog.url | default: '/blogs/news' }}">{{ s.button_label }}</a>{%- endif -%}
+    </div>
+    <div class="g3 art3 mt">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- assign a = b.article -%}
+          <a href="{{ a.url | default: b.link | default: '#' }}" {{ block.shopify_attributes }}>
+            {%- if b.image != blank -%}
+              {% render 'rw-img', image: b.image, sizes: '33vw' %}
+            {%- elsif a.image -%}
+              {{ a.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: a.image.alt, sizes: '33vw' }}
+            {%- elsif b.image_fallback != blank -%}
+              <img src="{{ b.image_fallback | asset_url }}" alt="" loading="lazy">
+            {%- endif -%}
+            {%- if b.tag != blank -%}<span class="tag {{ b.tag_color }}">{{ b.tag }}</span><br>{%- endif -%}
+            {{ b.title | default: a.title }}
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for a in s.blog.articles limit: 3 -%}
+          <a href="{{ a.url }}">
+            {%- if a.image -%}{{ a.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: a.image.alt, sizes: '33vw' }}{%- endif -%}
+            {%- if a.tags.size > 0 -%}<span class="tag">{{ a.tags.first }}</span><br>{%- endif -%}
+            {{ a.title }}
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Articles",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "From JJ" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Learn <em>with JJ</em>" },
+    { "type": "blog", "id": "blog", "label": "Blog", "info": "Shows the latest 3 posts when no article blocks are added." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "More from JJ" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-cream", "label": "Cream" }, { "value": "bg-paper", "label": "Paper" }], "default": "bg-cream" }
+  ],
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Article",
+      "settings": [
+        { "type": "article", "id": "article", "label": "Article" },
+        { "type": "text", "id": "title", "label": "Title override" },
+        { "type": "url", "id": "link", "label": "Link (if no article)" },
+        { "type": "image_picker", "id": "image", "label": "Image override" },
+        { "type": "text", "id": "image_fallback", "label": "Design image (until one is picked)" },
+        { "type": "text", "id": "tag", "label": "Tag", "default": "Creatine" },
+        { "type": "select", "id": "tag_color", "label": "Tag colour", "options": [{ "value": "build", "label": "Build" }, { "value": "fuel", "label": "Fuel" }, { "value": "balance", "label": "Balance" }, { "value": "burn", "label": "Burn" }], "default": "build" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RW Articles" }]
+}
+{% endschema %}

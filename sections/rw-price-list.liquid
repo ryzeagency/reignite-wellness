@@ -1,0 +1,34 @@
+{%- assign s = section.settings -%}
+<div class="sec {{ s.bg }}">
+  <div class="w">
+    <h2>{{ s.heading }}</h2>
+    {%- if s.text != blank -%}<p class="sub">{{ s.text }}</p>{%- endif -%}
+    <div class="pl">
+      {%- for product in s.products -%}
+        {%- liquid
+          assign v = product.selected_or_first_available_variant
+          assign alloc = v.selling_plan_allocations.first
+        -%}
+        <a href="{{ product.url }}">
+          {{- product.title -}}
+          {%- if alloc -%}<s>{{ v.price | money }}</s><b>{{ alloc.price | money }}</b>{%- else -%}<b style="margin-left: auto">{{ v.price | money }}</b>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Price list",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "More to keep <em>on your shelf</em>" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Prices shown are for a 1-month supply on subscription." },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 12 },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-cream", "label": "Cream" }, { "value": "bg-paper", "label": "Paper" }], "default": "bg-cream" }
+  ],
+  "presets": [{ "name": "RW Price list" }]
+}
+{% endschema %}

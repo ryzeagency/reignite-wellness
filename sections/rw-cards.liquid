@@ -1,0 +1,63 @@
+{%- assign s = section.settings -%}
+<div class="sec {{ s.bg }}">
+  <div class="w">
+    <div{% if s.centered %} class="center"{% endif %}>
+      {%- if s.eyebrow != blank -%}<p class="eb">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2>{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<p class="sub">{{ s.text }}</p>{%- endif -%}
+    </div>
+    <div class="cards g4 mt">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <article class="card{% if s.filled %} fill {{ b.step }}{% endif %}" {{ block.shopify_attributes }}>
+          {%- if b.icon != 'none' -%}{% render 'rw-icon', name: b.icon %}{%- endif -%}
+          {%- if b.tag != blank -%}<span class="tag {{ b.step }}">{{ b.tag }}</span>{%- endif -%}
+          <h3>{{ b.title }}</h3>
+          <p>{{ b.text }}</p>
+          {%- if b.link_label != blank -%}
+            {%- if s.filled -%}
+              <a class="btn" href="{{ b.link | default: '#' }}">{{ b.link_label }}</a>
+            {%- else -%}
+              <a class="ul" href="{{ b.link | default: '#' }}">{{ b.link_label }}</a>
+            {%- endif -%}
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if s.footnote != blank -%}<p class="center mt" style="font-size: 15px">{{ s.footnote }}</p>{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Cards",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "checkbox", "id": "filled", "label": "Tinted cards with buttons (cycle)", "default": false },
+    { "type": "checkbox", "id": "centered", "label": "Center heading", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our standards" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Quality <em>you can check</em>" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "text", "id": "footnote", "label": "Footnote" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-cream", "label": "Cream" }, { "value": "bg-paper", "label": "Paper" }, { "value": "bg-ice", "label": "Ice" }, { "value": "bg-white", "label": "White" }], "default": "bg-cream" }
+  ],
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "none", "label": "None" }, { "value": "flask", "label": "Lab flask" }, { "value": "factory", "label": "Facility" }, { "value": "label", "label": "Label" }, { "value": "shield", "label": "Shield" }], "default": "none" },
+        { "type": "select", "id": "step", "label": "Colour", "options": [{ "value": "build", "label": "Build" }, { "value": "fuel", "label": "Fuel" }, { "value": "balance", "label": "Balance" }, { "value": "burn", "label": "Burn" }, { "value": "kit", "label": "Kit" }], "default": "build" },
+        { "type": "text", "id": "tag", "label": "Tag" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Third-party tested" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Every batch is tested by an independent lab." },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RW Cards", "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }, { "type": "card" }] }]
+}
+{% endschema %}

@@ -1,0 +1,67 @@
+{%- assign s = section.settings -%}
+<div class="sec {{ s.bg }}">
+  <div class="w">
+    <div class="hd3">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="eb">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2>{{ s.heading }}</h2>
+      </div>
+      {% render 'rw-lnk', label: s.link_label, url: s.link %}
+    </div>
+    <div class="g4 stack mt">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign p = block.settings.product
+          assign title = block.settings.title | default: p.title
+          assign url = p.url | default: '#'
+        -%}
+        <article class="pt" {{ block.shopify_attributes }}>
+          <a class="im" href="{{ url }}" tabindex="-1" aria-hidden="true">
+            {%- if block.settings.tag != blank -%}<span class="tag {{ block.settings.tag | handleize }}">{{ block.settings.tag }}</span>{%- endif -%}
+            {%- if p.featured_image -%}
+              {{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', sizes: '25vw' }}
+            {%- elsif block.settings.image_fallback != blank -%}
+              <img src="{{ block.settings.image_fallback | asset_url }}" alt="" loading="lazy">
+            {%- endif -%}
+          </a>
+          <h3>{{ title }}</h3>
+          <p>{{ block.settings.text }}</p>
+          {%- if p -%}<p class="p">{{ p.price | money }}</p>{%- endif -%}
+          {%- capture see -%}{{ block.settings.link_label | default: 'See product' }}{%- endcapture -%}
+          {% render 'rw-lnk', label: see, url: url %}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Product tiles",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The products" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Start with <em>the essentials</em>" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all products" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-paper", "label": "Paper" }, { "value": "bg-cream", "label": "Cream" }], "default": "bg-paper" }
+  ],
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "tag", "label": "Tag", "default": "Build" },
+        { "type": "text", "id": "title", "label": "Title override" },
+        { "type": "text", "id": "text", "label": "Short description" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "See product" },
+        { "type": "text", "id": "image_fallback", "label": "Design image (until a product is picked)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RW Product tiles", "blocks": [{ "type": "tile" }, { "type": "tile" }, { "type": "tile" }, { "type": "tile" }] }]
+}
+{% endschema %}

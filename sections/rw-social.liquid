@@ -1,74 +1,60 @@
 {%- liquid
   assign s = section.settings
-  assign networks = 'facebook,instagram,x,youtube,tiktok' | split: ','
+  assign networks = 'facebook,instagram,x,youtube' | split: ','
 -%}
-
-<section {% render 'rw-section-attrs', section: section, class: 'rw-social' %}>
-  <div class="rw-container">
-    <div class="rw-social__head">
-      {% render 'rw-heading', eyebrow: s.eyebrow, heading: s.heading, size: 'md' %}
-      <div class="rw-social__icons">
+<div class="sec soc light {{ s.bg }}">
+  <div class="w wide">
+    <div class="hd2">
+      <div>
+        <p class="eb">{{ s.eyebrow }}</p>
+        <h2>{{ s.heading }}</h2>
+      </div>
+      <ul class="so">
         {%- for network in networks -%}
-          {%- liquid
-            assign url_key = network | append: '_url'
-            assign url = s[url_key]
-          -%}
-          {%- if url != blank -%}
-            <a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ network | capitalize }}">
-              {% render 'rw-social-icon', name: network %}
-            </a>
+          {%- assign key = network | append: '_url' -%}
+          {%- if s[key] != blank -%}
+            <li><a href="{{ s[key] }}" target="_blank" rel="noopener" aria-label="{{ network | capitalize }}">{% render 'rw-icon', name: network %}</a></li>
           {%- endif -%}
         {%- endfor -%}
-      </div>
+      </ul>
     </div>
-
-    <div class="rw-social__grid" style="--rw-cols: {{ section.blocks.size | at_least: 1 | at_most: 6 }};">
+    <div class="tiles">
       {%- for block in section.blocks -%}
-        {%- if block.settings.link != blank -%}
-          <a href="{{ block.settings.link }}" target="_blank" rel="noopener" {{ block.shopify_attributes }} aria-label="{{ block.settings.image.alt | default: 'Social post' | escape }}">
-            {% render 'rw-media', image: block.settings.image, shape: 'none', sizes: '(min-width: 990px) 18vw, 45vw', placeholder: 'lifestyle-1' %}
-          </a>
-        {%- else -%}
-          <div {{ block.shopify_attributes }}>
-            {% render 'rw-media', image: block.settings.image, shape: 'none', sizes: '(min-width: 990px) 18vw, 45vw', placeholder: 'lifestyle-1' %}
-          </div>
-        {%- endif -%}
+        <a href="{{ block.settings.link | default: s.instagram_url | default: '#' }}" target="_blank" rel="noopener" {{ block.shopify_attributes }}>
+          {% render 'rw-img', image: block.settings.image, fallback: block.settings.image_fallback, alt: block.settings.alt, sizes: '(min-width: 900px) 18vw, 60vw', width: 600 %}
+        </a>
       {%- endfor -%}
     </div>
   </div>
-</section>
+</div>
 
 {% schema %}
 {
-  "name": "RW Social feed",
-  "tag": "div",
+  "name": "RW Social",
+  "tag": "section",
+  "class": "rwx",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Social" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "<em>Follow along with JJ</em>" },
-    { "type": "header", "content": "Social accounts" },
     { "type": "url", "id": "facebook_url", "label": "Facebook" },
     { "type": "url", "id": "instagram_url", "label": "Instagram" },
     { "type": "url", "id": "x_url", "label": "X" },
     { "type": "url", "id": "youtube_url", "label": "YouTube" },
-    { "type": "url", "id": "tiktok_url", "label": "TikTok" },
-    { "type": "color", "id": "background", "label": "Background", "default": "#F4F2EE" },
-    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "dark" },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 120 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 }
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-cream", "label": "Cream" }, { "value": "bg-paper", "label": "Paper" }], "default": "bg-cream" }
   ],
-  "max_blocks": 6,
+  "max_blocks": 5,
   "blocks": [
     {
       "type": "post",
       "name": "Post",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "url", "id": "link", "label": "Link" }
+        { "type": "text", "id": "image_fallback", "label": "Design image (until one is picked)" },
+        { "type": "text", "id": "alt", "label": "Alt text" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Defaults to the Instagram link." }
       ]
     }
   ],
-  "presets": [
-    { "name": "RW Social feed", "blocks": [{ "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }] }
-  ]
+  "presets": [{ "name": "RW Social", "blocks": [{ "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }] }]
 }
 {% endschema %}

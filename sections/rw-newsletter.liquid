@@ -1,49 +1,38 @@
 {%- assign s = section.settings -%}
-
-<section {% render 'rw-section-attrs', section: section, class: 'rw-newsletter' %}>
-  <div class="rw-container">
-    <div class="rw-newsletter__grid">
-      {% render 'rw-heading', heading: s.heading, text: s.text, size: 'sm' %}
-
-      {%- form 'customer', id: 'rw-newsletter-form', class: 'rw-newsletter__form' -%}
-        <input type="hidden" name="contact[tags]" value="newsletter">
-        <label for="rw-newsletter-email-{{ section.id }}">{{ s.label }}</label>
-        <div class="rw-newsletter__row">
-          <input
-            id="rw-newsletter-email-{{ section.id }}"
-            type="email"
-            name="contact[email]"
-            autocomplete="email"
-            placeholder="{{ s.placeholder | escape }}"
-            required
-          >
-          <button type="submit" class="rw-btn rw-btn--dark rw-btn--sm">{{ s.button_label }}</button>
-        </div>
-        {%- if form.posted_successfully? -%}
-          <p class="rw-form-message" role="status">{{ s.success }}</p>
-        {%- elsif form.errors -%}
-          <p class="rw-form-message" role="alert">{{ form.errors | default_errors }}</p>
-        {%- endif -%}
-      {%- endform -%}
+<div class="nl">
+  <div class="w">
+    <div>
+      {%- if s.eyebrow != blank -%}<p class="eb">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2>{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<p class="sub">{{ s.text }}</p>{%- endif -%}
     </div>
+    {%- form 'customer', id: 'rw-newsletter' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label for="nl-email">Email address</label>
+      <div>
+        <input class="inp" id="nl-email" type="email" name="contact[email]" placeholder="you@email.com" autocomplete="email" required>
+        <button class="btn dark">{{ s.button_label }}</button>
+      </div>
+      {%- if form.posted_successfully? -%}
+        <p role="status" style="margin-top: 10px">{{ s.success }}</p>
+      {%- elsif form.errors -%}
+        <p role="alert" style="margin-top: 10px">{{ form.errors | default_errors }}</p>
+      {%- endif -%}
+    {%- endform -%}
   </div>
-</section>
+</div>
 
 {% schema %}
 {
   "name": "RW Newsletter",
-  "tag": "div",
+  "tag": "section",
+  "class": "rwx",
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Get simple nutrition tips <em>from JJ</em>" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>One email a month, plus a free guide to protein-packed smoothies (30g+ each).</p>" },
-    { "type": "text", "id": "label", "label": "Field label", "default": "Email address" },
-    { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "you@email.com" },
+    { "type": "text", "id": "text", "label": "Text", "default": "One email a month, plus a free guide to protein-packed smoothies (30g+ each)." },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign up" },
-    { "type": "text", "id": "success", "label": "Success message", "default": "Thanks for signing up!" },
-    { "type": "color", "id": "background", "label": "Background", "default": "#E6EBEE" },
-    { "type": "select", "id": "tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" }], "default": "dark" },
-    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
-    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 }
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thanks for signing up!" }
   ],
   "presets": [{ "name": "RW Newsletter" }]
 }

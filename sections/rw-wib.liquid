@@ -1,0 +1,42 @@
+{%- assign s = section.settings -%}
+<div class="sec light {{ s.bg }}" style="padding-block: 40px 0">
+  <div class="w wide wib">
+    {% render 'rw-img', image: s.image, fallback: s.image_fallback, alt: s.image_alt, sizes: '(min-width: 900px) 40vw, 90vw' %}
+    <div style="padding-bottom: 40px">
+      <h2>{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<p class="sub">{{ s.text }}</p>{%- endif -%}
+      <ul class="checks">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>{% render 'rw-icon', name: 'check' %}<span><b>{{ block.settings.title }}</b>{{ block.settings.text }}</span></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Image + benefits",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_fallback", "label": "Design image (until one is picked)", "default": "rw-woman-stairs.webp" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Woman in workout clothes sitting on stairs with a water bottle" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Creatine, <em>rebuilt for her</em>" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-cream", "label": "Cream" }, { "value": "bg-paper", "label": "Paper" }, { "value": "bg-sand", "label": "Sand" }], "default": "bg-cream" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Be unstoppable" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Fuel your strength and power." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RW Image + benefits", "blocks": [{ "type": "benefit" }, { "type": "benefit" }, { "type": "benefit" }] }]
+}
+{% endschema %}

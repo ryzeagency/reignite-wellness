@@ -1,0 +1,39 @@
+{%- assign s = section.settings -%}
+<div class="trust {{ s.bg }}">
+  {%- if s.scroll -%}
+    <div class="tick">
+      {%- for i in (1..4) -%}
+        {%- for block in section.blocks -%}
+          <span {% if i > 1 %}aria-hidden="true"{% else %}{{ block.shopify_attributes }}{% endif %}>{{ block.settings.text }}</span>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="w">
+      {%- for block in section.blocks -%}<span {{ block.shopify_attributes }}>{{ block.settings.text }}</span>{%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "RW Trust strip",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "checkbox", "id": "scroll", "label": "Scroll continuously", "default": true },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-navy", "label": "Navy" }, { "value": "bg-slate", "label": "Slate" }, { "value": "bg-green", "label": "Green" }], "default": "bg-navy" }
+  ],
+  "blocks": [{ "type": "item", "name": "Item", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "4x New York Times bestselling author" }] }],
+  "presets": [
+    {
+      "name": "RW Trust strip",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Created with JJ Virgin, Fitness Hall of Famer" } },
+        { "type": "item", "settings": { "text": "4x New York Times bestselling author" } },
+        { "type": "item", "settings": { "text": "Formulated with triple-board certified expertise" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

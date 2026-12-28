@@ -1,0 +1,30 @@
+<div class="stats {{ section.settings.bg }}">
+  <div class="w wide g4">
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}><b>{{ block.settings.value }}</b><p>{{ block.settings.text }}</p></div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Stats",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-navy", "label": "Navy" }, { "value": "bg-slate", "label": "Slate" }, { "value": "bg-green", "label": "Green" }], "default": "bg-navy" }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "7x" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Higher concentration than creatine monohydrate" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RW Stats", "blocks": [{ "type": "stat" }, { "type": "stat" }, { "type": "stat" }, { "type": "stat" }] }]
+}
+{% endschema %}

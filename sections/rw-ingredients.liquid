@@ -1,0 +1,64 @@
+{%- liquid
+  assign s = section.settings
+  assign cards = section.blocks | where: 'type', 'ingredient'
+  assign accs = section.blocks | where: 'type', 'accordion'
+-%}
+<div class="sec light {{ s.bg }}">
+  <div class="w wide">
+    <h2>{{ s.heading }}</h2>
+    {%- if s.text != blank -%}<p class="sub">{{ s.text }}</p>{%- endif -%}
+    <div class="g3 mt">
+      {%- for block in cards -%}
+        <div class="ing" {{ block.shopify_attributes }}>
+          <i>{% render 'rw-icon', name: block.settings.icon %}</i>
+          <div><h3>{{ block.settings.title }}</h3><small>{{ block.settings.subtitle }}</small></div>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if accs.size > 0 -%}
+      <div class="g2 mt" style="align-items: start">
+        {%- for block in accs -%}
+          {%- if block.settings.content == blank -%}{%- continue -%}{%- endif -%}
+          <div {{ block.shopify_attributes }}>
+            <details class="acc"><summary>{{ block.settings.title }}</summary><div class="rte">{{ block.settings.content }}</div></details>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Ingredients",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Three ingredients, one engine" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Think of your muscles as an engine. Each ingredient has a job to keep it running." },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-cream", "label": "Cream" }, { "value": "bg-paper", "label": "Paper" }, { "value": "bg-white", "label": "White" }], "default": "bg-cream" }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "fuel-pump", "label": "Fuel pump" }, { "value": "fuel-line", "label": "Fuel line" }, { "value": "spark", "label": "Spark plug" }, { "value": "flask", "label": "Flask" }, { "value": "shield", "label": "Shield" }], "default": "fuel-pump" },
+        { "type": "text", "id": "title", "label": "Title", "default": "The fuel" },
+        { "type": "text", "id": "subtitle", "label": "Ingredient", "default": "Creatine HCl" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "7x more concentrated than monohydrate, so a small dose is enough to fill the tank." }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Supplement Facts" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Per 1 scoop (2g): 750 mg creatine HCl, 1,000 mg taurine, 50 mg magnesium glycinate.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RW Ingredients", "blocks": [{ "type": "ingredient" }, { "type": "ingredient" }, { "type": "ingredient" }] }]
+}
+{% endschema %}

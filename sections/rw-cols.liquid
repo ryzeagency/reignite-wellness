@@ -1,0 +1,46 @@
+{%- assign s = section.settings -%}
+<div class="sec {{ s.bg }}">
+  <div class="w">
+    {%- if s.eyebrow != blank -%}<p class="eb">{{ s.eyebrow }}</p>{%- endif -%}
+    <h2>{{ s.heading }}</h2>
+    {%- if s.text != blank -%}<p class="sub">{{ s.text }}</p>{%- endif -%}
+    <div class="cols {{ s.style }} g{{ s.columns }} mt">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          {%- if s.style == 'num' -%}<p class="n">{{ forloop.index }}</p>{%- endif -%}
+          {%- if block.settings.label != blank -%}<p class="eb">{{ block.settings.label }}</p>{%- endif -%}
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Columns",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "lined", "label": "Rule above each column" }, { "value": "plain", "label": "Rule, small sans titles" }, { "value": "num", "label": "Numbered" }], "default": "lined" },
+    { "type": "select", "id": "columns", "label": "Columns", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }], "default": "3" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Your training-day routine" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-slate", "label": "Slate" }, { "value": "bg-cream", "label": "Cream" }, { "value": "bg-paper", "label": "Paper" }, { "value": "bg-navy", "label": "Navy" }], "default": "bg-slate" }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "title", "label": "Title", "default": "SHEatine™ Creatine" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "JJ takes it before her workout to help her muscles work harder." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RW Columns", "blocks": [{ "type": "column" }, { "type": "column" }, { "type": "column" }] }]
+}
+{% endschema %}

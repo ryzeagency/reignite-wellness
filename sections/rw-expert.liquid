@@ -1,0 +1,56 @@
+{%- liquid
+  assign s = section.settings
+  case s.video_url.type
+    when 'youtube'
+      assign embed = 'https://www.youtube.com/embed/' | append: s.video_url.id | append: '?autoplay=1&rel=0'
+    when 'vimeo'
+      assign embed = 'https://player.vimeo.com/video/' | append: s.video_url.id | append: '?autoplay=1'
+    else
+      assign embed = blank
+  endcase
+-%}
+<div class="sec exp {{ s.bg }}{% if s.arch %} arch{% endif %}{% if s.light %} light{% endif %}">
+  <div class="w{% if s.wide %} wide{% endif %}">
+    {%- if s.eyebrow != blank -%}<p class="eb">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2>{{ s.heading }}</h2>{%- endif -%}
+    <div class="expg {{ s.layout }}">
+      <div class="vid" {% if embed != blank %}data-video="{{ embed }}" role="button" tabindex="0" aria-label="Play video" style="cursor: pointer"{% endif %}>
+        {% render 'rw-img', image: s.image, fallback: s.image_fallback, alt: s.image_alt, sizes: '(min-width: 900px) 55vw, 100vw' %}
+        <span class="playb" aria-hidden="true">{% render 'rw-icon', name: 'play' %}</span>
+        {%- if s.caption != blank and s.image == blank and s.image_fallback == blank -%}<small>{{ s.caption }}</small>{%- endif -%}
+      </div>
+      <div class="panel">
+        {%- if s.quote != blank -%}<blockquote>{{ s.quote }}</blockquote>{%- endif -%}
+        {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+        {% render 'rw-lnk', label: s.link_label, url: s.link %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Expert / video",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "options": [{ "value": "boxed", "label": "Video + dark panel" }, { "value": "open", "label": "Video + large quote" }], "default": "boxed" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-haze", "label": "Haze" }, { "value": "bg-blue", "label": "Blue" }, { "value": "bg-deep", "label": "Deep blue" }, { "value": "bg-navy", "label": "Navy" }], "default": "bg-haze" },
+    { "type": "checkbox", "id": "arch", "label": "Decorative arch", "default": true },
+    { "type": "checkbox", "id": "light", "label": "Lighter headings", "default": true },
+    { "type": "checkbox", "id": "wide", "label": "Wide container", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The expert behind Reignite Wellness" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "JJ Virgin didn’t accept it. <em>She tested it.</em>" },
+    { "type": "image_picker", "id": "image", "label": "Video poster" },
+    { "type": "text", "id": "image_fallback", "label": "Design image (until one is picked)", "default": "rw-jj-kitchen.webp" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "JJ Virgin in her kitchen with a plate of food" },
+    { "type": "video_url", "id": "video_url", "label": "Video (YouTube / Vimeo)", "accept": ["youtube", "vimeo"] },
+    { "type": "text", "id": "caption", "label": "Caption when there is no poster" },
+    { "type": "inline_richtext", "id": "quote", "label": "Quote" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>At 39, JJ had her first DEXA scan, the gold standard for measuring fat, muscle, and bone. Twenty years later, she scanned again. The results were nearly identical: same lean mass, same bone density, same body composition. Today, at 63, she’s still getting stronger.</p>" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Learn more" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "RW Expert / video" }]
+}
+{% endschema %}

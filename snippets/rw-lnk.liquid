@@ -1,0 +1,9 @@
+{% doc %}
+  Underlined text link with an arrow (.lnk).
+
+  @param {string} label - Link text
+  @param {string} url - Link
+{% enddoc %}
+{%- if label != blank -%}
+  <a class="lnk" href="{{ url | default: '#' }}"><span>{{ label }}</span>{% render 'rw-icon', name: 'arrow' %}</a>
+{%- endif -%}

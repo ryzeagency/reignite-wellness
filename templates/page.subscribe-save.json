@@ -10,174 +10,217 @@
 {
   "sections": {
     "hero": {
-      "type": "rw-hero",
+      "type": "rw-split",
       "settings": {
-        "eyebrow": "Subscribe & save",
-        "heading": "You’re in charge of <em>every delivery</em>",
-        "text": "<p>Save more the longer you stay. Skip, swap, or pause any time.</p>",
-        "button_label": "Shop all",
-        "button_link": "/collections/all",
-        "button_style": "dark",
-        "visual_style": "none",
-        "min_height": 300,
-        "background": "#D0C8BF",
-        "padding_top": 64,
-        "padding_bottom": 64,
-        "flush_bottom": false
+        "style": "plain",
+        "eyebrow": "Subscribe & Save",
+        "heading": "Your routine, restocked. <em>Up to 20% off.</em>",
+        "text": "Pick your supply and we’ll send it on schedule. You save on every delivery, and you can pause or cancel anytime.",
+        "button_label": "Build my subscription",
+        "button_link": "/pages/subscribe-save#build",
+        "image_fallback": "rw-subscribe-box.webp",
+        "image_alt": "Supplement jars landing in a delivery box",
+        "badge_value": "20% off",
+        "badge_text": "a 6-month supply"
       }
     },
-    "offers": {
-      "type": "rw-columns",
+    "trust": {
+      "type": "rw-trust",
       "settings": {
-        "style": "offers",
-        "columns": 3,
-        "eyebrow": "Staying pays",
-        "heading": "The longer you stay, <em>the more you save</em>",
-        "align": "center",
-        "background": "#F4F2EE"
+        "scroll": false,
+        "bg": "bg-slate"
       },
       "blocks": {
-        "o1": {
-          "type": "column",
+        "t1": {
+          "type": "item",
           "settings": {
-            "title": "10%",
-            "label": "Your first order",
-            "text": "<p>First month</p>",
-            "tint": "plain"
+            "text": "Save on every delivery"
           }
         },
-        "o2": {
-          "type": "column",
+        "t2": {
+          "type": "item",
           "settings": {
-            "title": "15%",
-            "label": "After 3 months",
-            "text": "<p>Third month on</p>",
-            "tint": "plain"
+            "text": "Pause or cancel anytime"
           }
         },
-        "o3": {
-          "type": "column",
+        "t3": {
+          "type": "item",
           "settings": {
-            "title": "20%",
-            "label": "After 6 months",
-            "text": "<p>Sixth month on</p>",
-            "highlight": true
+            "text": "No obligation"
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "text": "Free US shipping $99+"
           }
         }
       },
       "block_order": [
-        "o1",
-        "o2",
-        "o3"
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "build": {
+      "type": "rw-sub-builder",
+      "settings": {},
+      "blocks": {
+        "p1": {
+          "type": "product",
+          "settings": {
+            "label": "SHEatine Creatine",
+            "image_fallback": "rw-product-sheatine.webp",
+            "fallback_price": 4495
+          }
+        },
+        "p2": {
+          "type": "product",
+          "settings": {
+            "label": "Amino Power",
+            "image_fallback": "rw-product-amino.webp",
+            "fallback_price": 6895
+          }
+        },
+        "p3": {
+          "type": "product",
+          "settings": {
+            "label": "ElectroReplenish",
+            "image_fallback": "rw-product-electroreplenish.webp",
+            "fallback_price": 5295
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
       ]
     },
     "rules": {
-      "type": "rw-columns",
+      "type": "rw-cols",
       "settings": {
-        "style": "rules",
-        "columns": 4,
-        "eyebrow": "Always in control",
+        "columns": "4",
         "heading": "Your delivery, <em>your rules</em>",
-        "background": "#FBFAF8"
+        "bg": "bg-paper"
       },
       "blocks": {
-        "s1": {
-          "type": "column",
-          "settings": {
-            "title": "Skip",
-            "text": "<p>Skip a delivery when you’re stocked up.</p>"
-          }
-        },
-        "s2": {
-          "type": "column",
-          "settings": {
-            "title": "Swap",
-            "text": "<p>Change products or flavors before your next shipment.</p>"
-          }
-        },
-        "s3": {
+        "c1": {
           "type": "column",
           "settings": {
             "title": "Pause",
-            "text": "<p>Take a break and pick up when you’re ready.</p>"
+            "text": "Take a break whenever you need one."
           }
         },
-        "s4": {
+        "c2": {
           "type": "column",
           "settings": {
-            "title": "Earn points",
-            "text": "<p>Bonus JJ Power Points on every renewal.</p>"
+            "title": "Change",
+            "text": "Update your subscription from your account."
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "title": "Combine",
+            "text": "Match your dates so everything ships together."
+          }
+        },
+        "c4": {
+          "type": "column",
+          "settings": {
+            "title": "Cancel",
+            "text": "Stop anytime. There’s no obligation."
           }
         }
       },
       "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
+        "c1",
+        "c2",
+        "c3",
+        "c4"
       ]
     },
-    "favorites": {
-      "type": "rw-cycle",
+    "shelf": {
+      "type": "rw-price-list",
+      "settings": {}
+    },
+    "kit": {
+      "type": "rw-kit-band",
       "settings": {
-        "heading": "Start with <em>a favorite</em>",
-        "text": "",
-        "products_to_show": 4,
-        "link_prefix": "Shop all",
-        "background": "#F4F2EE"
-      },
-      "blocks": {
-        "all": {
-          "type": "step",
-          "settings": {
-            "title": "Favorites",
-            "subtitle": "Subscribe & save",
-            "accent": "#5E7670",
-            "text": "<p>Choose a product and subscribe from its page to start saving.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "all"
-      ]
+        "button_link": "/products/the-muscle-first-kit"
+      }
     },
     "faq": {
       "type": "rw-faq",
       "settings": {
-        "eyebrow": "Questions",
-        "heading": "Subscription FAQs",
+        "eyebrow": "",
+        "heading": "Subscription <em>questions</em>",
         "text": "",
-        "question_font": "sans",
-        "open_first": true,
-        "background": "#FBFAF8"
+        "open_first": true
       },
       "blocks": {
         "q1": {
           "type": "question",
           "settings": {
             "question": "Can I cancel anytime?",
-            "answer": "<p>Yes. Skip, swap, pause, or cancel anytime from your account. No obligation.</p>"
+            "answer": "<p>Yes. Sign in to your account and cancel whenever you like. There’s no obligation.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "Do subscribers earn points?",
-            "answer": "<p>Yes. Subscribers earn bonus JJ Power Points on every renewal.</p>"
+            "question": "How does the discount work?",
+            "answer": "<p>The more you stock up, the more you save: 10% off a 1-month supply, 15% off 3 months, and 20% off 6 months, on every delivery.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I change my subscription?",
+            "answer": "<p>Sign in and update it from your account.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I get everything in one delivery?",
+            "answer": "<p>Yes. Match your dates so everything ships together.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Is shipping free?",
+            "answer": "<p>US shipping is free on orders $99+.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use JJ Power Points on a subscription?",
+            "answer": "<p>Not right now. Rewards apply to one-time orders.</p>"
           }
         }
       },
       "block_order": [
         "q1",
-        "q2"
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
       ]
     }
   },
   "order": [
     "hero",
-    "offers",
+    "trust",
+    "build",
     "rules",
-    "favorites",
+    "shelf",
+    "kit",
     "faq"
   ]
 }

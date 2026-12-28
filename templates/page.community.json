@@ -10,33 +10,26 @@
 {
   "sections": {
     "hero": {
-      "type": "rw-hero",
+      "type": "rw-split",
       "settings": {
+        "style": "wideart",
         "eyebrow": "Community",
         "heading": "Women who put <em>muscle first</em>",
-        "text": "<p>Real reviews, real stories, and JJ’s latest videos, all in one place. See what happens when strength comes first.</p>",
+        "text": "Real reviews, real stories, and JJ’s latest videos, all in one place. See what happens when strength comes first.",
         "show_rating": true,
-        "rating_value": "4.7",
-        "rating_label": "average rating · verified customer reviews",
         "button_label": "Share your story",
-        "button_link": "/pages/community#rw-story",
-        "visual_style": "arches",
-        "min_height": 440
+        "button_link": "/pages/community#share",
+        "image_fallback": "rw-community-trio.webp",
+        "image_alt": "Three women training"
       }
     },
     "reviews": {
       "type": "rw-review-grid",
-      "settings": {
-        "eyebrow": "Reviews",
-        "heading": "Verified <em>reviews</em>",
-        "filters": "Build, Fuel, Balance, Burn",
-        "footnote": "Reviews feed from the review platform (verified buyers only)."
-      },
+      "settings": {},
       "blocks": {
         "r1": {
           "type": "review",
           "settings": {
-            "rating": 5,
             "category": "Build",
             "product_name": "SHEatine™ Creatine",
             "text": "Since I started taking the SHEatine 6 months ago, I have noticed a difference in my energy. I don’t feel tired all day like I use to.",
@@ -46,7 +39,6 @@
         "r2": {
           "type": "review",
           "settings": {
-            "rating": 5,
             "category": "Build",
             "product_name": "SHEatine™ Creatine",
             "text": "I’ve seen a difference in my workouts since taking SHEatine. I really struggled at 61 to do even 1 push up but now I can do 7!",
@@ -56,53 +48,89 @@
         "r3": {
           "type": "review",
           "settings": {
-            "rating": 5,
             "category": "Build",
             "product_name": "SHEatine™ Creatine",
             "text": "I love this stuff. It tastes good and for me not any crazy additives. I use it once or twice a day. Makes me feel good.",
             "name": "Gail S."
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "category": "Build",
+            "product_name": "Essential Plant-Based Protein Shake",
+            "text": "Nothing compares to this protein powder. It’s rich, thick, chocolatey and the ONLY one I’ve found-and I’ve tried so many-that doesn’t foam up with air in the blender. Absolutely love it!",
+            "name": "Julie M."
+          }
+        },
+        "r5": {
+          "type": "review",
+          "settings": {
+            "category": "Balance",
+            "product_name": "Magnesium Body Calm",
+            "text": "The Body Calm Magnesium has helped improve my sleep quality.",
+            "name": "Alicia B."
+          }
+        },
+        "r6": {
+          "type": "review",
+          "settings": {
+            "category": "Balance",
+            "product_name": "Sleep Candy",
+            "text": "Sleep Candy has a great taste. Taking it 30 to 60 minutes before bedtime helps to relax me and helps me get to sleep. It’s part of my healthy nightly routine.",
+            "name": "Jama C."
+          }
+        },
+        "r7": {
+          "type": "review",
+          "settings": {
+            "category": "Burn",
+            "product_name": "Collagen Peptides Powder + C",
+            "text": "I do like adding the Collagen powder to smoothies! The benefits are somewhat noticeable. For one, I can see that my fingernails are stronger!",
+            "name": "Connie D."
+          }
+        },
+        "r8": {
+          "type": "review",
+          "settings": {
+            "category": "Build",
+            "product_name": "Amino Power Powder",
+            "text": "First amino powder that tastes good!! Will definitely repurchase!!",
+            "name": "Amy H."
           }
         }
       },
       "block_order": [
         "r1",
         "r2",
-        "r3"
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8"
       ]
     },
     "videos": {
-      "type": "rw-columns",
-      "settings": {
-        "style": "videos",
-        "columns": 3,
-        "eyebrow": "Video stories",
-        "heading": "In their <em>own words</em>",
-        "background": "#4F617A",
-        "tone": "light"
-      },
+      "type": "rw-videos",
+      "settings": {},
       "blocks": {
         "v1": {
-          "type": "column",
+          "type": "video",
           "settings": {
-            "title": "",
-            "text": "<p>Laura’s first push-up story</p>",
-            "caption": "Customer video"
+            "title": "Laura’s first push-up story"
           }
         },
         "v2": {
-          "type": "column",
+          "type": "video",
           "settings": {
-            "title": "",
-            "text": "<p>Gail on energy and taste</p>",
-            "caption": "Customer video"
+            "title": "Gail on energy and taste"
           }
         },
         "v3": {
-          "type": "column",
+          "type": "video",
           "settings": {
-            "title": "",
-            "text": "<p>Natazha, six months in</p>",
-            "caption": "Customer video"
+            "title": "Natazha, six months in"
           }
         }
       },
@@ -113,18 +141,49 @@
       ]
     },
     "learn": {
-      "type": "rw-columns",
+      "type": "rw-articles",
       "settings": {
-        "style": "posts",
-        "columns": 3,
-        "eyebrow": "From JJ",
-        "heading": "Learn <em>with JJ</em>",
-        "button_label": "More from JJ",
-        "button_link": "/blogs/news",
-        "background": "#F4F2EE"
-      }
+        "button_link": "/blogs/news"
+      },
+      "blocks": {
+        "a1": {
+          "type": "article",
+          "settings": {
+            "title": "Everything You Need to Know About Creatine",
+            "image_fallback": "rw-article-creatine.webp",
+            "tag": "Creatine",
+            "tag_color": "build",
+            "link": "/blogs/news"
+          }
+        },
+        "a2": {
+          "type": "article",
+          "settings": {
+            "title": "Fiber and GLP-1: The Natural Combo Your Metabolism’s Been Waiting For",
+            "image_fallback": "rw-article-fiber.webp",
+            "tag": "Fiber",
+            "tag_color": "burn",
+            "link": "/blogs/news"
+          }
+        },
+        "a3": {
+          "type": "article",
+          "settings": {
+            "title": "Digest and Absorb Like a Champion: Why I Never Skip These Enzymes",
+            "image_fallback": "rw-article-digestion.webp",
+            "tag": "Digestion",
+            "tag_color": "fuel",
+            "link": "/blogs/news"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3"
+      ]
     },
-    "story": {
+    "share": {
       "type": "rw-story-form",
       "settings": {}
     }
@@ -134,6 +193,6 @@
     "reviews",
     "videos",
     "learn",
-    "story"
+    "share"
   ]
 }

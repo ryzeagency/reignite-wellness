@@ -1,0 +1,55 @@
+{%- assign s = section.settings -%}
+<div class="sec {{ s.bg }}">
+  <div class="w">
+    {%- if s.eyebrow != blank -%}<p class="eb">{{ s.eyebrow }}</p>{%- endif -%}
+    <h2>{{ s.heading }}</h2>
+    <div class="g3 vs3 mt">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          case block.settings.video_url.type
+            when 'youtube'
+              assign embed = 'https://www.youtube.com/embed/' | append: block.settings.video_url.id | append: '?autoplay=1&rel=0'
+            when 'vimeo'
+              assign embed = 'https://player.vimeo.com/video/' | append: block.settings.video_url.id | append: '?autoplay=1'
+            else
+              assign embed = blank
+          endcase
+        -%}
+        <div {{ block.shopify_attributes }}>
+          <div class="vid" {% if embed != blank %}data-video="{{ embed }}" role="button" tabindex="0" aria-label="Play {{ block.settings.title | escape }}" style="cursor: pointer"{% endif %}>
+            {% render 'rw-img', image: block.settings.image, sizes: '33vw' %}
+            <span class="playb" aria-hidden="true">{% render 'rw-icon', name: 'play' %}</span>
+            {%- if block.settings.image == blank -%}<small>{{ block.settings.label }}</small>{%- endif -%}
+          </div>
+          <p>{{ block.settings.title }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Video stories",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Video stories" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "In their <em>own words</em>" },
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "bg-deep", "label": "Deep blue" }, { "value": "bg-navy", "label": "Navy" }, { "value": "bg-slate", "label": "Slate" }], "default": "bg-deep" }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Poster" },
+        { "type": "video_url", "id": "video_url", "label": "Video (YouTube / Vimeo)", "accept": ["youtube", "vimeo"] },
+        { "type": "text", "id": "label", "label": "Label on placeholder", "default": "Customer video" },
+        { "type": "text", "id": "title", "label": "Caption", "default": "Laura’s first push-up story" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "RW Video stories", "blocks": [{ "type": "video" }, { "type": "video" }, { "type": "video" }] }]
+}
+{% endschema %}

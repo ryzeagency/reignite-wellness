@@ -1,0 +1,69 @@
+{%- liquid
+  assign s = section.settings
+  assign kit = s.kit_product
+-%}
+<div class="sec plan bg-cream" data-plan data-mult="{{ s.grams_per_lb }}" data-min="{{ s.min_grams }}" data-max="{{ s.max_grams }}">
+  <div class="w wide">
+    <p class="eb">{{ s.eyebrow }}</p>
+    <h2>{{ s.heading }}</h2>
+    <div class="g3">
+      <div class="card">
+        <p class="eb">1. Eat protein first</p>
+        <p class="num"><b data-g>{{ s.min_grams }}</b> g a day</p>
+        <p>Aim for 30 g or more at each meal. Eat it before anything else on the plate.</p>
+        <div class="bot meals">
+          <div><span>Breakfast</span><span data-m>30 g</span></div>
+          <div><span>Lunch</span><span data-m>35 g</span></div>
+          <div><span>Dinner</span><span data-m>35 g</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <p class="eb">2. Lift twice a week</p>
+        <p class="wk">Workout A<br>Workout B</p>
+        <p>The same two workouts all month. Add a little weight when they feel easier.</p>
+        <div class="bot days">
+          <span>M<i></i></span><span>T<i class="on">A</i></span><span>W<i></i></span><span>T<i></i></span><span>F<i class="on">B</i></span><span>S<i></i></span><span>S<i></i></span>
+        </div>
+      </div>
+      <div class="card k">
+        <p class="eb">3. Take one kit</p>
+        {%- if kit.featured_image -%}
+          {{ kit.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: kit.title }}
+        {%- else -%}
+          <img src="{{ 'rw-kit-row.webp' | asset_url }}" alt="The Muscle First Kit" loading="lazy">
+        {%- endif -%}
+        <h3>{{ kit.title | default: 'The Muscle First Kit' }}</h3>
+        <p>{{ s.kit_text }}</p>
+        {%- if kit -%}
+          <p class="pr">{{ kit.price | money }}</p>
+          {%- form 'product', kit, class: 'buy', data-add: '' -%}
+            <input type="hidden" name="id" value="{{ kit.selected_or_first_available_variant.id }}">
+            <button class="btn full">{{ s.kit_button }}</button>
+          {%- endform -%}
+        {%- endif -%}
+      </div>
+    </div>
+    <p class="sub center" style="margin-top: 44px">{{ s.footnote }}</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "RW Your plan",
+  "tag": "section",
+  "class": "rwx",
+  "settings": [
+    { "type": "paragraph", "content": "Shows the Check-In result. The protein number is weight × grams per lb, rounded to 5 and kept between the min and max." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Your plan" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Three things. <em>That’s it.</em>" },
+    { "type": "text", "id": "grams_per_lb", "label": "Protein grams per lb", "default": "0.7" },
+    { "type": "range", "id": "min_grams", "label": "Minimum grams", "min": 50, "max": 200, "step": 5, "default": 100 },
+    { "type": "range", "id": "max_grams", "label": "Maximum grams", "min": 100, "max": 250, "step": 5, "default": 150 },
+    { "type": "product", "id": "kit_product", "label": "Kit product" },
+    { "type": "text", "id": "kit_text", "label": "Kit text", "default": "SHEatine, Amino Power Powder and ElectroReplenish. They support your protein and your lifting." },
+    { "type": "text", "id": "kit_button", "label": "Kit button", "default": "Get my kit" },
+    { "type": "text", "id": "footnote", "label": "Footnote", "default": "Supplements support protein and lifting. They don’t replace them." }
+  ],
+  "presets": [{ "name": "RW Your plan" }]
+}
+{% endschema %}
